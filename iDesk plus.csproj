@@ -31,28 +31,28 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Customize\Use_Color.cs">
+    <Compile Include="Views\Controls\Use_Color.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Public_Customize\Use_Color.Designer.cs">
+    <Compile Include="Views\Controls\Use_Color.Designer.cs">
       <DependentUpon>Use_Color.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helper\RibbonIcoHelper.cs" />
-    <Compile Include="Helper\ComHelper.cs" />
-    <Compile Include="Public_Customize\Con_TextTools.cs">
+    <Compile Include="Helpers\RibbonIcoHelper.cs" />
+    <Compile Include="Helpers\ComHelper.cs" />
+    <Compile Include="Views\Controls\Con_TextTools.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Public_Customize\Con_TextTools.Designer.cs">
+    <Compile Include="Views\Controls\Con_TextTools.Designer.cs">
       <DependentUpon>Con_TextTools.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helper\ImageHelper.cs" />
-    <Compile Include="Public_Function\MyCustomTaskPane.cs" />
-    <Compile Include="Public_Function\TaskPaneManager.cs" />
-    <Compile Include="Helper\RotationHelper.cs" />
-    <Compile Include="Public_Pages\Page_ColorPane.xaml.cs">
+    <Compile Include="Helpers\ImageHelper.cs" />
+    <Compile Include="TaskPane\MyCustomTaskPane.cs" />
+    <Compile Include="TaskPane\TaskPaneManager.cs" />
+    <Compile Include="Helpers\RotationHelper.cs" />
+    <Compile Include="Views\Pages\Page_ColorPane.xaml.cs">
       <DependentUpon>Page_ColorPane.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Pages\Page_textPods.xaml.cs">
+    <Compile Include="Views\Pages\Page_textPods.xaml.cs">
       <DependentUpon>Page_textPods.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
@@ -60,13 +60,13 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Public_Pages\Page_NotePage.xaml.cs">
+    <Compile Include="Views\Pages\Page_NotePage.xaml.cs">
       <DependentUpon>Page_NotePage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Pages\Page_Sprite.xaml.cs">
+    <Compile Include="Views\Pages\Page_Sprite.xaml.cs">
       <DependentUpon>Page_Sprite.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Pages\Page_ThemeColor.xaml.cs">
+    <Compile Include="Views\Pages\Page_ThemeColor.xaml.cs">
       <DependentUpon>Page_ThemeColor.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\Images.Designer.cs">
@@ -74,117 +74,119 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Images.resx</DependentUpon>
     </Compile>
-    <Compile Include="Public_Function\MessageBoxTimeout.cs" />
+    <Compile Include="TaskPane\MessageBoxTimeout.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Helper\YouDao.cs" />
-    <Compile Include="Public_Wpf\Wpf_FileSteward.xaml.cs">
+    <Compile Include="Helpers\YouDao.cs" />
+    <Compile Include="Views\Windows\System\Wpf_FileSteward.xaml.cs">
       <DependentUpon>Wpf_FileSteward.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_ColorAdjust.xaml.cs">
+    <Compile Include="Views\Windows\Color\Wpf_ColorAdjust.xaml.cs">
       <DependentUpon>Wpf_ColorAdjust.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\SuperClipboard\Wpf_Clipboard.xaml.cs">
+    <Compile Include="Views\Windows\System\Wpf_Clipboard.xaml.cs">
       <DependentUpon>Wpf_Clipboard.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_colorTheme.xaml.cs">
+    <Compile Include="Views\Windows\Color\Wpf_colorTheme.xaml.cs">
       <DependentUpon>Wpf_colorTheme.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_crossPage.xaml.cs">
+    <Compile Include="Views\Windows\Layout\Wpf_crossPage.xaml.cs">
       <DependentUpon>Wpf_crossPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Colortheif.xaml.cs">
+    <Compile Include="Views\Windows\Color\Wpf_Colortheif.xaml.cs">
       <DependentUpon>Wpf_Colortheif.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_About.xaml.cs">
+    <Compile Include="Views\Windows\System\Wpf_About.xaml.cs">
       <DependentUpon>Wpf_About.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_PhotoGallery.xaml.cs">
+    <Compile Include="Views\Windows\Media\Wpf_PhotoGallery.xaml.cs">
       <DependentUpon>Wpf_PhotoGallery.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Publish.xaml.cs">
+    <Compile Include="Views\Windows\Media\Wpf_Publish.xaml.cs">
       <DependentUpon>Wpf_Publish.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_superGuide.xaml.cs">
+    <Compile Include="Views\Windows\System\Wpf_superGuide.xaml.cs">
       <DependentUpon>Wpf_superGuide.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_UnitName.xaml.cs">
+    <Compile Include="Views\Windows\Text\Wpf_UnitName.xaml.cs">
       <DependentUpon>Wpf_UnitName.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_VoiceAssistant.xaml.cs">
+    <Compile Include="Views\Windows\System\Wpf_VoiceAssistant.xaml.cs">
       <DependentUpon>Wpf_VoiceAssistant.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_waterMark.xaml.cs">
+    <Compile Include="Views\Windows\Layout\Wpf_waterMark.xaml.cs">
       <DependentUpon>Wpf_waterMark.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Gradient.xaml.cs">
+    <Compile Include="Views\Windows\Color\Wpf_Gradient.xaml.cs">
       <DependentUpon>Wpf_Gradient.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_ImageExport.xaml.cs">
+    <Compile Include="Views\Windows\Media\Wpf_ImageExport.xaml.cs">
       <DependentUpon>Wpf_ImageExport.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_InfoDelete.xaml.cs">
+    <Compile Include="Views\Windows\System\Wpf_InfoDelete.xaml.cs">
       <DependentUpon>Wpf_InfoDelete.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_MasterSet.xaml.cs">
+    <Compile Include="Views\Windows\System\Wpf_MasterSet.xaml.cs">
       <DependentUpon>Wpf_MasterSet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_LikeChat.xaml.cs">
+    <Compile Include="Views\Windows\System\Wpf_LikeChat.xaml.cs">
       <DependentUpon>Wpf_LikeChat.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Mockup.xaml.cs">
+    <Compile Include="Views\Windows\Layout\Wpf_Mockup.xaml.cs">
       <DependentUpon>Wpf_Mockup.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_NameUnification.xaml.cs">
+    <Compile Include="Views\Windows\Text\Wpf_NameUnification.xaml.cs">
       <DependentUpon>Wpf_NameUnification.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_shapeCopy.xaml.cs">
+    <Compile Include="Views\Windows\Shape\Wpf_shapeCopy.xaml.cs">
       <DependentUpon>Wpf_shapeCopy.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf__Pagesize.xaml.cs">
+    <Compile Include="Views\Windows\Layout\Wpf__Pagesize.xaml.cs">
       <DependentUpon>Wpf__Pagesize.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_shapeCohesion.xaml.cs">
+    <Compile Include="Views\Windows\Shape\Wpf_shapeCohesion.xaml.cs">
       <DependentUpon>Wpf_shapeCohesion.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_ShapeGlow.xaml.cs">
+    <Compile Include="Views\Windows\Shape\Wpf_ShapeGlow.xaml.cs">
       <DependentUpon>Wpf_ShapeGlow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_ShapeShodw.xaml.cs">
+    <Compile Include="Views\Windows\Shape\Wpf_ShapeShodw.xaml.cs">
       <DependentUpon>Wpf_ShapeShodw.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Tools.xaml.cs">
+    <Compile Include="Views\Windows\Shape\Wpf_Tools.xaml.cs">
       <DependentUpon>Wpf_Tools.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_UniPa.xaml.cs">
+    <Compile Include="Views\Windows\Text\Wpf_UniPa.xaml.cs">
       <DependentUpon>Wpf_UniPa.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Customize\XWindow1.xaml.cs">
+    <Compile Include="Views\Controls\XWindow1.xaml.cs">
       <DependentUpon>XWindow1.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_ShpStyle.xaml.cs">
+    <Compile Include="Views\Windows\Shape\Wpf_ShpStyle.xaml.cs">
       <DependentUpon>Wpf_ShpStyle.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Qrcode.xaml.cs">
+    <Compile Include="Views\Windows\Media\Wpf_Qrcode.xaml.cs">
       <DependentUpon>Wpf_Qrcode.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_SplitPPT.xaml.cs">
+    <Compile Include="Views\Windows\Media\Wpf_SplitPPT.xaml.cs">
       <DependentUpon>Wpf_SplitPPT.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Manuscript.xaml.cs">
+    <Compile Include="Views\Windows\Text\Wpf_Manuscript.xaml.cs">
       <DependentUpon>Wpf_Manuscript.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_Polygon.xaml.cs">
+    <Compile Include="Views\Windows\Shape\Wpf_Polygon.xaml.cs">
       <DependentUpon>Wpf_Polygon.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Public_Wpf\Wpf_MaterialExport.xaml.cs">
+    <Compile Include="Views\Windows\Color\Wpf_MaterialExport.xaml.cs">
       <DependentUpon>Wpf_MaterialExport.xaml</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Public_Customize\Con_TextTools.resx">
+    <EmbeddedResource Include="Views\Controls\Con_TextTools.resx">
+      <LogicalName>PresPio.Con_TextTools.resources</LogicalName>
       <DependentUpon>Con_TextTools.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Public_Customize\Use_Color.resx">
+    <EmbeddedResource Include="Views\Controls\Use_Color.resx">
+      <LogicalName>PresPio.Use_Color.resources</LogicalName>
       <DependentUpon>Use_Color.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Images.resx">
@@ -196,11 +198,13 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="MyRibbon.resx">
+    <EmbeddedResource Include="Ribbon\MyRibbon.resx">
+      <LogicalName>PresPio.MyRibbon.resources</LogicalName>
       <DependentUpon>MyRibbon.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="TaskPanelController.resx">
+    <EmbeddedResource Include="TaskPane\TaskPanelController.resx">
+      <LogicalName>PresPio.TaskPanelController.resources</LogicalName>
       <DependentUpon>TaskPanelController.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="app.config" />
@@ -215,19 +219,19 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="MyRibbon.cs">
+    <Compile Include="Ribbon\MyRibbon.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="MyRibbon.Designer.cs">
+    <Compile Include="Ribbon\MyRibbon.Designer.cs">
       <DependentUpon>MyRibbon.cs</DependentUpon>
     </Compile>
-    <Compile Include="TaskPanelController.cs">
+    <Compile Include="TaskPane\TaskPanelController.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="TaskPanelController.Designer.cs">
+    <Compile Include="TaskPane\TaskPanelController.Designer.cs">
       <DependentUpon>TaskPanelController.cs</DependentUpon>
     </Compile>
-    <Compile Include="ThisAddIn.cs">
+    <Compile Include="AddIn\ThisAddIn.cs">
       <SubType>Code</SubType>
     </Compile>
     <None Include="Resources\Fluents.ttf" />
@@ -248,7 +252,8 @@
     <Resource Include="Images\FormImg\recent %287%29.png" />
     <Resource Include="Images\FormImg\recent %288%29.png" />
     <Resource Include="Images\FormImg\recent %289%29.png" />
-    <EmbeddedResource Include="Public_Data\GuideData.xml">
+    <EmbeddedResource Include="Data\GuideData.xml">
+      <LogicalName>PresPio.Public_Data.GuideData.xml</LogicalName>
       <CustomToolNamespace>UserData</CustomToolNamespace>
     </EmbeddedResource>
     <Content Include="Images\Icons\0-LOGO.ico" />
@@ -459,159 +464,159 @@
       <SubType>Designer</SubType>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
     </Page>
-    <Page Include="Public_Pages\Page_NotePage.xaml">
+    <Page Include="Views\Pages\Page_NotePage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Pages\Page_Sprite.xaml">
+    <Page Include="Views\Pages\Page_Sprite.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Pages\Page_ThemeColor.xaml">
+    <Page Include="Views\Pages\Page_ThemeColor.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Pages\Page_ColorPane.xaml">
+    <Page Include="Views\Pages\Page_ColorPane.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Pages\Page_textPods.xaml">
+    <Page Include="Views\Pages\Page_textPods.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_FileSteward.xaml">
+    <Page Include="Views\Windows\System\Wpf_FileSteward.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_ColorAdjust.xaml">
+    <Page Include="Views\Windows\Color\Wpf_ColorAdjust.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Public_Wpf\SuperClipboard\Wpf_Clipboard.xaml">
+    <Page Include="Views\Windows\System\Wpf_Clipboard.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_colorTheme.xaml">
+    <Page Include="Views\Windows\Color\Wpf_colorTheme.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_crossPage.xaml">
+    <Page Include="Views\Windows\Layout\Wpf_crossPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Colortheif.xaml">
+    <Page Include="Views\Windows\Color\Wpf_Colortheif.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_About.xaml">
+    <Page Include="Views\Windows\System\Wpf_About.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_PhotoGallery.xaml">
+    <Page Include="Views\Windows\Media\Wpf_PhotoGallery.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Publish.xaml">
+    <Page Include="Views\Windows\Media\Wpf_Publish.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_superGuide.xaml">
+    <Page Include="Views\Windows\System\Wpf_superGuide.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_UnitName.xaml">
+    <Page Include="Views\Windows\Text\Wpf_UnitName.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_VoiceAssistant.xaml">
+    <Page Include="Views\Windows\System\Wpf_VoiceAssistant.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_waterMark.xaml">
+    <Page Include="Views\Windows\Layout\Wpf_waterMark.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Gradient.xaml">
+    <Page Include="Views\Windows\Color\Wpf_Gradient.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_ImageExport.xaml">
+    <Page Include="Views\Windows\Media\Wpf_ImageExport.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_InfoDelete.xaml">
+    <Page Include="Views\Windows\System\Wpf_InfoDelete.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_MasterSet.xaml">
+    <Page Include="Views\Windows\System\Wpf_MasterSet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_LikeChat.xaml">
+    <Page Include="Views\Windows\System\Wpf_LikeChat.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Mockup.xaml">
+    <Page Include="Views\Windows\Layout\Wpf_Mockup.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_NameUnification.xaml">
+    <Page Include="Views\Windows\Text\Wpf_NameUnification.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_shapeCopy.xaml">
+    <Page Include="Views\Windows\Shape\Wpf_shapeCopy.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf__Pagesize.xaml">
+    <Page Include="Views\Windows\Layout\Wpf__Pagesize.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_shapeCohesion.xaml">
+    <Page Include="Views\Windows\Shape\Wpf_shapeCohesion.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_ShapeGlow.xaml">
+    <Page Include="Views\Windows\Shape\Wpf_ShapeGlow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_ShapeShodw.xaml">
+    <Page Include="Views\Windows\Shape\Wpf_ShapeShodw.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Tools.xaml">
+    <Page Include="Views\Windows\Shape\Wpf_Tools.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_UniPa.xaml">
+    <Page Include="Views\Windows\Text\Wpf_UniPa.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Customize\XWindow1.xaml">
+    <Page Include="Views\Controls\XWindow1.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_ShpStyle.xaml">
+    <Page Include="Views\Windows\Shape\Wpf_ShpStyle.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Qrcode.xaml">
+    <Page Include="Views\Windows\Media\Wpf_Qrcode.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_SplitPPT.xaml">
+    <Page Include="Views\Windows\Media\Wpf_SplitPPT.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Manuscript.xaml">
+    <Page Include="Views\Windows\Text\Wpf_Manuscript.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_Polygon.xaml">
+    <Page Include="Views\Windows\Shape\Wpf_Polygon.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Public_Wpf\Wpf_MaterialExport.xaml">
+    <Page Include="Views\Windows\Color\Wpf_MaterialExport.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -651,10 +656,10 @@
     <Resource Include="Resources\Icons\*.png" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Public_Wpf\Models\ImageInfo.cs" />
-    <Compile Include="Public_Wpf\Services\ColorAnalyzer.cs" />
-    <Compile Include="Public_Wpf\Services\DatabaseService.cs" />
-    <Compile Include="Public_Wpf\Models\SettingInfo.cs" />
+    <Compile Include="Models\ImageInfo.cs" />
+    <Compile Include="Services\ColorAnalyzer.cs" />
+    <Compile Include="Services\DatabaseService.cs" />
+    <Compile Include="Models\SettingInfo.cs" />
   </ItemGroup>
   <!-- VS 调试支持：Debug 构建后自动把加载项注册到 HKCU 并指向本次输出目录，
        使 F5 启动 PowerPoint 时加载刚构建的 DLL。设 AutoRegisterDebug=false 可关闭。 -->
