@@ -12,7 +12,7 @@ namespace PresPio
 
         private void elementHost1_VisibleChanged(object sender, EventArgs e)
             {
-            MyRibbon RB = Globals.Ribbons.Ribbon1;
+            MyRibbon RB = AddinState.Ribbons.Ribbon1;
             RB.splitButton15.Enabled = true;
             }
         }

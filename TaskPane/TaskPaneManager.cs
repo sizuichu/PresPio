@@ -30,7 +30,7 @@ namespace PresPio.Public_Function
 
         public Pane GetOrCreateTaskPane(string url, string title = "iDesk plus", int width = 450)
             {
-            var hwnd = Globals.ThisAddIn.Application.ActiveWindow.HWND;
+            var hwnd = AddinState.PowerPointAddIn.Application.ActiveWindow.HWND;
 
             if (_taskPanes.TryGetValue(hwnd, out var existingPane))
                 {
@@ -42,7 +42,7 @@ namespace PresPio.Public_Function
                 }
 
             var windowControl = new TaskPanelController();
-            var taskPane = Globals.ThisAddIn.CustomTaskPanes.Add(windowControl, title);
+            var taskPane = AddinState.PowerPointAddIn.CustomTaskPanes.Add(windowControl, title);
 
             _taskPanes[hwnd] = taskPane;
             _controllers[hwnd] = windowControl;
@@ -66,7 +66,7 @@ namespace PresPio.Public_Function
 
         public void HideTaskPane()
             {
-            var hwnd = Globals.ThisAddIn.Application.ActiveWindow.HWND;
+            var hwnd = AddinState.PowerPointAddIn.Application.ActiveWindow.HWND;
             if (_taskPanes.TryGetValue(hwnd, out var taskPane))
                 {
                 taskPane.Visible = false;
@@ -75,7 +75,7 @@ namespace PresPio.Public_Function
 
         public void CloseTaskPane()
             {
-            var hwnd = Globals.ThisAddIn.Application.ActiveWindow.HWND;
+            var hwnd = AddinState.PowerPointAddIn.Application.ActiveWindow.HWND;
             if (_taskPanes.TryGetValue(hwnd, out var taskPane))
                 {
                 taskPane.Visible = false;
@@ -84,7 +84,7 @@ namespace PresPio.Public_Function
                     controller.Dispose();
                     _controllers.Remove(hwnd);
                     }
-                Globals.ThisAddIn.CustomTaskPanes.Remove(taskPane);
+                AddinState.PowerPointAddIn.CustomTaskPanes.Remove(taskPane);
                 _taskPanes.Remove(hwnd);
                 }
             }
@@ -101,7 +101,7 @@ namespace PresPio.Public_Function
                         controller.Dispose();
                         _controllers.Remove(hwnd);
                         }
-                    Globals.ThisAddIn.CustomTaskPanes.Remove(taskPane);
+                    AddinState.PowerPointAddIn.CustomTaskPanes.Remove(taskPane);
                     _taskPanes.Remove(hwnd);
                     }
                 }
@@ -114,7 +114,7 @@ namespace PresPio.Public_Function
 
         public TaskPanelController GetCurrentController()
             {
-            var hwnd = Globals.ThisAddIn.Application.ActiveWindow.HWND;
+            var hwnd = AddinState.PowerPointAddIn.Application.ActiveWindow.HWND;
             _controllers.TryGetValue(hwnd, out var controller);
             return controller;
             }

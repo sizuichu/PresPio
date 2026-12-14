@@ -20,39 +20,39 @@ namespace PresPio
         [DispId(8)] string ControlLabel(object c);
     }
 
-    internal static class Globals
+    internal static class AddinState
     {
-        internal static ThisAddIn ThisAddIn;
+        internal static PowerPointAddIn PowerPointAddIn;
         internal static class Ribbons { internal static MyRibbon Ribbon1; }
     }
 
     [ComVisible(true), Guid("BFBF765A-8544-4468-8604-25432174A608")]
     [ProgId("iDeskPlus.PowerPoint"), ClassInterface(ClassInterfaceType.None)]
     [ComDefaultInterface(typeof(IRibbonCallbacks))]
-    public partial class ThisAddIn : IRibbonCallbacks, IDTExtensibility2, IRibbonExtensibility, ICustomTaskPaneConsumer
+    public partial class PowerPointAddIn : IRibbonCallbacks, IDTExtensibility2, IRibbonExtensibility, ICustomTaskPaneConsumer
     {
         internal PowerPoint.Application Application;
         internal readonly PaneCollection CustomTaskPanes = new PaneCollection();
-        private MyRibbon Ribbon => Globals.Ribbons.Ribbon1;
+        private MyRibbon Ribbon => AddinState.Ribbons.Ribbon1;
 
         public void OnConnection(object application, ext_ConnectMode mode, object addIn, ref Array custom)
         {
             Application = (PowerPoint.Application)application;
-            Globals.ThisAddIn = this;
+            AddinState.PowerPointAddIn = this;
             WpfHost.Initialize(); // 初始化 WPF 应用、主题与窗口 Owner 绑定（须先于窗体创建）
-            Globals.Ribbons.Ribbon1 = new MyRibbon();
-            ThisAddIn_Startup(this, EventArgs.Empty);
+            AddinState.Ribbons.Ribbon1 = new MyRibbon();
+            PowerPointAddIn_Startup(this, EventArgs.Empty);
         }
 
         public void OnDisconnection(ext_DisconnectMode mode, ref Array custom)
         {
-            try { ThisAddIn_Shutdown(this, EventArgs.Empty); }
+            try { PowerPointAddIn_Shutdown(this, EventArgs.Empty); }
             finally
             {
                 CustomTaskPanes.Clear();
                 TaskPaneShared.taskPane = null;
-                Globals.Ribbons.Ribbon1 = null;
-                Globals.ThisAddIn = null;
+                AddinState.Ribbons.Ribbon1 = null;
+                AddinState.PowerPointAddIn = null;
                 Application = null;
             }
         }

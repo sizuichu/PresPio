@@ -60,7 +60,7 @@ namespace PresPio
 
         private void PageWindow_Loaded(object sender, RoutedEventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             if (app?.ActivePresentation != null)
                 {
                 currentHeight = (float)app.ActivePresentation.PageSetup.SlideHeight;

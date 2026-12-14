@@ -15,7 +15,7 @@ using Microsoft.Office.Core;
 using Microsoft.Office.Interop.PowerPoint;
 
 using PresPio.Properties;
-using static PresPio.ThisAddIn;
+using static PresPio.PowerPointAddIn;
 using Color = System.Drawing.Color;
 using Control = System.Windows.Forms.Control;
 using MessageBox = System.Windows.Forms.MessageBox;
@@ -35,18 +35,18 @@ namespace PresPio
             {
             if (System.Windows.Application.Current == null) new App().InitializeComponent(); //加载WPF
 
-            app = Globals.ThisAddIn.Application;//初始化项目
+            app = AddinState.PowerPointAddIn.Application;//初始化项目
 
             //设置
             checkBox1.Checked = Properties.Settings.Default.Replace;//保留格式选项
             checkBox2.Checked = Properties.Settings.Default.TextBoxAuto;                                                    //菜单设置
             //菜单设置
-            Globals.Ribbons.Ribbon1.group2.Visible = Properties.Settings.Default.Group2;
-            Globals.Ribbons.Ribbon1.group3.Visible = Properties.Settings.Default.Group3;
-            Globals.Ribbons.Ribbon1.group4.Visible = Properties.Settings.Default.Group4;
-            Globals.Ribbons.Ribbon1.group5.Visible = Properties.Settings.Default.Group5;
-            Globals.Ribbons.Ribbon1.tab2.Visible = Properties.Settings.Default.Group6;
-            //Globals.Ribbons.Ribbon1.group7.Visible = Properties.Settings.Default.Group7;
+            AddinState.Ribbons.Ribbon1.group2.Visible = Properties.Settings.Default.Group2;
+            AddinState.Ribbons.Ribbon1.group3.Visible = Properties.Settings.Default.Group3;
+            AddinState.Ribbons.Ribbon1.group4.Visible = Properties.Settings.Default.Group4;
+            AddinState.Ribbons.Ribbon1.group5.Visible = Properties.Settings.Default.Group5;
+            AddinState.Ribbons.Ribbon1.tab2.Visible = Properties.Settings.Default.Group6;
+            //AddinState.Ribbons.Ribbon1.group7.Visible = Properties.Settings.Default.Group7;
             }
 
         //以下为公用字段
@@ -294,11 +294,11 @@ namespace PresPio
 
         private void button13_Click(object sender, EventArgs e)
             {
-            PowerPoint.Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            PowerPoint.Selection sel = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionShapes)
                 {
                 PowerPoint.ShapeRange shapeRange = sel.ShapeRange;
-                PowerPoint.Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
+                PowerPoint.Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
                 float w = slide.Master.Width;
                 float h = slide.Master.Height;
 
@@ -319,7 +319,7 @@ namespace PresPio
                         newShape.Select(Office.MsoTriState.msoFalse); // 取消选择新添加的矩形
 
                         string strCmd = "ShapesIntersect";
-                        Globals.ThisAddIn.Application.CommandBars.ExecuteMso(strCmd); // 执行相交操作
+                        AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso(strCmd); // 执行相交操作
                         }
                     }
                 }
@@ -579,15 +579,15 @@ namespace PresPio
 
         private void button20_Click(object sender, EventArgs e)
             {
-            Selection selection = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            Selection selection = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
             if (selection.Type == PpSelectionType.ppSelectionNone)
                 {
                 Growl.WarningGlobal("可选中形状和图片元素导出为EMF；选中多页幻灯片，只导出其中的图片元素");
                 return;
                 }
 
-            string presentationName = Path.GetFileNameWithoutExtension(Globals.ThisAddIn.Application.ActivePresentation.Name);
-            string exportFolderPath = Globals.ThisAddIn.Application.ActivePresentation.Path + "\\" + presentationName + " 的元素\\";
+            string presentationName = Path.GetFileNameWithoutExtension(AddinState.PowerPointAddIn.Application.ActivePresentation.Name);
+            string exportFolderPath = AddinState.PowerPointAddIn.Application.ActivePresentation.Path + "\\" + presentationName + " 的元素\\";
             if (!Directory.Exists(exportFolderPath))
                 {
                 Directory.CreateDirectory(exportFolderPath);
@@ -788,12 +788,12 @@ namespace PresPio
 
         private void button23_Click(object sender, EventArgs e)
             {
-            Slides slides = Globals.ThisAddIn.Application.ActivePresentation.Slides;
-            Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
+            Slides slides = AddinState.PowerPointAddIn.Application.ActivePresentation.Slides;
+            Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
             if (Control.ModifierKeys.HasFlag(Keys.Control))
                 {
                 // 如果按下了 Ctrl 键，则清空当前幻灯片的所有形状和版式
-                var app = Globals.ThisAddIn.Application;
+                var app = AddinState.PowerPointAddIn.Application;
                 var layout = slide.CustomLayout;
                 DeleteShapes(layout.Shapes);
                 DeleteShapes(slide.Shapes);
@@ -2026,7 +2026,7 @@ namespace PresPio
 
         private void button75_Click(object sender, EventArgs e)
             {
-            PowerPoint.Application app = Globals.ThisAddIn.Application;
+            PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = sel.SlideRange[1];
 
@@ -2320,7 +2320,7 @@ namespace PresPio
                         }
                     }
                 //slide.Shapes.Range(shps.ToArray()).Select(MsoTriState.msoTrue);
-                Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
+                AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
                 return;
                 }
             List<string> shps2 = new List<string>();
@@ -2335,7 +2335,7 @@ namespace PresPio
                     }
                 }
             //slide.Shapes.Range(shps2.ToArray()).Select(MsoTriState.msoTrue);
-            Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
+            AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
             }
 
         private void button79_Click(object sender, EventArgs e)
@@ -2535,7 +2535,7 @@ namespace PresPio
                 {
                 if (sel.Type == PpSelectionType.ppSelectionShapes)
                     {
-                    Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectEditPoints");
+                    AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectEditPoints");
                     }
                 else
                     {
@@ -2553,7 +2553,7 @@ namespace PresPio
                 PowerPoint.ShapeRange shr = sel.ShapeRange;
                 if (shr.Type == MsoShapeType.msoPicture)
                     {
-                    Globals.ThisAddIn.Application.CommandBars.ExecuteMso("PicturesCompress");
+                    AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("PicturesCompress");
                     Growl.WarningGlobal("压缩窗体已开启！");
                     }
                 else
@@ -2582,7 +2582,7 @@ namespace PresPio
                 PowerPoint.ShapeRange shr = sel.ShapeRange;
                 if (shr.Type == MsoShapeType.msoPicture)
                     {
-                    Globals.ThisAddIn.Application.CommandBars.ExecuteMso("PictureResetAndSize");
+                    AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("PictureResetAndSize");
                     }
                 else
                     {
@@ -2633,7 +2633,7 @@ namespace PresPio
 
         private void button78_Click(object sender, EventArgs e)
             {
-            Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
+            AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
             }
 
         private void button95_Click_1(object sender, EventArgs e)
@@ -2725,7 +2725,7 @@ namespace PresPio
 
                         // 执行减去命令
                         string strCmd = "ShapesIntersect";
-                        Globals.ThisAddIn.Application.CommandBars.ExecuteMso(strCmd); // 执行减去
+                        AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso(strCmd); // 执行减去
 
                         // 检查新创建的矩形形状是否还存在并删除
                         try
@@ -2794,12 +2794,12 @@ namespace PresPio
 
         private void button111_Click(object sender, EventArgs e)
             {
-            Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
+            AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
             }
 
         private void button112_Click(object sender, EventArgs e)
             {
-            Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsUngroup");//组合
+            AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectsUngroup");//组合
             }
 
         private void button85_Click(object sender, EventArgs e)
@@ -2887,7 +2887,7 @@ namespace PresPio
 
         private void button115_Click(object sender, EventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             Slide slide = app.ActiveWindow.View.Slide;
             Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PpSelectionType.ppSelectionShapes)
@@ -3059,7 +3059,7 @@ namespace PresPio
                 {
                 // 初始化TaskPane
                 Con_TextTools con_Tools = new Con_TextTools();
-                TaskPaneShared.taskPane = Globals.ThisAddIn.CustomTaskPanes.Add(con_Tools, "文本助手");
+                TaskPaneShared.taskPane = AddinState.PowerPointAddIn.CustomTaskPanes.Add(con_Tools, "文本助手");
                 TaskPaneShared.taskPane.DockPosition = MsoCTPDockPosition.msoCTPDockPositionRight;
                 TaskPaneShared.taskPane.DockPositionRestrict = MsoCTPDockPositionRestrict.msoCTPDockPositionRestrictNone;
                 TaskPaneShared.taskPane.Width = 340;
@@ -3071,7 +3071,7 @@ namespace PresPio
                 if (TaskPaneShared.taskPane != null)
                     {
                     TaskPaneShared.taskPane.Visible = false;
-                    Globals.ThisAddIn.CustomTaskPanes.Remove(TaskPaneShared.taskPane);
+                    AddinState.PowerPointAddIn.CustomTaskPanes.Remove(TaskPaneShared.taskPane);
                     TaskPaneShared.taskPane.Dispose();
                     TaskPaneShared.taskPane = null; // 清理引用
                     }
@@ -3087,7 +3087,7 @@ namespace PresPio
 
         private void taskpane4_VisibleChanged(object sender, EventArgs e)//回调用户窗体事件
             {
-            MyRibbon ribbon = Globals.Ribbons.Ribbon1;//获得功能区
+            MyRibbon ribbon = AddinState.Ribbons.Ribbon1;//获得功能区
             if (TaskPaneShared.taskPane.Visible)
                 {
                 ribbon.toggleButton4.Checked = true;
@@ -3125,7 +3125,7 @@ namespace PresPio
             {
             //Wpf_Tools wpf_Tools = new Wpf_Tools();
             //wpf_Tools.Show();
-            //var ribbon = Globals.Ribbons.Ribbon1; // 获取功能区实例
+            //var ribbon = AddinState.Ribbons.Ribbon1; // 获取功能区实例
             //ribbon.group5.Visible = false;
             }
 
@@ -3135,7 +3135,7 @@ namespace PresPio
 
         private void button108_Click_1(object sender, EventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PpSelectionType.ppSelectionShapes)
                 {
@@ -3425,7 +3425,7 @@ namespace PresPio
 
                         // 执行“转换为形状”命令
                         string strCmd = "ConvertTextToSmartArt";
-                        Globals.ThisAddIn.Application.CommandBars.ExecuteMso(strCmd); // 转换为形状
+                        AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso(strCmd); // 转换为形状
 
                         // 在这里可以进行进一步处理，比如调整形状属性等
                         }
@@ -3709,7 +3709,7 @@ namespace PresPio
 
         private void button8_Click_1(object sender, EventArgs e)
             {
-            Globals.ThisAddIn.Application.CommandBars.ExecuteMso("MSPPTInsertTableofContents");//插入缩放
+            AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("MSPPTInsertTableofContents");//插入缩放
             }
 
         //发光质感功能开始
@@ -4506,8 +4506,8 @@ namespace PresPio
             {
             try
                 {
-                Slide oSld = Globals.ThisAddIn.Application.ActiveWindow.Selection.SlideRange[1];
-                foreach (PowerPoint.Shape oShp in Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange)
+                Slide oSld = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.SlideRange[1];
+                foreach (PowerPoint.Shape oShp in AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange)
                     {
                     if (oShp.HasTextFrame == MsoTriState.msoTrue)
                         {
@@ -4657,8 +4657,8 @@ namespace PresPio
             {
             try
                 {
-                Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsAlignCenterHorizontalSmart");
-                Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsAlignMiddleVerticalSmart");
+                AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectsAlignCenterHorizontalSmart");
+                AddinState.PowerPointAddIn.Application.CommandBars.ExecuteMso("ObjectsAlignMiddleVerticalSmart");
                 }
             catch
                 {
@@ -5059,7 +5059,7 @@ namespace PresPio
 
         private void button152_Click(object sender, EventArgs e)
             {
-            PowerPoint.Application app = Globals.ThisAddIn.Application;
+            PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Slide slide = app.ActiveWindow.Selection.SlideRange[1];
             PowerPoint.Shape selectedShape = app.ActiveWindow.Selection.ShapeRange[1];
             List<PowerPoint.Shape> surroundingShapes = new List<PowerPoint.Shape>();
@@ -5156,7 +5156,7 @@ namespace PresPio
         private void button147_Click_1(object sender, EventArgs e)
             {
             // 获取选择的形状
-            var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+            var selectedShapes = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
             if (selectedShapes.Count < 2)
                 {
@@ -5181,7 +5181,7 @@ namespace PresPio
         private void button153_Click(object sender, EventArgs e)
             {
             // 获取选择的形状
-            var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+            var selectedShapes = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
             if (selectedShapes.Count < 2)
                 {
@@ -5205,7 +5205,7 @@ namespace PresPio
 
         private void button154_Click(object sender, EventArgs e)
             {       // 获取选择的形状
-            var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+            var selectedShapes = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
             if (selectedShapes.Count < 2)
                 {
@@ -5230,7 +5230,7 @@ namespace PresPio
         private void button156_Click(object sender, EventArgs e)
             {
             // 获取选择的形状
-            var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+            var selectedShapes = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
             if (selectedShapes.Count < 2)
                 {
@@ -5255,7 +5255,7 @@ namespace PresPio
         private void button155_Click(object sender, EventArgs e)
             {
             // 获取选择的形状
-            var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+            var selectedShapes = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
             if (selectedShapes.Count < 2)
                 {
@@ -5280,7 +5280,7 @@ namespace PresPio
         private void button157_Click(object sender, EventArgs e)
             {
             // 获取选定的形状
-            var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+            var selectedShapes = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
             // 确保选定了至少两个形状
             if (selectedShapes.Count < 2)
@@ -5309,7 +5309,7 @@ namespace PresPio
         /// <exception cref="Exception"></exception>
         public List<PowerPoint.Shape> GetShapesInSelectedGroup()
             {
-            PowerPoint.Application pptApplication = Globals.ThisAddIn.Application;
+            PowerPoint.Application pptApplication = AddinState.PowerPointAddIn.Application;
             PowerPoint.Selection selection = pptApplication.ActiveWindow.Selection;
 
             if (selection.Type != PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -5343,7 +5343,7 @@ namespace PresPio
 
         private void button127_Click(object sender, EventArgs e)
             {
-            PowerPoint.Application pptApp = Globals.ThisAddIn.Application;
+            PowerPoint.Application pptApp = AddinState.PowerPointAddIn.Application;
             PowerPoint.Selection sel = pptApp.ActiveWindow.Selection;
 
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -5518,7 +5518,7 @@ namespace PresPio
 
         private void button172_Click(object sender, EventArgs e)
             {
-            var selection = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            var selection = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
             var slide = app.ActiveWindow.View.Slide;
 
             // 检查是否有选择
@@ -5593,7 +5593,7 @@ namespace PresPio
             //openFileDialog.Multiselect = true;
             //if (openFileDialog.ShowDialog()==DialogResult.OK)
             //    {
-            //    PowerPoint.Application app = Globals.ThisAddIn.Application;
+            //    PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             //    PowerPoint.Presentation destinationPresentation = app.ActivePresentation;
             //    foreach (string file in openFileDialog.FileNames)
             //        {
@@ -5688,8 +5688,8 @@ namespace PresPio
 
         private void splitButton13_Click(object sender, EventArgs e)
             {
-            Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
-            var app = Globals.ThisAddIn.Application;
+            Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
+            var app = AddinState.PowerPointAddIn.Application;
 
             Selection sel = app.ActiveWindow.Selection;
 
@@ -5730,13 +5730,13 @@ namespace PresPio
         /// <param name="shapeType"></param>
         public void DeleteShapesByType(MsoShapeType shapeType, string name)
             {
-            PowerPoint.Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            PowerPoint.Selection sel = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
             int count = 0;
 
             if (Control.ModifierKeys.HasFlag(Keys.Control))
                 {
                 // 删除整个文档的指定类型的形状
-                foreach (PowerPoint.Slide slide in Globals.ThisAddIn.Application.ActivePresentation.Slides)
+                foreach (PowerPoint.Slide slide in AddinState.PowerPointAddIn.Application.ActivePresentation.Slides)
                     {
                     foreach (PowerPoint.Shape shape in slide.Shapes)
                         {
@@ -5786,7 +5786,7 @@ namespace PresPio
                 else
                     {
                     // 如果没有选中幻灯片，则删除当前幻灯片中的指定类型的形状
-                    PowerPoint.Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
+                    PowerPoint.Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
                     for (int i = slide.Shapes.Count ; i >= 1 ; i--)
                         {
                         PowerPoint.Shape shape = slide.Shapes[i];
@@ -5811,13 +5811,13 @@ namespace PresPio
         private void button91_Click(object sender, EventArgs e)
             {
             // 获取当前活动窗口的幻灯片
-            Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
+            Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
 
             // 判断是否按下 Ctrl 键
             if (Control.ModifierKeys.HasFlag(Keys.Control))
                 {
                 // 删除整个文档的动画
-                foreach (Slide s in Globals.ThisAddIn.Application.ActivePresentation.Slides)
+                foreach (Slide s in AddinState.PowerPointAddIn.Application.ActivePresentation.Slides)
                     {
                     int num1 = s.TimeLine.MainSequence.Count;
                     for (int i1 = num1 ; i1 > 0 ; i1--)
@@ -5833,7 +5833,7 @@ namespace PresPio
             else
                 {
                 // 获取当前活动窗口的选中对象
-                Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+                Selection sel = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
                 // 判断选中对象的类型
                 if (sel.Type == PpSelectionType.ppSelectionSlides)
                     {
@@ -5853,10 +5853,10 @@ namespace PresPio
                 else
                     {
                     // 如果没有选中幻灯片，则删除当前幻灯片中的所有动画效果
-                    int num = Globals.ThisAddIn.Application.ActiveWindow.View.Slide.TimeLine.MainSequence.Count;
+                    int num = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide.TimeLine.MainSequence.Count;
                     for (int i = num ; i > 0 ; i--)
                         {
-                        Effect effect = Globals.ThisAddIn.Application.ActiveWindow.View.Slide.TimeLine.MainSequence[i];
+                        Effect effect = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide.TimeLine.MainSequence[i];
                         effect.Delete();
                         }
                     }
@@ -5890,7 +5890,7 @@ namespace PresPio
 
         private void button177_Click(object sender, EventArgs e)
             {
-            PowerPoint.Presentation presentation = Globals.ThisAddIn.Application.ActivePresentation;
+            PowerPoint.Presentation presentation = AddinState.PowerPointAddIn.Application.ActivePresentation;
             PowerPoint.Slides slides = presentation.Slides;
             int count = slides.Count;
             int n = 0;
@@ -5909,7 +5909,7 @@ namespace PresPio
             if (n > 0)
                 {
                 message = "已删除 " + n + " 张空白页。";
-                Globals.ThisAddIn.Application.StartNewUndoEntry();
+                AddinState.PowerPointAddIn.Application.StartNewUndoEntry();
                 }
             else
                 {
@@ -6010,7 +6010,7 @@ namespace PresPio
 
         private void button190_Click(object sender, EventArgs e)
             {// 获取当前活动窗口的选中对象
-            Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            Selection sel = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
             int count = 0; // 统计删除的文本框数目
 
             // 判断选中对象的类型
@@ -6037,7 +6037,7 @@ namespace PresPio
             else
                 {
                 // 如果没有选中幻灯片，则遍历当前幻灯片中的所有文本框
-                Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
+                Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
                 foreach (PowerPoint.Shape shape in slide.Shapes)
                     {
                     if (shape.Type == MsoShapeType.msoTextBox)
@@ -6069,7 +6069,7 @@ namespace PresPio
         public void DeleteMediaByType(PowerPoint.PpMediaType mediaType, string Name)
             {
             // 获取当前活动窗口的幻灯片
-            PowerPoint.Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
+            PowerPoint.Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
 
             int deletedCount = 0;
             foreach (PowerPoint.Shape shape in slide.Shapes)
@@ -6341,7 +6341,7 @@ namespace PresPio
         /// <param name="svgFilePath"></param>
         public void InsertSvgIntoPpt(string svgFilePath)
             {
-            PowerPoint.Application app = Globals.ThisAddIn.Application;
+            PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
 
             // 插入SVG文件到当前幻灯片
@@ -6455,8 +6455,8 @@ namespace PresPio
             {
             try
                 {
-                Slide oSld = Globals.ThisAddIn.Application.ActiveWindow.Selection.SlideRange[1];
-                foreach (PowerPoint.Shape oShp in Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange)
+                Slide oSld = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.SlideRange[1];
+                foreach (PowerPoint.Shape oShp in AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange)
                     {
                     if (oShp.HasTextFrame == MsoTriState.msoTrue)
                         {
@@ -6746,7 +6746,7 @@ namespace PresPio
 
         private void button114_Click_2(object sender, EventArgs e)
             {
-            PowerPoint.Application app = Globals.ThisAddIn.Application;
+            PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
 
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionNone)
@@ -6823,9 +6823,9 @@ namespace PresPio
             {
             try
                 {
-                if (Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange.Count > 0)
+                if (AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange.Count > 0)
                     {
-                    var shape = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+                    var shape = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
                     int count = shape.Count;
 
@@ -6856,7 +6856,7 @@ namespace PresPio
                     float right_bottom_x = 0;
                     float right_bottom_y = 0;
 
-                    var shapeRange = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
+                    var shapeRange = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection.ShapeRange;
                     int i = 0;
                     foreach (PowerPoint.Shape shp in shapeRange)
                         {
@@ -6888,8 +6888,8 @@ namespace PresPio
                     i = count - 1;
                     if (need_slide)
                         {
-                        float w = Globals.ThisAddIn.Application.ActivePresentation.PageSetup.SlideWidth;
-                        float h = Globals.ThisAddIn.Application.ActivePresentation.PageSetup.SlideHeight;
+                        float w = AddinState.PowerPointAddIn.Application.ActivePresentation.PageSetup.SlideWidth;
+                        float h = AddinState.PowerPointAddIn.Application.ActivePresentation.PageSetup.SlideHeight;
                         float l = 0;
                         float t = 0;
 
@@ -6995,7 +6995,7 @@ namespace PresPio
                         {
                         float group_center_y = (left_top_y + right_bottom_y) / 2;
 
-                        float slide_h = Globals.ThisAddIn.Application.ActivePresentation.PageSetup.SlideHeight;
+                        float slide_h = AddinState.PowerPointAddIn.Application.ActivePresentation.PageSetup.SlideHeight;
 
                         float slide_center_y = slide_h / 2;
 
@@ -7010,7 +7010,7 @@ namespace PresPio
                         {
                         float group_center_x = (left_top_x + right_bottom_x) / 2;
 
-                        float slide_w = Globals.ThisAddIn.Application.ActivePresentation.PageSetup.SlideWidth;
+                        float slide_w = AddinState.PowerPointAddIn.Application.ActivePresentation.PageSetup.SlideWidth;
 
                         float slide_center_x = slide_w / 2;
 
@@ -7223,7 +7223,7 @@ namespace PresPio
             {
             Wpf_Manuscript wpf_Manuscript = new Wpf_Manuscript();
             wpf_Manuscript.Show();
-            MyRibbon RB = Globals.Ribbons.Ribbon1;
+            MyRibbon RB = AddinState.Ribbons.Ribbon1;
             RB.splitButton15.Enabled = false;
             }
 
@@ -7356,13 +7356,13 @@ namespace PresPio
 
         private void button222_Click(object sender, EventArgs e)
             {
-            var commandBars = Globals.ThisAddIn.Application.CommandBars;
+            var commandBars = AddinState.PowerPointAddIn.Application.CommandBars;
             commandBars.ExecuteMso("Distributed");
             }
 
         private void button224_Click(object sender, EventArgs e)
             {
-            var commandBars = Globals.ThisAddIn.Application.CommandBars;
+            var commandBars = AddinState.PowerPointAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignJustify");
             }
 
@@ -7372,19 +7372,19 @@ namespace PresPio
 
         private void button175_Click_1(object sender, EventArgs e)
             {
-            var commandBars = Globals.ThisAddIn.Application.CommandBars;
+            var commandBars = AddinState.PowerPointAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignLeft");
             }
 
         private void button209_Click_1(object sender, EventArgs e)
             {
-            var commandBars = Globals.ThisAddIn.Application.CommandBars;
+            var commandBars = AddinState.PowerPointAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignCenter");
             }
 
         private void button210_Click_1(object sender, EventArgs e)
             {
-            var commandBars = Globals.ThisAddIn.Application.CommandBars;
+            var commandBars = AddinState.PowerPointAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignRight");
             }
 
@@ -7427,7 +7427,7 @@ namespace PresPio
                 {
                 // 初始化TaskPane
                 Use_Color use_Color = new Use_Color();
-                TaskPaneShared.taskPane = Globals.ThisAddIn.CustomTaskPanes.Add(use_Color, "颜色助手");
+                TaskPaneShared.taskPane = AddinState.PowerPointAddIn.CustomTaskPanes.Add(use_Color, "颜色助手");
                 TaskPaneShared.taskPane.DockPosition = MsoCTPDockPosition.msoCTPDockPositionRight;
                 TaskPaneShared.taskPane.DockPositionRestrict = MsoCTPDockPositionRestrict.msoCTPDockPositionRestrictNone;
                 TaskPaneShared.taskPane.Width = 360;
@@ -7439,7 +7439,7 @@ namespace PresPio
                 if (TaskPaneShared.taskPane != null)
                     {
                     TaskPaneShared.taskPane.Visible = false;
-                    Globals.ThisAddIn.CustomTaskPanes.Remove(TaskPaneShared.taskPane);
+                    AddinState.PowerPointAddIn.CustomTaskPanes.Remove(TaskPaneShared.taskPane);
                     TaskPaneShared.taskPane.Dispose();
                     TaskPaneShared.taskPane = null; // 清理引用
                     }
@@ -7455,7 +7455,7 @@ namespace PresPio
 
         private void taskpane1_VisibleChanged(object sender, EventArgs e)//回调用户窗体事件
             {
-            MyRibbon ribbon = Globals.Ribbons.Ribbon1;//获得功能区
+            MyRibbon ribbon = AddinState.Ribbons.Ribbon1;//获得功能区
             if (TaskPaneShared.taskPane.Visible)
                 {
                 ribbon.toggleButton1.Checked = true;
@@ -7492,7 +7492,7 @@ namespace PresPio
             {
             Page_NotePage page_NotePage = new Page_NotePage();
             page_NotePage.Show();
-            MyRibbon RB = Globals.Ribbons.Ribbon1;
+            MyRibbon RB = AddinState.Ribbons.Ribbon1;
             RB.button124.Enabled = false;
             }
 
@@ -7510,7 +7510,7 @@ namespace PresPio
 
         private void splitButton18_Click(object sender, EventArgs e)
             {
-            Globals.ThisAddIn.ShowTaskPane(@"https://chat.deepseek.com/", "Deepseek", 480);
+            AddinState.PowerPointAddIn.ShowTaskPane(@"https://chat.deepseek.com/", "Deepseek", 480);
             }
 
         private void button2_Click_2(object sender, EventArgs e)
@@ -7523,7 +7523,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://www.doubao.com/chat/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7533,7 +7533,7 @@ namespace PresPio
 
         private void button221_Click(object sender, EventArgs e)
             {
-            Globals.ThisAddIn.ShowTaskPane("https://aigc365.cc/", "aigc365", 480);
+            AddinState.PowerPointAddIn.ShowTaskPane("https://aigc365.cc/", "aigc365", 480);
             }
 
         private void button225_Click(object sender, EventArgs e)
@@ -7545,7 +7545,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://www.doubao.com/chat/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7562,7 +7562,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://www.aippt.cn/generate?from=home";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7579,7 +7579,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://yuanbao.tencent.com/chat/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7596,7 +7596,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://cp.baidu.com/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7613,7 +7613,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://chat.deepseek.com/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7630,7 +7630,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://copilot.wps.cn/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7647,7 +7647,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://chatglm.cn/?lang=zh";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7664,7 +7664,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://www.volcengine.com/experience/ark";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7681,7 +7681,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://www.aboutppt.com/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7698,7 +7698,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://www.pptx.cn/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -7715,7 +7715,7 @@ namespace PresPio
                 // 获取按钮的标签
                 string label = button.Label;
                 string url = @"https://uzfqt.xetlk.com/s/2W8JQB/";
-                Globals.ThisAddIn.ShowTaskPane(url, label, 480);
+                AddinState.PowerPointAddIn.ShowTaskPane(url, label, 480);
                 }
             else
                 {
@@ -8430,7 +8430,7 @@ namespace PresPio
         // 获取当前选中的文本
         private string GetSelectedText()
             {
-            PowerPoint.Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            PowerPoint.Selection sel = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionText)
                 {
                 return sel.TextRange.Text;
@@ -8441,7 +8441,7 @@ namespace PresPio
         // 搜索并格式化文本的高级函数
         private void SearchAndFormatText(string searchText, MsoTriState? bold = null, MsoTriState? italic = null, int? color = null)
             {
-            foreach (PowerPoint.Slide sld in Globals.ThisAddIn.Application.ActivePresentation.Slides)
+            foreach (PowerPoint.Slide sld in AddinState.PowerPointAddIn.Application.ActivePresentation.Slides)
                 {
                 foreach (PowerPoint.Shape shp in sld.Shapes)
                     {

@@ -19,7 +19,7 @@ namespace PresPio.Public_Wpf
         public Wpf_UnitName()
             {
             InitializeComponent();
-            ppApp = Globals.ThisAddIn.Application;
+            ppApp = AddinState.PowerPointAddIn.Application;
             ShapesList = new ObservableCollection<ShapeItem>();
             FilteredShapesList = new ObservableCollection<ShapeItem>();
             ShapesListView.ItemsSource = FilteredShapesList;

@@ -120,7 +120,7 @@ namespace PresPio
 
         public Wpf_ImageExport()
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             Settings = new ExportSettings();
             Settings.LoadFromSettings();
             ExportHistories = new ObservableCollection<ExportHistory>();

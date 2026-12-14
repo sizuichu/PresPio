@@ -6,7 +6,7 @@ namespace PresPio
     {
     public class ComHelper
         {
-        public PowerPoint.Application app = Globals.ThisAddIn.Application;
+        public PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
         /// <summary>
         /// 根据所选内容在不同方向进行复制
         /// </summary>
@@ -16,7 +16,7 @@ namespace PresPio
 
         public void DuplicateShapes(string direction)
             {
-            PowerPoint.Application app = Globals.ThisAddIn.Application;
+            PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
 
@@ -111,7 +111,7 @@ namespace PresPio
 
         public void ArrangeShapesInGrid(int rows, int cols)
             {
-            PowerPoint.Application app = Globals.ThisAddIn.Application;
+            PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
 
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionNone)
@@ -165,7 +165,7 @@ namespace PresPio
 
         public void ArrangeShapesInCircle(float radius, bool rotate)
             {
-            PowerPoint.Application app = Globals.ThisAddIn.Application;
+            PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
 

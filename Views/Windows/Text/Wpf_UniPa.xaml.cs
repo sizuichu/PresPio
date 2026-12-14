@@ -17,7 +17,7 @@ namespace PresPio
         public Wpf_UniPa()
             {
             InitializeComponent();
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             string[] arr = {
     "左对齐", // 左对齐
     "居中对齐", // 居中对齐

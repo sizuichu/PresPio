@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace PresPio
 {
-    public partial class ThisAddIn
+    public partial class PowerPointAddIn
     {
         partial void RunPaneTest()
         {

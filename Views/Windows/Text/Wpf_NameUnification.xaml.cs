@@ -18,7 +18,7 @@ namespace PresPio
         private void NameWindow_Loaded(object sender, RoutedEventArgs e)
             {
             // 获取 PowerPoint 应用程序和当前幻灯片
-            var app = Globals.ThisAddIn.Application;
+            var app = AddinState.PowerPointAddIn.Application;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
 
             // 遍历幻灯片中的形状，并将其类型和中文名称添加到 ShapeList 中，然后将 ShapeList 添加到 listViewItems 列表中

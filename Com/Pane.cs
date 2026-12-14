@@ -26,7 +26,7 @@ namespace PresPio
         private readonly List<Pane> panes = new List<Pane>();
         internal Pane Add(Control control, string title)
         {
-            var pane = Factory.CreateCTP("iDeskPlus.Pane", title, Globals.ThisAddIn.Application.ActiveWindow);
+            var pane = Factory.CreateCTP("iDeskPlus.Pane", title, AddinState.PowerPointAddIn.Application.ActiveWindow);
             try
             {
                 var host = (PaneHost)pane.ContentControl;

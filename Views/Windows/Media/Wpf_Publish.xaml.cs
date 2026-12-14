@@ -31,7 +31,7 @@ namespace PresPio
         public Wpf_Publish()
             {
             InitializeComponent();
-            _app = Globals.ThisAddIn.Application;
+            _app = AddinState.PowerPointAddIn.Application;
             _progress = new Progress<int>(value =>
             {
                 System.Windows.Application.Current.Dispatcher.Invoke(() =>

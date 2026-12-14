@@ -35,7 +35,7 @@ namespace PresPio
 
         private void ShpeWindow_Loaded(object sender, RoutedEventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             }
 
         private void TogButton_Checked(object sender, RoutedEventArgs e)

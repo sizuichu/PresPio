@@ -2259,7 +2259,7 @@ namespace PresPio.Public_Wpf
 
             try
                 {
-                var pptApp = Globals.ThisAddIn.Application;
+                var pptApp = AddinState.PowerPointAddIn.Application;
                 var activePresentation = pptApp.ActivePresentation;
                 var activeSlide = pptApp.ActiveWindow.View.Slide;
 

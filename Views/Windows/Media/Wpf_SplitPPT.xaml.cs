@@ -42,7 +42,7 @@ namespace PresPio.Wpf_Form
 
         private void InitializeData()
             {
-            _application = Globals.ThisAddIn.Application;
+            _application = AddinState.PowerPointAddIn.Application;
             _cancellationTokenSource = new CancellationTokenSource();
             }
 

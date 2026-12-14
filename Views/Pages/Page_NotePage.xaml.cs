@@ -126,7 +126,7 @@ namespace PresPio
 
         private void AddBtn_Click(object sender, RoutedEventArgs e)
             {
-            PowerPoint.Selection selection = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            PowerPoint.Selection selection = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
             if (selection.Type == PowerPoint.PpSelectionType.ppSelectionShapes)
                 {
                 StringBuilder stringBuilder = new StringBuilder();
@@ -153,7 +153,7 @@ namespace PresPio
                 string selectedText = stringBuilder.ToString().Trim();
                 if (!string.IsNullOrWhiteSpace(selectedText))
                     {
-                    PowerPoint.Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
+                    PowerPoint.Slide slide = AddinState.PowerPointAddIn.Application.ActiveWindow.View.Slide;
                     if (slide != null)
                         {
                         PowerPoint.Shape notesShape = slide.NotesPage.Shapes.Placeholders[2];
@@ -182,7 +182,7 @@ namespace PresPio
         private void WriteBtn_Click(object sender, RoutedEventArgs e)
             {
             // 获取当前演示文稿
-            PowerPoint.Presentation presentation = Globals.ThisAddIn.Application.ActivePresentation;
+            PowerPoint.Presentation presentation = AddinState.PowerPointAddIn.Application.ActivePresentation;
             var openFileDialog = new System.Windows.Forms.OpenFileDialog();
             openFileDialog.Filter = "文本文件 (*.txt)|*.txt";
             openFileDialog.Title = "选择之前导出的备注文本文件";
@@ -360,7 +360,7 @@ namespace PresPio
                 pptApp.SlideSelectionChanged -= App_SlideSelectionChanged;
 
                 // 启用功能区按钮
-                MyRibbon RB = Globals.Ribbons.Ribbon1;
+                MyRibbon RB = AddinState.Ribbons.Ribbon1;
                 RB.button124.Enabled = true;
                 }
             catch (Exception ex)

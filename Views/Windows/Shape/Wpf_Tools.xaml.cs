@@ -20,7 +20,7 @@ namespace PresPio
         public Wpf_Tools()
             {
             InitializeComponent();
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             GenerateButtons();
             }
 
@@ -58,7 +58,7 @@ namespace PresPio
 
         private void closeBtn_Click(object sender, RoutedEventArgs e)
             {
-            MyRibbon RB = Globals.Ribbons.Ribbon1;
+            MyRibbon RB = AddinState.Ribbons.Ribbon1;
             RB.button138.Enabled = true;
             this.Close();
             }
@@ -87,7 +87,7 @@ namespace PresPio
 
         private void CloseBtn_Click_1(object sender, RoutedEventArgs e)
             {
-            var ribbon = Globals.Ribbons.Ribbon1; // 获取功能区实例
+            var ribbon = AddinState.Ribbons.Ribbon1; // 获取功能区实例
             ribbon.group5.Visible = true;
             this.Close();
             }
@@ -107,7 +107,7 @@ namespace PresPio
         //以下是功能
         private void Horizontally_Click(object sender, RoutedEventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             app.CommandBars.ExecuteMso("FlipHorizontal");
             }
         }

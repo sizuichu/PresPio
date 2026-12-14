@@ -5,7 +5,7 @@ using Microsoft.Office.Interop.PowerPoint;
 
 namespace PresPio
     {
-    public partial class ThisAddIn
+    public partial class PowerPointAddIn
         {
         // 静态类，用于共享任务窗格
         public static class TaskPaneShared
@@ -40,7 +40,7 @@ namespace PresPio
             }
 
         // taskpanel开闭
-        public void ThisAddInHide(object sender, System.EventArgs e)
+        public void PowerPointAddInHide(object sender, System.EventArgs e)
             {
             var pane = GetCurTaskPane();
             }
@@ -50,7 +50,7 @@ namespace PresPio
             Public_Function.TaskPaneManager.Instance.CloseTaskPane();
             }
 
-        private void ThisAddIn_Startup(object sender, EventArgs e)
+        private void PowerPointAddIn_Startup(object sender, EventArgs e)
             {
             var classGetIcons = new RibbonIcoHelper();
             classGetIcons.GetIcons("PPT"); // 加载图片
@@ -61,7 +61,7 @@ namespace PresPio
             //  Application.AfterShapeSizeChange += Application_AfterShapeSizeChange;
             }
 
-        private void ThisAddIn_Shutdown(object sender, EventArgs e)
+        private void PowerPointAddIn_Shutdown(object sender, EventArgs e)
             {
             Public_Function.TaskPaneManager.Instance.CloseAllTaskPanes();
             // 取消订阅选中幻灯片事件
@@ -73,7 +73,7 @@ namespace PresPio
         // 当选中幻灯片或形状时触发的事件处理程序
         private void Application_WindowSelectionChange(Selection sel)
             {
-            var ribbon = Globals.Ribbons.Ribbon1; // 获取功能区实例
+            var ribbon = AddinState.Ribbons.Ribbon1; // 获取功能区实例
 
             if (sel.Type == PpSelectionType.ppSelectionShapes)
                 {

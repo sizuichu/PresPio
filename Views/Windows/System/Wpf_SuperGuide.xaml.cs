@@ -33,7 +33,7 @@ namespace PresPio
 
         private void GrideWindow_Loaded(object sender, RoutedEventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             LoadXml(0);
             UpdatePreview(); // 初始加载时更新预览
             }
@@ -43,7 +43,7 @@ namespace PresPio
         /// </summary>
         public void LoadXml(int index)
             {
-            var app = Globals.ThisAddIn.Application;
+            var app = AddinState.PowerPointAddIn.Application;
             Assembly assembly = Assembly.GetExecutingAssembly();
             string resourceName = "PresPio.UserData.GuideData.xml";
 
@@ -92,7 +92,7 @@ namespace PresPio
         /// </summary>
         public void LoadXmlAndUpdateByName(string searchName)
             {
-            var app = Globals.ThisAddIn.Application;
+            var app = AddinState.PowerPointAddIn.Application;
             Assembly assembly = Assembly.GetExecutingAssembly();
             string resourceName = "PresPio.UserData.GuideData.xml";
 
@@ -273,7 +273,7 @@ namespace PresPio
 
         private void Button_Click(object sender, RoutedEventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             //删除普通页面参考线
             int i = app.ActivePresentation.Guides.Count;
             if (i > 0)
@@ -327,7 +327,7 @@ namespace PresPio
 
         private void AddGuidesToMaster()
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             Presentation pre = app.ActivePresentation;
 
             // 删除母版页现有参考线
@@ -376,7 +376,7 @@ namespace PresPio
 
         public class CreatGrid
             {
-            public PowerPoint.Application app = Globals.ThisAddIn.Application;
+            public PowerPoint.Application app = AddinState.PowerPointAddIn.Application;
             public float xTop { get; set; }
             public float xBottom { get; set; }
             public float xLeft { get; set; }
@@ -391,7 +391,7 @@ namespace PresPio
             /// <param name="hRight"></param>
             public void xGrid(float hTop, float hBottom, float hLeft, float hRight, int hNum, int vNum)
                 {
-                app = Globals.ThisAddIn.Application;
+                app = AddinState.PowerPointAddIn.Application;
                 Presentation pre = app.ActivePresentation;
                 Slide slide = app.ActiveWindow.View.Slide;
                 //删除参考线
@@ -447,7 +447,7 @@ namespace PresPio
             try
                 {
                 // 获取PPT的宽高比
-                app = Globals.ThisAddIn.Application;
+                app = AddinState.PowerPointAddIn.Application;
                 if (app?.ActivePresentation == null) return;
 
                 Presentation pre = app.ActivePresentation;
@@ -564,7 +564,7 @@ namespace PresPio
         /// </summary>
         private void InitializeControls()
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             if (app?.ActivePresentation != null)
                 {
                 Presentation pre = app.ActivePresentation;

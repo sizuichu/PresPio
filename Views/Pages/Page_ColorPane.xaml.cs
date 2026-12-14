@@ -341,7 +341,7 @@ namespace PresPio
                 );
 
                 int colorRgb = color.R | (color.G << 8) | (color.B << 16);
-                var selection = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+                var selection = AddinState.PowerPointAddIn.Application.ActiveWindow.Selection;
                 bool isCtrlPressed = (System.Windows.Forms.Control.ModifierKeys & System.Windows.Forms.Keys.Control) == System.Windows.Forms.Keys.Control;
 
                 if (selection.Type == PowerPoint.PpSelectionType.ppSelectionShapes)

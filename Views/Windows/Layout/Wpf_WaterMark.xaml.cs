@@ -34,7 +34,7 @@ namespace PresPio
         private void markWindow_Loaded(object sender, RoutedEventArgs e)
             {
             // 获取当前应用程序实例
-            var app = Globals.ThisAddIn.Application;
+            var app = AddinState.PowerPointAddIn.Application;
 
             // 从应用程序设置中获取水印文���
             string waterText = Properties.Settings.Default.WaterText;
@@ -120,7 +120,7 @@ namespace PresPio
         /// <returns></returns>
         public void DelwaterrMark()
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             Slide slide = app.ActiveWindow.View.Slide;
             Presentation pre = app.ActivePresentation;
 
@@ -170,7 +170,7 @@ namespace PresPio
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             DelwaterrMark();
             string FontName = Properties.Settings.Default.WaterFont;
             float FontSize = Properties.Settings.Default.WaterSize;
@@ -208,8 +208,8 @@ namespace PresPio
                 // Group shapes
                 ShapeRange shpRange = slide.Shapes.Range(shps.Select(s => s.Name).ToArray());
                 Shape shp2 = shpRange.Group();
-                float slideCenterX = (Globals.ThisAddIn.Application.ActivePresentation.PageSetup.SlideWidth - shp2.Width) / 2;
-                float slideCenterY = (Globals.ThisAddIn.Application.ActivePresentation.PageSetup.SlideHeight - shp2.Height) / 2;
+                float slideCenterX = (AddinState.PowerPointAddIn.Application.ActivePresentation.PageSetup.SlideWidth - shp2.Width) / 2;
+                float slideCenterY = (AddinState.PowerPointAddIn.Application.ActivePresentation.PageSetup.SlideHeight - shp2.Height) / 2;
                 shp2.Left = slideCenterX;
                 shp2.Top = slideCenterY;
 

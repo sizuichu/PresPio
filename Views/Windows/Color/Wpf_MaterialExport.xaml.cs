@@ -43,7 +43,7 @@ namespace PresPio.Public_Wpf
         private void Window_Loaded(object sender, RoutedEventArgs e)
             {
             Loaded -= Window_Loaded;
-            var app = startupApplication ?? Globals.ThisAddIn?.Application;
+            var app = startupApplication ?? AddinState.PowerPointAddIn?.Application;
             if (app == null)
                 {
                 HandyControl.Controls.Growl.WarningGlobal("PowerPoint 应用程序对象不可用，无法导出素材");

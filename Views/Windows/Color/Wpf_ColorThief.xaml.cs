@@ -43,10 +43,10 @@ namespace PresPio
 
             //主题改变事件
             if (app != null)
-                (app as EApplication_Event).ColorSchemeChanged += ThisAddIn_ColorSchemeChanged;
+                (app as EApplication_Event).ColorSchemeChanged += PowerPointAddIn_ColorSchemeChanged;
             }
 
-        private void ThisAddIn_ColorSchemeChanged(SlideRange SldRange)
+        private void PowerPointAddIn_ColorSchemeChanged(SlideRange SldRange)
             {
             GetThemeBtn();//获取主题色
             }
@@ -540,7 +540,7 @@ namespace PresPio
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
             {
-            var app = Globals.ThisAddIn.Application;
+            var app = AddinState.PowerPointAddIn.Application;
             var slide = app.ActiveWindow.View.Slide;
             var themeColorScheme = slide.ThemeColorScheme;
             var colors = new[]
@@ -647,7 +647,7 @@ namespace PresPio
 
         public void GetThemeBtn()
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
 
             //获主题色
             ToggleButton17.Background = ConvertToWpfColor(GetColor(2));

@@ -231,7 +231,7 @@
     <Compile Include="TaskPane\TaskPanelController.Designer.cs">
       <DependentUpon>TaskPanelController.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddIn\ThisAddIn.cs">
+    <Compile Include="AddIn\PowerPointAddIn.cs">
       <SubType>Code</SubType>
     </Compile>
     <None Include="Resources\Fluents.ttf" />

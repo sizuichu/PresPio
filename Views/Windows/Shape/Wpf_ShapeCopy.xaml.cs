@@ -30,7 +30,7 @@ namespace PresPio
             {
             try
                 {
-                app = Globals.ThisAddIn.Application;
+                app = AddinState.PowerPointAddIn.Application;
                 if (copyModeTab != null && matrixSettings != null)
                     {
                     copyModeTab.SelectedIndex = 0;

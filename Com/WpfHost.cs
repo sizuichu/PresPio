@@ -7,8 +7,8 @@ namespace PresPio
 {
     /// <summary>
     /// COM 加载项下的 WPF 宿主基础设施。
-    /// VSTO 时代由宿主负责创建 Application 并把窗口挂到主窗口；COM 加载项没有这些便利，
-    /// 这里集中补齐：主题资源加载、所有窗口的 Owner 绑定、安全的 Application 访问。
+    /// COM 加载项不提供托管宿主，这里集中补齐：主题资源加载、所有窗口的 Owner 绑定、
+    /// 安全的 Application 访问。
     /// </summary>
     internal static class WpfHost
     {
@@ -82,7 +82,7 @@ namespace PresPio
             {
                 try
                 {
-                    var application = Globals.ThisAddIn?.Application;
+                    var application = AddinState.PowerPointAddIn?.Application;
                     if (application == null || application.Windows.Count == 0) return IntPtr.Zero;
                     return new IntPtr(application.ActiveWindow.HWND);
                 }
@@ -94,6 +94,6 @@ namespace PresPio
         }
 
         /// <summary>安全获取宿主 Application，供字段初始化器使用，避免连接前解引用引发 NRE。</summary>
-        internal static PowerPoint.Application SafeApplication => Globals.ThisAddIn?.Application;
+        internal static PowerPoint.Application SafeApplication => AddinState.PowerPointAddIn?.Application;
     }
 }

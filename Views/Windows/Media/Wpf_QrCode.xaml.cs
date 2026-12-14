@@ -145,7 +145,7 @@ namespace PresPio
                 System.Windows.Forms.Clipboard.SetImage(bitmap);
 
                 // 使用PowerPoint的COM对象插入图片
-                var pptApp = Globals.ThisAddIn.Application;
+                var pptApp = AddinState.PowerPointAddIn.Application;
                 var activeSlide = pptApp.ActiveWindow.View.Slide;
                 activeSlide.Shapes.Paste();
 

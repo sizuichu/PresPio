@@ -13,7 +13,7 @@ class Program
     {
         var ribbon = new MyRibbon();
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
-        typeof(MyRibbon).Assembly.GetType("PresPio.Globals+Ribbons").GetField("Ribbon1", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, ribbon);
+        typeof(MyRibbon).Assembly.GetType("PresPio.AddinState+Ribbons").GetField("Ribbon1", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, ribbon);
         new RibbonIcoHelper().GetIcons("PPT");
         string xml = (string)typeof(MyRibbon).GetMethod("Xml", flags).Invoke(ribbon, null);
         var root = XElement.Parse(xml);

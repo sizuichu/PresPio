@@ -192,7 +192,7 @@ namespace PresPio
                 {
                 try
                     {
-                    var app = Globals.ThisAddIn.Application;
+                    var app = AddinState.PowerPointAddIn.Application;
                     if (app == null)
                         {
                         MessageBox.Show("无法访问PowerPoint应用程序", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -580,7 +580,7 @@ namespace PresPio
             try
                 {
                 // 获取PowerPoint应用程序实例
-                var app = Globals.ThisAddIn.Application;
+                var app = AddinState.PowerPointAddIn.Application;
                 if (app == null) return;
 
                 // 保存原始剪贴板数据

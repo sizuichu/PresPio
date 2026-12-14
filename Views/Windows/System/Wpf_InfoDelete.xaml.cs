@@ -18,14 +18,14 @@ namespace PresPio
 
         public Wpf_InfoDelete()
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             InitializeComponent();
             }
 
         private void Button_Click(object sender, RoutedEventArgs e)
             {
             // 获取当前 PowerPoint 应用程序和演示文稿
-            var app = Globals.ThisAddIn.Application;
+            var app = AddinState.PowerPointAddIn.Application;
             var presentation = app.ActivePresentation;
 
             // 定义用于存储需要移除的文档信息类型的字典

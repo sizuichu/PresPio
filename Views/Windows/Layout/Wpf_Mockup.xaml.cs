@@ -35,7 +35,7 @@ namespace PresPio
             {
             try
                 {
-                app = Globals.ThisAddIn.Application;
+                app = AddinState.PowerPointAddIn.Application;
                 app.WindowSelectionChange += new EApplication_WindowSelectionChangeEventHandler(Application_WindowSelectionChange);
                 InitializeComponent();
 
@@ -445,7 +445,7 @@ namespace PresPio
 
         public void LoadNum()
             {
-            var app = Globals.ThisAddIn.Application;
+            var app = AddinState.PowerPointAddIn.Application;
             int selectedCount = app.ActiveWindow?.Selection?.SlideRange?.Count ?? 0;
             LabelNum.Content = $"页面数量: {selectedCount}";
             }

@@ -376,7 +376,7 @@ namespace PresPio.Public_Wpf
             {
             try
                 {
-                var app = Globals.ThisAddIn.Application;
+                var app = AddinState.PowerPointAddIn.Application;
                 var slide = app.ActiveWindow.View.Slide;
 
                 if (slide == null)

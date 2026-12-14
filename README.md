@@ -2,6 +2,8 @@
 
 适用于 Windows 桌面版 PowerPoint 的 .NET 10 COM 加载项。主选项卡为「iDesk plus」，可在设置中显示「实验室」。
 
+项目为纯 COM 加载项：通过 `IDTExtensibility2` / `IRibbonExtensibility` / `ICustomTaskPaneConsumer` 接口与 PowerPoint 交互，并以 `.comhost.dll` 承载 .NET 运行时。不依赖 VSTO（`Microsoft.Office.Tools.*`），没有 `.vsto` 清单，也没有 `ThisAddIn` / `Globals` 等 VSTO 模板名称——加载项宿主为 `PowerPointAddIn`，全局状态访问器为 `AddinState`。
+
 ## 构建和安装
 
 开发机需要 .NET 10 SDK、Office 互操作程序集和 Extensibility（项目中的引用路径指向 Windows GAC）。运行机需要与 PowerPoint 位数一致的 .NET 10 桌面运行时，网页窗格另需 WebView2 Runtime。
@@ -22,7 +24,7 @@ dotnet build "iDesk plus.csproj" -c Release
 ```
 iDesk plus.sln / iDesk plus.csproj   解决方案与项目文件
 App.xaml / App.xaml.cs               应用入口
-AddIn/ThisAddIn.cs                   加载项启动、连接与关闭生命周期
+AddIn/PowerPointAddIn.cs             加载项宿主：启动、连接与关闭生命周期
 Com/                                 COM 互操作：连接、任务窗格、Ribbon 回调、WPF 宿主
   Connect.cs / Pane.cs / Ribbon.cs / WpfHost.cs
 Ribbon/MyRibbon.*                    功能区控件树（Designer）、命令实现与图标资源

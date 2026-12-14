@@ -88,7 +88,7 @@ namespace PresPio
         public void GetIcons(string appName)
             {
             // 获取功能区的实例
-            MyRibbon myRibbon = Globals.Ribbons.Ribbon1;
+            MyRibbon myRibbon = AddinState.Ribbons.Ribbon1;
 
             try
                 {

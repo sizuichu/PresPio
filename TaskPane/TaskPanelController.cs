@@ -164,8 +164,8 @@ namespace PresPio
             // 检测窗体是否不可见
             if (!this.Visible)
                 {
-                // 调用 ThisAddIn 类的公共方法关闭自定义窗格
-                Globals.ThisAddIn.CloseCustomTaskPane();
+                // 调用 PowerPointAddIn 类的公共方法关闭自定义窗格
+                AddinState.PowerPointAddIn.CloseCustomTaskPane();
                 }
             }
         }

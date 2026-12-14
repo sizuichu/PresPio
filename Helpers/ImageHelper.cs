@@ -185,7 +185,7 @@ namespace PresPio.Function
             try
                 {
                 // 获取当前 PowerPoint 应用程序实例
-                Application pptApp = Globals.ThisAddIn.Application;
+                Application pptApp = AddinState.PowerPointAddIn.Application;
 
                 // 获取当前活动的演示文稿
                 Presentation presentation = pptApp.ActivePresentation;

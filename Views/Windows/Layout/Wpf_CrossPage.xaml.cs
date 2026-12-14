@@ -22,7 +22,7 @@ namespace PresPio
 
         public Wpf_CrossPage()
             {
-            app = Globals.ThisAddIn.Application;
+            app = AddinState.PowerPointAddIn.Application;
             InitializeComponent();
             InitializeControls();
             SetupEventHandlers();

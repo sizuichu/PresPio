@@ -114,7 +114,7 @@ namespace PresPio
             try
                 {
                 CleanupPPT();
-                pptApplication = Globals.ThisAddIn.Application;
+                pptApplication = AddinState.PowerPointAddIn.Application;
                 if (pptApplication != null && pptApplication.Presentations.Count > 0)
                     {
                     currentPresentation = pptApplication.ActivePresentation;
@@ -1089,7 +1089,7 @@ namespace PresPio
         private void ManuscriptWindow_Closed(object sender, EventArgs e)
             {
             // 启用功能区按钮
-            MyRibbon RB = Globals.Ribbons.Ribbon1;
+            MyRibbon RB = AddinState.Ribbons.Ribbon1;
             RB.splitButton15.Enabled = true;
             }
         }
