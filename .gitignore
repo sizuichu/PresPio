@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Local study/reference clones (embedded repos must not be indexed by the add-in project)
+项目学习区/

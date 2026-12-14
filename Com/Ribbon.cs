@@ -12,7 +12,9 @@ namespace PresPio
         internal RibbonNode(string kind) { Kind = char.ToLowerInvariant(kind[0]) + kind.Substring(1); }
         internal readonly List<RibbonNode> Items = new List<RibbonNode>();
         internal List<RibbonNode> Groups => Items;
-        internal string Name, Label, OfficeImageId, ScreenTip, SuperTip, Title;
+        internal string Name, OfficeImageId, ScreenTip, SuperTip, Title;
+        private string label;
+        internal string Label { get => label; set => Update(ref label, value); }
         internal bool ShowImage, ShowLabel = true;
         internal RibbonControlSize ControlSize;
         internal RibbonNode DialogLauncher;
@@ -117,7 +119,8 @@ namespace PresPio
 
         private static void Decorate(XElement element, RibbonNode node)
         {
-            if (!string.IsNullOrEmpty(node.Label)) element.SetAttributeValue("label", node.Label);
+            // 用 getLabel 而非静态 label，使运行时修改 Label（如 checkBox2 切换文案）能被 Invalidate 刷新。
+            if (!string.IsNullOrEmpty(node.Label)) element.SetAttributeValue("getLabel", "ControlLabel");
             element.SetAttributeValue("screentip", node.ScreenTip);
             element.SetAttributeValue("supertip", node.SuperTip);
             if (node.Image != null) element.SetAttributeValue("getImage", "ControlImage");

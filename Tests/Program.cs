@@ -39,6 +39,26 @@ class Program
         foreach (var error in errors.Select(e => e.Description).Distinct().Take(15))
             Console.WriteLine(error);
         if (errors.Count != 0) throw new Exception($"Ribbon XML 错误 {errors.Count}");
+
+        // 动态标签：getLabel 回调必须存在，且 Label 运行时修改能被反映（checkBox2 文案切换依赖此机制）。
+        if (typeof(IRibbonCallbacks).GetMethod("ControlLabel") == null)
+            throw new Exception("缺少 ControlLabel 回调");
+        var nameField = typeof(RibbonNode).GetField("Name", flags);
+        var checkBox2 = nodes.Values.Cast<RibbonNode>()
+            .Single(n => (string)nameField.GetValue(n) == "checkBox2");
+        var labelField = typeof(RibbonNode).GetProperty("Label", flags);
+        labelField.SetValue(checkBox2, "自适应模式");
+        if ((string)labelField.GetValue(checkBox2) != "自适应模式") throw new Exception("Label 变更未生效");
+        if (!root.Descendants().Any(e =>
+                (string)e.Attribute("getLabel") == "ControlLabel"))
+            throw new Exception("XML 未使用 getLabel 动态回调");
+
+        // 宿主基础设施：未连接 PowerPoint 时获取句柄应安全返回，不抛异常。
+        var hostType = typeof(MyRibbon).Assembly.GetType("PresPio.WpfHost", true);
+        var handleProp = hostType.GetProperty("HostWindowHandle",
+            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+        var handle = (IntPtr)handleProp.GetValue(null);
+
         new App().InitializeComponent();
         _ = new Wpf_About();
         using var host = new PaneHost();

@@ -17,6 +17,7 @@ namespace PresPio
         [DispId(5)] bool IsEnabled(object c);
         [DispId(6)] bool IsVisible(object c);
         [DispId(7)] object ControlImage(object c);
+        [DispId(8)] string ControlLabel(object c);
     }
 
     internal static class Globals
@@ -38,6 +39,7 @@ namespace PresPio
         {
             Application = (PowerPoint.Application)application;
             Globals.ThisAddIn = this;
+            WpfHost.Initialize(); // 初始化 WPF 应用、主题与窗口 Owner 绑定（须先于窗体创建）
             Globals.Ribbons.Ribbon1 = new MyRibbon();
             ThisAddIn_Startup(this, EventArgs.Empty);
         }
@@ -68,17 +70,48 @@ namespace PresPio
 
         partial void RunPaneTest();
 
-        public void ClickControl(object c) => Ribbon.Nodes[((IRibbonControl)c).Id].Invoke();
-        public void ToggleControl(object c, bool value)
+        private RibbonNode Node(object c) => Ribbon.Nodes[((IRibbonControl)c).Id];
+
+        // COM 回调抛出的异常会被 Office 静默吞掉，表现为「按钮点了没反应」。
+        // 统一在这里兜底并记录日志，保证一个控件的失败不影响加载项其余功能。
+        private static void Guard(string callback, Action action)
         {
-            var node = Ribbon.Nodes[((IRibbonControl)c).Id];
+            try { action(); }
+            catch (Exception ex) { Log(callback, ex); }
+        }
+        private static T Guard<T>(string callback, Func<T> func, T fallback)
+        {
+            try { return func(); }
+            catch (Exception ex) { Log(callback, ex); return fallback; }
+        }
+        private static void Log(string callback, Exception ex)
+        {
+            try
+            {
+                var line = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{callback}] {ex}";
+                System.IO.File.AppendAllText(
+                    System.IO.Path.Combine(System.IO.Path.GetTempPath(), "idesk-plus-error.log"),
+                    line + Environment.NewLine);
+            }
+            catch { }
+        }
+
+        public void ClickControl(object c) => Guard(nameof(ClickControl), () => Node(c).Invoke());
+        public void ToggleControl(object c, bool value) => Guard(nameof(ToggleControl), () =>
+        {
+            var node = Node(c);
             node.Checked = value;
             node.Invoke();
-        }
-        public bool IsPressed(object c) => Ribbon.Nodes[((IRibbonControl)c).Id].Checked;
-        public bool IsEnabled(object c) => Ribbon.Nodes[((IRibbonControl)c).Id].Enabled;
-        public bool IsVisible(object c) => Ribbon.Nodes[((IRibbonControl)c).Id].Visible;
-        public object ControlImage(object c) => Picture.Convert(Ribbon.Nodes[((IRibbonControl)c).Id].Image);
+        });
+        public bool IsPressed(object c) => Guard(nameof(IsPressed), () => Node(c).Checked, false);
+        public bool IsEnabled(object c) => Guard(nameof(IsEnabled), () => Node(c).Enabled, true);
+        public bool IsVisible(object c) => Guard(nameof(IsVisible), () => Node(c).Visible, true);
+        public object ControlImage(object c) => Guard<object>(nameof(ControlImage), () =>
+        {
+            var image = Node(c).Image;
+            return image == null ? null : Picture.Convert(image);
+        }, null);
+        public string ControlLabel(object c) => Guard(nameof(ControlLabel), () => Node(c).Label, string.Empty);
 
         private class Picture : System.Windows.Forms.AxHost
         {

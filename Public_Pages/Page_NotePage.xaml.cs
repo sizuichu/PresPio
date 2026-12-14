@@ -20,13 +20,15 @@ namespace PresPio
     public partial class Page_NotePage
         {
         public Microsoft.Office.Interop.PowerPoint.Application app;
-        public Microsoft.Office.Interop.PowerPoint.Application pptApp = Globals.ThisAddIn.Application;
+        public Microsoft.Office.Interop.PowerPoint.Application pptApp;
         private readonly Presentation pptPresentation;
         private Slide pptSlide;
 
         public Page_NotePage()
             {
             InitializeComponent();
+            pptApp = app = WpfHost.SafeApplication;
+            if (pptApp == null) return; // 宿主尚未连接或已断开，避免空引用
             try
                 {
                 pptPresentation = pptApp.ActivePresentation;

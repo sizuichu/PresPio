@@ -384,7 +384,7 @@ namespace PresPio
                     {
                     Content = category.Key,
                     Margin = new Thickness(0, 0, 5, 0),
-                    Style = Application.Current.FindResource("ButtonDefault") as Style
+                    Style = Application.Current.TryFindResource("ButtonDefault") as Style
                     };
                 button.Click += CategoryButton_Click;
                 CategoryPanel.Children.Add(button);
@@ -399,11 +399,11 @@ namespace PresPio
                 // 重置所有按钮样式
                 foreach (Button btn in CategoryPanel.Children.OfType<Button>())
                     {
-                    btn.Style = Application.Current.FindResource("ButtonDefault") as Style;
+                    btn.Style = Application.Current.TryFindResource("ButtonDefault") as Style;
                     }
 
                 // 设置选中按钮样式
-                button.Style = Application.Current.FindResource("ButtonPrimary") as Style;
+                button.Style = Application.Current.TryFindResource("ButtonPrimary") as Style;
                 currentCategory = button.Content.ToString();
 
                 // 应用筛选

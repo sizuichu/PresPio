@@ -24,7 +24,8 @@ namespace PresPio.Public_Wpf
         {
         private ObservableCollection<MaterialItem> Materials { get; set; }
         private ObservableCollection<MaterialItem> FilteredMaterials { get; set; }
-        private readonly PowerPoint.Application pptApplication;
+        private PowerPoint.Application pptApplication;
+        private readonly PowerPoint.Application startupApplication;
         private string tempFolder;
         private bool isExternalPptApp = true;
         private bool isClosing = false;
@@ -32,9 +33,22 @@ namespace PresPio.Public_Wpf
 
         public Wpf_MaterialExport(PowerPoint.Application app)
             {
+            startupApplication = app;
+            // 构造阶段只做 UI 初始化。原先在此抛异常会导致 COM 回调被 Office 静默吞掉，
+            // 表现为「点击按钮无反应」。改为窗口加载后再校验并友好提示。
+            InitializeComponent();
+            Loaded += Window_Loaded;
+            }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+            {
+            Loaded -= Window_Loaded;
+            var app = startupApplication ?? Globals.ThisAddIn?.Application;
             if (app == null)
                 {
-                throw new ArgumentNullException(nameof(app), "PowerPoint应用程序对象不能为空");
+                HandyControl.Controls.Growl.WarningGlobal("PowerPoint 应用程序对象不可用，无法导出素材");
+                Close();
+                return;
                 }
 
             try
@@ -73,24 +87,17 @@ namespace PresPio.Public_Wpf
                 pptApplication = app;
                 isExternalPptApp = true;
 
-                // 初始化UI组件
-                InitializeComponent();
-
                 // 设置默认导出路径
                 txtExportPath.Text = Path.Combine(Path.GetDirectoryName(pptPath), "导出的素材");
 
                 // 初始化其他控件
                 InitializeControls();
                 }
-            catch (COMException comEx)
+            catch (Exception ex)
                 {
                 CleanupTempFiles();
-                throw new InvalidOperationException("PowerPoint应用程序通信错误", comEx);
-                }
-            catch (Exception ex) when (!(ex is InvalidOperationException))
-                {
-                CleanupTempFiles();
-                throw new InvalidOperationException("PowerPoint应用程序状态异常", ex);
+                HandyControl.Controls.Growl.WarningGlobal($"无法导出素材：{ex.Message}");
+                Close();
                 }
             }
 

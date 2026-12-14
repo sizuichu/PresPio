@@ -135,8 +135,8 @@ namespace PresPio.Public_Wpf
                 _dbService?.Dispose();
                 _dbService = null;
 
-                // 关闭应用程序
-                Application.Current.Dispatcher.InvokeShutdown();
+                // 注意：本窗体运行在 PowerPoint 进程内，Application.Current.Dispatcher
+                // 与宿主及其他窗体共享，绝不能 InvokeShutdown，否则会关闭整个加载项的 WPF 消息循环。
                 }
             catch (Exception ex)
                 {

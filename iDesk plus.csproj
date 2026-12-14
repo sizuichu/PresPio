@@ -231,6 +231,9 @@
       <SubType>Code</SubType>
     </Compile>
     <None Include="Resources\Fluents.ttf" />
+    <Resource Include="Resources\image_thumbnail.png" />
+    <Resource Include="Resources\video_thumbnail.png" />
+    <Resource Include="Resources\audio_thumbnail.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\Icon_Shape\*.png" />
@@ -653,4 +656,10 @@
     <Compile Include="Public_Wpf\Services\DatabaseService.cs" />
     <Compile Include="Public_Wpf\Models\SettingInfo.cs" />
   </ItemGroup>
+  <!-- VS 调试支持：Debug 构建后自动把加载项注册到 HKCU 并指向本次输出目录，
+       使 F5 启动 PowerPoint 时加载刚构建的 DLL。设 AutoRegisterDebug=false 可关闭。 -->
+  <Target Name="RegisterDebugAddin" AfterTargets="Build"
+          Condition="'$(Configuration)' == 'Debug' and '$(AutoRegisterDebug)' != 'false'">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Register.ps1&quot; -Action Install -Runtime $(RuntimeIdentifier) -Directory &quot;$(MSBuildProjectDirectory)\bin\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)&quot;" />
+  </Target>
 </Project>

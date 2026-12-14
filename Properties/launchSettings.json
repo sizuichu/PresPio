@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PowerPoint": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE",
+      "commandLineArgs": "/p",
+      "nativeDebugging": false
+    }
+  }
+}

@@ -32,17 +32,18 @@ namespace PresPio
     /// </summary>
     public partial class Wpf_Colortheif
         {
-        public PowerPoint.Application app = Globals.ThisAddIn.Application; //加载PPT项目
+        public PowerPoint.Application app; //加载PPT项目
 
         public Wpf_Colortheif()
             {
             InitializeComponent();
+            app = WpfHost.SafeApplication;
             SetToggleButtonEvents(); //设置按钮事件
             GetThemeBtn();//获取主题色
 
             //主题改变事件
-            app = Globals.ThisAddIn.Application;
-            (app as EApplication_Event).ColorSchemeChanged += ThisAddIn_ColorSchemeChanged;
+            if (app != null)
+                (app as EApplication_Event).ColorSchemeChanged += ThisAddIn_ColorSchemeChanged;
             }
 
         private void ThisAddIn_ColorSchemeChanged(SlideRange SldRange)
