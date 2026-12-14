@@ -253,7 +253,7 @@
     <Resource Include="Images\FormImg\recent %288%29.png" />
     <Resource Include="Images\FormImg\recent %289%29.png" />
     <EmbeddedResource Include="Data\GuideData.xml">
-      <LogicalName>PresPio.Public_Data.GuideData.xml</LogicalName>
+      <LogicalName>PresPio.UserData.GuideData.xml</LogicalName>
       <CustomToolNamespace>UserData</CustomToolNamespace>
     </EmbeddedResource>
     <Content Include="Images\Icons\0-LOGO.ico" />

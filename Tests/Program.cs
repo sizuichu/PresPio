@@ -66,6 +66,17 @@ class Program
         var dispatch = System.Runtime.InteropServices.Marshal.GetIDispatchForObject(host);
         System.Runtime.InteropServices.Marshal.Release(dispatch);
         using var colors = new Use_Color();
+
+        // 指南窗格按此清单名读取嵌入的 GuideData.xml，名称必须保持一致。
+        const string guideResource = "PresPio.UserData.GuideData.xml";
+        var assembly = typeof(MyRibbon).Assembly;
+        if (!assembly.GetManifestResourceNames().Contains(guideResource))
+            throw new Exception($"缺少嵌入资源 {guideResource}");
+        using (var stream = assembly.GetManifestResourceStream(guideResource))
+        {
+            if (stream == null || !XDocument.Load(stream).Descendants("Scheme").Any())
+                throw new Exception("指南数据为空或无法解析");
+        }
         Console.WriteLine("功能区、设置窗体、颜色控件初始化通过");
     }
 }
