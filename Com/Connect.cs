@@ -54,6 +54,8 @@ namespace PresPio
                 AddinState.Ribbons.Ribbon1 = null;
                 AddinState.PowerPointAddIn = null;
                 Application = null;
+                // 生命周期与加载项绑定：卸载时显式关闭 WPF Application 并释放资源。
+                WpfHost.Shutdown();
             }
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Interop;
 using PowerPoint = Microsoft.Office.Interop.PowerPoint;
@@ -40,6 +41,9 @@ namespace PresPio
             {
                 // PowerPoint 进程里可能已有别的插件创建了 Application.Current。
                 // 此时不能再 new App()，只需把本插件的主题资源并入现有 Application。
+                // 关键：强制为 OnExplicitShutdown，避免任一窗体关闭就关闭整个 Application，
+                // 否则后续所有窗体的 InitializeComponent 都会因「应用程序对象正在关闭」失败。
+                current.ShutdownMode = ShutdownMode.OnExplicitShutdown;
                 EnsureThemes(current);
             }
         }
@@ -90,6 +94,24 @@ namespace PresPio
                 {
                     return IntPtr.Zero;
                 }
+            }
+        }
+
+        /// <summary>加载项卸载时显式关闭 WPF Application；重置标志以便重新连接后可再次初始化。</summary>
+        internal static void Shutdown()
+        {
+            initialized = false;
+            var app = Application.Current;
+            if (app == null) return;
+            try
+            {
+                foreach (System.Windows.Window window in app.Windows.OfType<System.Windows.Window>().ToList())
+                    window.Close();
+                app.Shutdown();
+            }
+            catch
+            {
+                // 卸载阶段的清理失败不应阻断断开连接。
             }
         }
 

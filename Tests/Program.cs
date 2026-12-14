@@ -59,8 +59,18 @@ class Program
             System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
         var handle = (IntPtr)handleProp.GetValue(null);
 
-        new App().InitializeComponent();
-        _ = new Wpf_About();
+        var app = new App();
+        app.InitializeComponent();
+        // COM 加载项必须由显式关闭控制生命周期；默认的 OnLastWindowClose 会在
+        // 首个窗体关闭后 Shutdown Application，导致之后所有窗体创建失败。
+        if (app.ShutdownMode != System.Windows.ShutdownMode.OnExplicitShutdown)
+            throw new Exception($"ShutdownMode 错误：{app.ShutdownMode}");
+        // 模拟「关闭一个窗体后再打开另一个」——原 bug 中第二次创建会抛
+        // InvalidOperationException「应用程序对象正在关闭」。
+        var about1 = new Wpf_About();
+        about1.Close();
+        var about2 = new Wpf_About();
+        about2.Close();
         using var host = new PaneHost();
         // Office 通过 IDispatch 获取任务窗格的 ContentControl。
         var dispatch = System.Runtime.InteropServices.Marshal.GetIDispatchForObject(host);
