@@ -13,14 +13,14 @@ using TabItem = System.Windows.Controls.TabItem;
 
 namespace PresPio
     {
-    public partial class Wpf_shapeCopy
+    public partial class Wpf_ShapeCopy
         {
         private PowerPoint.Application app;
         private const string COPY_TAG = "ShapeArrayCopy";
         private double centerX;
         private double centerY;
 
-        public Wpf_shapeCopy()
+        public Wpf_ShapeCopy()
             {
             InitializeComponent();
             this.Loaded += Window_Loaded;

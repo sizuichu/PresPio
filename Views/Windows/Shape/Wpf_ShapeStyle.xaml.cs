@@ -5,11 +5,11 @@ using Microsoft.Office.Core;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_ShpStyle.xaml 的交互逻辑
+    /// Wpf_ShapeStyle.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_ShpStyle
+    public partial class Wpf_ShapeStyle
         {
-        public Wpf_ShpStyle()
+        public Wpf_ShapeStyle()
             {
             InitializeComponent();
             loadRadion();

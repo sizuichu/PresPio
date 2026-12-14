@@ -16,11 +16,11 @@ using PowerPoint = Microsoft.Office.Interop.PowerPoint;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_superGuide.xaml 的交互逻辑
+    /// Wpf_SuperGuide.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_superGuide
+    public partial class Wpf_SuperGuide
         {
-        public Wpf_superGuide()
+        public Wpf_SuperGuide()
             {
             InitializeComponent();
             InitializeControls(); //初始化控件

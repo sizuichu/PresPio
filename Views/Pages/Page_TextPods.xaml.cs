@@ -25,14 +25,14 @@ namespace PresPio
             }
         }
 
-    public partial class Page_textPods : UserControl
+    public partial class Page_TextPods : UserControl
         {
         private readonly string JsonFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ClipboardData.json");
         private ObservableCollection<ClipboardItem> ClipboardItems { get; set; }
         private ObservableCollection<ClipboardItem> FilteredClipboardItems { get; set; }
         private string currentFilter = "All";
 
-        public Page_textPods()
+        public Page_TextPods()
             {
             // 初始化集合
             ClipboardItems = new ObservableCollection<ClipboardItem>();
@@ -50,10 +50,10 @@ namespace PresPio
                 }
 
             // 加载数据
-            Loaded += Page_textPods_Loaded;
+            Loaded += Page_TextPods_Loaded;
             }
 
-        private void Page_textPods_Loaded(object sender, RoutedEventArgs e)
+        private void Page_TextPods_Loaded(object sender, RoutedEventArgs e)
             {
             LoadClipboardItems();
 

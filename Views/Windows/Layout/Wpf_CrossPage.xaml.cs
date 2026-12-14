@@ -14,13 +14,13 @@ using Shape = Microsoft.Office.Interop.PowerPoint.Shape;
 
 namespace PresPio
     {
-    public partial class Wpf_crossPage
+    public partial class Wpf_CrossPage
         {
         public PowerPoint.Application app { get; set; }
         private const float POSITION_TOLERANCE = 1.0f;
         private List<int> previewPages = new List<int>();
 
-        public Wpf_crossPage()
+        public Wpf_CrossPage()
             {
             app = Globals.ThisAddIn.Application;
             InitializeComponent();

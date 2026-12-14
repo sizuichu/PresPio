@@ -15,13 +15,47 @@ dotnet build "iDesk plus.csproj" -c Release
 
 默认适用于 64 位 Office。32 位 Office 请在构建时加上 `-r win-x86`，注册与卸载时加上 `-Runtime win-x86`。脚本将当前用户的 COM 注册指向构建输出目录，移动文件前应先运行 `.\Register.ps1 Uninstall`。可通过 `-Directory` 指定完整部署目录。原 PresPio 加载项需在 PowerPoint 中单独管理。仓库旧版发布目录不适用于新项目。
 
-## 项目结构和验证
+## 目录结构
 
-- Com/Connect.cs 负责 Office 连接、功能区回调及断开连接。
-- MyRibbon.Designer.cs 保存控件树，Com/Ribbon.cs 生成 Office Ribbon XML，MyRibbon.cs 保留原命令。
-- Com/Pane.cs 对接 Office 任务窗格。Public_Customize、Public_Pages 和 Public_Wpf 保存控件、页面与窗体。
-- 保留 PresPio 内部命名空间和历史数据目录，以兼容资源和原有数据。
-- 运行 `dotnet run --project Tests` 检查功能区结构、图标与设置窗体。关闭 PowerPoint 且尚未注册新加载项时，可先构建 Debug，再用 Windows PowerShell 运行 `Tests\PowerPoint.ps1` 临时注册并检查 64 位 Office 界面。
+源码按职责分层，目录采用 PascalCase 英文语义命名；所有编译项在 `iDesk plus.csproj` 中显式声明（`EnableDefaultItems=false`）。
+
+```
+iDesk plus.sln / iDesk plus.csproj   解决方案与项目文件
+App.xaml / App.xaml.cs               应用入口
+AddIn/ThisAddIn.cs                   加载项启动、连接与关闭生命周期
+Com/                                 COM 互操作：连接、任务窗格、Ribbon 回调、WPF 宿主
+  Connect.cs / Pane.cs / Ribbon.cs / WpfHost.cs
+Ribbon/MyRibbon.*                    功能区控件树（Designer）、命令实现与图标资源
+TaskPane/                            任务窗格控制器、自定义窗格与辅助工具
+Helpers/                             通用工具：图像、COM、图标、旋转、翻译
+Views/Controls/                      用户控件：文本工具、颜色选取、独立窗口
+Views/Pages/                         任务窗格页面：颜色、笔记、精灵、主题、文本容器
+Views/Windows/Color/                 取色、配色主题、渐变、材质导出
+Views/Windows/Shape/                 形状复制/聚合/发光/阴影/样式、多边形、工具箱
+Views/Windows/Text/                  文稿、统一命名、段落处理
+Views/Windows/Media/                 图片导出、图库、发布、拆分、二维码
+Views/Windows/Layout/                跨页、页面尺寸、水印、样机
+Views/Windows/System/                关于、母版设置、操作指南、语音、文件管家、剪贴板、AI 助手
+Models/                              数据模型：图像信息、设置信息
+Services/                            业务服务：颜色分析、数据存储
+Data/GuideData.xml                   嵌入的操作指南数据
+Properties/                          程序集信息、设置与资源生成代码
+Resources/                           字体与缩略图资源
+Images/                              图标、形状、界面图片资源
+Tests/                               功能区与窗体功能验证程序
+PuPlish/、publish/、bin/、obj/        发布与构建产物
+```
+
+命名约定：目录使用 PascalCase 且语义明确，移除旧 `Public_*` 前缀；界面文件保留 `Wpf_*` / `Page_*` 前缀以区分类型，并统一为 PascalCase（如 `Wpf_ColorTheme`、`Wpf_PageSize`、`Wpf_QrCode`）；类名与文件名保持一致。命名空间仍为 `PresPio.*`，资源清单名通过 `LogicalName` 固定，确保 XAML、COM 注册与运行时资源查找不受目录调整影响。
+
+## 验证
+
+```powershell
+dotnet build "iDesk plus.csproj" -c Release -p:AutoRegisterDebug=false
+dotnet run --project Tests -c Release
+```
+
+`Tests` 校验功能区结构（2 个选项卡、6 个分组、281 个按钮、20 个 splitButton）、回调绑定、Ribbon XML 以及设置窗体/任务窗格初始化。默认 `dotnet run --project Tests` 使用 Debug 配置，会触发 Debug 自动注册；若 PowerPoint 正在运行会锁定 Debug 输出目录中的 DLL，建议改用上面的 Release 命令，或先关闭 PowerPoint。关闭 PowerPoint 且尚未注册新加载项时，可先构建 Debug，再用 Windows PowerShell 运行 `Tests\PowerPoint.ps1` 临时注册并检查 64 位 Office 界面。
 
 ## 主要功能
 

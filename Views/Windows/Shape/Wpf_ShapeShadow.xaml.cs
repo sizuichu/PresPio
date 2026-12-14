@@ -7,11 +7,11 @@ using Microsoft.Office.Core;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_ShapeShodw.xaml 的交互逻辑
+    /// Wpf_ShapeShadow.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_ShapeShodw
+    public partial class Wpf_ShapeShadow
         {
-        public Wpf_ShapeShodw()
+        public Wpf_ShapeShadow()
             {
             InitializeComponent();
             }

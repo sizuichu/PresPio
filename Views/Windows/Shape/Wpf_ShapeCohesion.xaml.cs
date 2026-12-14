@@ -12,13 +12,13 @@ using PowerPoint = Microsoft.Office.Interop.PowerPoint;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_shapeCohesion.xaml 的交互逻辑
+    /// Wpf_ShapeCohesion.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_shapeCohesion : HandyControl.Controls.Window
+    public partial class Wpf_ShapeCohesion : HandyControl.Controls.Window
         {
         public PowerPoint.Application app;
 
-        public Wpf_shapeCohesion()
+        public Wpf_ShapeCohesion()
             {
             InitializeComponent();
             ToggleButton[] toggleButtons = { ToggleButton1, ToggleButton2, ToggleButton3, ToggleButton4, ToggleButton5, ToggleButton6, ToggleButton7, ToggleButton8 };

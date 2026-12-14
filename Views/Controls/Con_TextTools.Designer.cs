@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.elementHost1 = new System.Windows.Forms.Integration.ElementHost();
-            this.page_textPods1 = new PresPio.Page_textPods();
+            this.page_textPods1 = new PresPio.Page_TextPods();
             this.SuspendLayout();
             // 
             // elementHost1
@@ -56,6 +56,6 @@
         #endregion
         private Page_NotePage page_NotePage1;
         private System.Windows.Forms.Integration.ElementHost elementHost1;
-        private Page_textPods page_textPods1;
+        private Page_TextPods page_textPods1;
     }
 }

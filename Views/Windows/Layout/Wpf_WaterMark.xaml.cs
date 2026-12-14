@@ -20,13 +20,13 @@ using ShapeRange = Microsoft.Office.Interop.PowerPoint.ShapeRange;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_waterMark.xaml 的交互逻辑
+    /// Wpf_WaterMark.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_waterMark
+    public partial class Wpf_WaterMark
         {
         public PowerPoint.Application app;
 
-        public Wpf_waterMark()
+        public Wpf_WaterMark()
             {
             InitializeComponent();
             }

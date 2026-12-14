@@ -28,13 +28,13 @@ using SaveFileDialog = System.Windows.Forms.SaveFileDialog;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_Colortheif.xaml 的交互逻辑
+    /// Wpf_ColorThief.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_Colortheif
+    public partial class Wpf_ColorThief
         {
         public PowerPoint.Application app; //加载PPT项目
 
-        public Wpf_Colortheif()
+        public Wpf_ColorThief()
             {
             InitializeComponent();
             app = WpfHost.SafeApplication;

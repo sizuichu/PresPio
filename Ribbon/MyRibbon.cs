@@ -62,7 +62,7 @@ namespace PresPio
         //以下为事件
         private void button2_Click(object sender, EventArgs e)
             {
-            Wpf_Colortheif wpf_Colortheif = new Wpf_Colortheif();
+            Wpf_ColorThief wpf_Colortheif = new Wpf_ColorThief();
             wpf_Colortheif.Show();
             }
 
@@ -1717,8 +1717,8 @@ namespace PresPio
 
         private void button69_Click(object sender, EventArgs e)
             {
-            // 创建 Wpf_superGuide 对象实例
-            Wpf_superGuide wpf_SuperGuide = new Wpf_superGuide();
+            // 创建 Wpf_SuperGuide 对象实例
+            Wpf_SuperGuide wpf_SuperGuide = new Wpf_SuperGuide();
             // 显示窗口
             wpf_SuperGuide.Show();
             }
@@ -1809,7 +1809,7 @@ namespace PresPio
 
         private void splitButton4_Click(object sender, EventArgs e)
             {
-            Wpf_crossPage wpf_CrossPage = new Wpf_crossPage();
+            Wpf_CrossPage wpf_CrossPage = new Wpf_CrossPage();
             wpf_CrossPage.Show();
             }
 
@@ -2401,7 +2401,7 @@ namespace PresPio
                 }
             else
                 {
-                Wpf_waterMark wpf_WaterMark = new Wpf_waterMark();
+                Wpf_WaterMark wpf_WaterMark = new Wpf_WaterMark();
                 wpf_WaterMark.ShowDialog();
                 }
             }
@@ -3201,7 +3201,7 @@ namespace PresPio
 
         private void button109_Click_1(object sender, EventArgs e)
             {
-            Wpf_shapeCohesion wpf_ShapeCohesion = new Wpf_shapeCohesion();
+            Wpf_ShapeCohesion wpf_ShapeCohesion = new Wpf_ShapeCohesion();
             wpf_ShapeCohesion.Show();
             }
 
@@ -3219,7 +3219,7 @@ namespace PresPio
 
         private void button110_Click_1(object sender, EventArgs e)
             {
-            Wpf_ShpStyle wpf_ShpStyle = new Wpf_ShpStyle();
+            Wpf_ShapeStyle wpf_ShpStyle = new Wpf_ShapeStyle();
             wpf_ShpStyle.Show();
             //Form_ShpStyle ShpStyle = GenericSingleton<Form_ShpStyle>.CreateInstrance();
             //ShpStyle.ShowDialog();
@@ -3703,7 +3703,7 @@ namespace PresPio
 
         private void button50_Click(object sender, EventArgs e)
             {
-            Wpf_crossPage wpf_CrossPage = new Wpf_crossPage();
+            Wpf_CrossPage wpf_CrossPage = new Wpf_CrossPage();
             wpf_CrossPage.Show();
             }
 
@@ -3903,7 +3903,7 @@ namespace PresPio
                 int num1 = Properties.Settings.Default.GradeColorN;
                 if ((System.Windows.Forms.Control.ModifierKeys & Keys.Control) == Keys.Control)  //判断Ctrl键
                     {
-                    Wpf_ShapeShodw wpf_ShapeShodw = new Wpf_ShapeShodw();
+                    Wpf_ShapeShadow wpf_ShapeShodw = new Wpf_ShapeShadow();
                     wpf_ShapeShodw.ShowDialog();
                     }
                 else
@@ -6203,7 +6203,7 @@ namespace PresPio
 
         private void button82_Click(object sender, EventArgs e)
             {
-            Wpf__Pagesize wpf__Pagesize = new Wpf__Pagesize();
+            Wpf_PageSize wpf__Pagesize = new Wpf_PageSize();
             wpf__Pagesize.ShowDialog();
             }
 
@@ -6306,7 +6306,7 @@ namespace PresPio
 
         private void button7_Click_1(object sender, EventArgs e)
             {
-            Wpf_shapeCopy wpf_ShapeCopy = new Wpf_shapeCopy();
+            Wpf_ShapeCopy wpf_ShapeCopy = new Wpf_ShapeCopy();
             wpf_ShapeCopy.Show();
             }
 
@@ -7229,13 +7229,13 @@ namespace PresPio
 
         private void button220_Click(object sender, EventArgs e)
             {
-            Wpf_Qrcode wpf_Qrcode = new Wpf_Qrcode();
+            Wpf_QrCode wpf_Qrcode = new Wpf_QrCode();
             wpf_Qrcode.Show();
             }
 
         private void splitButton16_Click(object sender, EventArgs e)
             {
-            Wpf_Colortheif wpf_Colortheif = new Wpf_Colortheif();
+            Wpf_ColorThief wpf_Colortheif = new Wpf_ColorThief();
             wpf_Colortheif.Show();
             }
 
@@ -7474,7 +7474,7 @@ namespace PresPio
 
         private void splitButton19_Click(object sender, EventArgs e)
             {
-            Wpf_shapeCopy wpf_ShapeCopy = new Wpf_shapeCopy();
+            Wpf_ShapeCopy wpf_ShapeCopy = new Wpf_ShapeCopy();
             wpf_ShapeCopy.Show();
             }
 

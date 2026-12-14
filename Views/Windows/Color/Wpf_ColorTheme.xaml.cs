@@ -4,11 +4,11 @@ using Itp.WpfAppBar;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_colorTheme.xaml 的交互逻辑
+    /// Wpf_ColorTheme.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_colorTheme
+    public partial class Wpf_ColorTheme
         {
-        public Wpf_colorTheme()
+        public Wpf_ColorTheme()
             {
             InitializeComponent();
             this.DockMode = AppBarDockMode.Right;

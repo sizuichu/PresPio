@@ -14,15 +14,15 @@ using SaveFileDialog = System.Windows.Forms.SaveFileDialog;
 namespace PresPio
     {
     /// <summary>
-    /// Wpf_Qrcode.xaml 的交互逻辑
+    /// Wpf_QrCode.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_Qrcode
+    public partial class Wpf_QrCode
         {
         private System.Windows.Media.Color foregroundColor = Colors.Black;
         private System.Windows.Media.Color backgroundColor = Colors.White;
         private string logoPath = null;
 
-        public Wpf_Qrcode()
+        public Wpf_QrCode()
             {
             InitializeComponent();
 
