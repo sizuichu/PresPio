@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using Microsoft.Office.Interop.PowerPoint;
-using Microsoft.Office.Tools;
+
 
 namespace PresPio
     {
@@ -10,10 +10,10 @@ namespace PresPio
         // 静态类，用于共享任务窗格
         public static class TaskPaneShared
             {
-            public static CustomTaskPane taskPane; // 定义一个任务窗格
+            public static Pane taskPane; // 定义一个任务窗格
             }
 
-        public void ShowTaskPane(string url, string title = "PresPio", int width = 450)
+        public void ShowTaskPane(string url, string title = "iDesk plus", int width = 450)
             {
             Public_Function.TaskPaneManager.Instance.ShowTaskPane(url, title, width);
             }
@@ -163,10 +163,5 @@ namespace PresPio
             ribbon.splitButton20.Enabled = false;
             }
 
-        private void InternalStartup()
-            {
-            this.Startup += ThisAddIn_Startup;  // 注册启动事件处理程序
-            this.Shutdown += ThisAddIn_Shutdown; // 注册关闭事件处理程序
-            }
         }
     }

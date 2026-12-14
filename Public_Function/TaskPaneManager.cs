@@ -7,7 +7,7 @@ namespace PresPio.Public_Function
     public class TaskPaneManager
         {
         private static TaskPaneManager _instance;
-        private readonly Dictionary<int, Microsoft.Office.Tools.CustomTaskPane> _taskPanes;
+        private readonly Dictionary<int, Pane> _taskPanes;
         private readonly Dictionary<int, TaskPanelController> _controllers;
 
         public static TaskPaneManager Instance
@@ -24,11 +24,11 @@ namespace PresPio.Public_Function
 
         private TaskPaneManager()
             {
-            _taskPanes = new Dictionary<int, Microsoft.Office.Tools.CustomTaskPane>();
+            _taskPanes = new Dictionary<int, Pane>();
             _controllers = new Dictionary<int, TaskPanelController>();
             }
 
-        public Microsoft.Office.Tools.CustomTaskPane GetOrCreateTaskPane(string url, string title = "PresPio", int width = 450)
+        public Pane GetOrCreateTaskPane(string url, string title = "iDesk plus", int width = 450)
             {
             var hwnd = Globals.ThisAddIn.Application.ActiveWindow.HWND;
 
@@ -58,7 +58,7 @@ namespace PresPio.Public_Function
             return taskPane;
             }
 
-        public void ShowTaskPane(string url, string title = "PresPio", int width = 450)
+        public void ShowTaskPane(string url, string title = "iDesk plus", int width = 450)
             {
             var taskPane = GetOrCreateTaskPane(url, title, width);
             taskPane.Visible = true;

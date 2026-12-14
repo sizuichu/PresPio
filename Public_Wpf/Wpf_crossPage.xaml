@@ -49,7 +49,7 @@
                             x:Name="imageBox"
                             Margin="5"
                             MaxHeight="160"
-                            Source="/PresPio;component/Images/Icons/Lucency.png"
+                            Source="/iDesk%20plus;component/Images/Icons/Lucency.png"
                             RenderOptions.BitmapScalingMode="HighQuality"
                             Stretch="Uniform"
                             VerticalAlignment="Center"

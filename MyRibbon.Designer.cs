@@ -1,30 +1,8 @@
-﻿namespace PresPio
+namespace PresPio
 {
-    partial class MyRibbon : Microsoft.Office.Tools.Ribbon.RibbonBase
+    partial class MyRibbon
     {
-        /// <summary>
-        /// 必需的设计器变量。
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        public MyRibbon()
-            : base(Globals.Factory.GetRibbonFactory())
-        {
-            InitializeComponent();
-        }
-
-        /// <summary> 
-        /// 清理所有正在使用的资源。
-        /// </summary>
-        /// <param name="disposing">如果应释放托管资源，为 true；否则为 false。</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+        public MyRibbon() { InitializeComponent(); }
 
         #region 组件设计器生成的代码
 
@@ -34,384 +12,379 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl1 = this.Factory.CreateRibbonDialogLauncher();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl2 = this.Factory.CreateRibbonDialogLauncher();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl3 = this.Factory.CreateRibbonDialogLauncher();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl4 = this.Factory.CreateRibbonDialogLauncher();
+            RibbonNode ribbonDialogLauncherImpl1 = new RibbonNode("DialogLauncher");
+            RibbonNode ribbonDialogLauncherImpl2 = new RibbonNode("DialogLauncher");
+            RibbonNode ribbonDialogLauncherImpl3 = new RibbonNode("DialogLauncher");
+            RibbonNode ribbonDialogLauncherImpl4 = new RibbonNode("DialogLauncher");
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MyRibbon));
-            this.tab1 = this.Factory.CreateRibbonTab();
-            this.group1 = this.Factory.CreateRibbonGroup();
-            this.group2 = this.Factory.CreateRibbonGroup();
-            this.group3 = this.Factory.CreateRibbonGroup();
-            this.separator48 = this.Factory.CreateRibbonSeparator();
-            this.buttonGroup1 = this.Factory.CreateRibbonButtonGroup();
-            this.buttonGroup3 = this.Factory.CreateRibbonButtonGroup();
-            this.buttonGroup2 = this.Factory.CreateRibbonButtonGroup();
-            this.group4 = this.Factory.CreateRibbonGroup();
-            this.separator49 = this.Factory.CreateRibbonSeparator();
-            this.group5 = this.Factory.CreateRibbonGroup();
+            this.tab1 = new RibbonNode("Tab");
+            this.group1 = new RibbonNode("Group");
+            this.menu1 = new RibbonNode("Menu");
+            this.button1 = new RibbonNode("Button");
+            this.button71 = new RibbonNode("Button");
+            this.button6 = new RibbonNode("Button");
+            this.group2 = new RibbonNode("Group");
+            this.splitButton16 = new RibbonNode("SplitButton");
+            this.toggleButton1 = new RibbonNode("ToggleButton");
+            this.button228 = new RibbonNode("Button");
+            this.button3 = new RibbonNode("Button");
+            this.button4 = new RibbonNode("Button");
+            this.menu21 = new RibbonNode("Menu");
+            this.button54 = new RibbonNode("Button");
+            this.button52 = new RibbonNode("Button");
+            this.button127 = new RibbonNode("Button");
+            this.button132 = new RibbonNode("Button");
+            this.group3 = new RibbonNode("Group");
+            this.splitButton18 = new RibbonNode("SplitButton");
+            this.button233 = new RibbonNode("Button");
+            this.button236 = new RibbonNode("Button");
+            this.button234 = new RibbonNode("Button");
+            this.separator52 = new RibbonNode("Separator");
+            this.button2 = new RibbonNode("Button");
+            this.button230 = new RibbonNode("Button");
+            this.separator51 = new RibbonNode("Separator");
+            this.button225 = new RibbonNode("Button");
+            this.button231 = new RibbonNode("Button");
+            this.button235 = new RibbonNode("Button");
+            this.button232 = new RibbonNode("Button");
+            this.button221 = new RibbonNode("Button");
+            this.toggleButton4 = new RibbonNode("ToggleButton");
+            this.menu2 = new RibbonNode("Menu");
+            this.button120 = new RibbonNode("Button");
+            this.button121 = new RibbonNode("Button");
+            this.button253 = new RibbonNode("Button");
+            this.separator25 = new RibbonNode("Separator");
+            this.button122 = new RibbonNode("Button");
+            this.button123 = new RibbonNode("Button");
+            this.separator26 = new RibbonNode("Separator");
+            this.button226 = new RibbonNode("Button");
+            this.button172 = new RibbonNode("Button");
+            this.button125 = new RibbonNode("Button");
+            this.button73 = new RibbonNode("Button");
+            this.menu9 = new RibbonNode("Menu");
+            this.button76 = new RibbonNode("Button");
+            this.button119 = new RibbonNode("Button");
+            this.button77 = new RibbonNode("Button");
+            this.separator23 = new RibbonNode("Separator");
+            this.button112 = new RibbonNode("Button");
+            this.splitButton15 = new RibbonNode("SplitButton");
+            this.button124 = new RibbonNode("Button");
+            this.button214 = new RibbonNode("Button");
+            this.button213 = new RibbonNode("Button");
+            this.button178 = new RibbonNode("Button");
+            this.separator48 = new RibbonNode("Separator");
+            this.splitButton13 = new RibbonNode("SplitButton");
+            this.splitButton10 = new RibbonNode("SplitButton");
+            this.button149 = new RibbonNode("Button");
+            this.button148 = new RibbonNode("Button");
+            this.button150 = new RibbonNode("Button");
+            this.separator29 = new RibbonNode("Separator");
+            this.checkBox2 = new RibbonNode("CheckBox");
+            this.separator50 = new RibbonNode("Separator");
+            this.button176 = new RibbonNode("Button");
+            this.button177 = new RibbonNode("Button");
+            this.button190 = new RibbonNode("Button");
+            this.button208 = new RibbonNode("Button");
+            this.button179 = new RibbonNode("Button");
+            this.button195 = new RibbonNode("Button");
+            this.separator38 = new RibbonNode("Separator");
+            this.button180 = new RibbonNode("Button");
+            this.button189 = new RibbonNode("Button");
+            this.separator39 = new RibbonNode("Separator");
+            this.button181 = new RibbonNode("Button");
+            this.button182 = new RibbonNode("Button");
+            this.button183 = new RibbonNode("Button");
+            this.button184 = new RibbonNode("Button");
+            this.button186 = new RibbonNode("Button");
+            this.separator36 = new RibbonNode("Separator");
+            this.button91 = new RibbonNode("Button");
+            this.button188 = new RibbonNode("Button");
+            this.button187 = new RibbonNode("Button");
+            this.button185 = new RibbonNode("Button");
+            this.separator37 = new RibbonNode("Separator");
+            this.button192 = new RibbonNode("Button");
+            this.button191 = new RibbonNode("Button");
+            this.button193 = new RibbonNode("Button");
+            this.button194 = new RibbonNode("Button");
+            this.buttonGroup1 = new RibbonNode("ButtonGroup");
+            this.button175 = new RibbonNode("Button");
+            this.button209 = new RibbonNode("Button");
+            this.button210 = new RibbonNode("Button");
+            this.buttonGroup3 = new RibbonNode("ButtonGroup");
+            this.button222 = new RibbonNode("Button");
+            this.button224 = new RibbonNode("Button");
+            this.button223 = new RibbonNode("Button");
+            this.buttonGroup2 = new RibbonNode("ButtonGroup");
+            this.splitButton11 = new RibbonNode("SplitButton");
+            this.button211 = new RibbonNode("Button");
+            this.splitButton9 = new RibbonNode("SplitButton");
+            this.button98 = new RibbonNode("Button");
+            this.button133 = new RibbonNode("Button");
+            this.button134 = new RibbonNode("Button");
+            this.button135 = new RibbonNode("Button");
+            this.button136 = new RibbonNode("Button");
+            this.separator28 = new RibbonNode("Separator");
+            this.button137 = new RibbonNode("Button");
+            this.group4 = new RibbonNode("Group");
+            this.splitButton7 = new RibbonNode("SplitButton");
+            this.button151 = new RibbonNode("Button");
+            this.button229 = new RibbonNode("Button");
+            this.button220 = new RibbonNode("Button");
+            this.separator31 = new RibbonNode("Separator");
+            this.button97 = new RibbonNode("Button");
+            this.button12 = new RibbonNode("Button");
+            this.separator16 = new RibbonNode("Separator");
+            this.button99 = new RibbonNode("Button");
+            this.menu3 = new RibbonNode("Menu");
+            this.button35 = new RibbonNode("Button");
+            this.button36 = new RibbonNode("Button");
+            this.button37 = new RibbonNode("Button");
+            this.separator4 = new RibbonNode("Separator");
+            this.button139 = new RibbonNode("Button");
+            this.button23 = new RibbonNode("Button");
+            this.menu6 = new RibbonNode("Menu");
+            this.button57 = new RibbonNode("Button");
+            this.button58 = new RibbonNode("Button");
+            this.button254 = new RibbonNode("Button");
+            this.separator8 = new RibbonNode("Separator");
+            this.button108 = new RibbonNode("Button");
+            this.button59 = new RibbonNode("Button");
+            this.button61 = new RibbonNode("Button");
+            this.button62 = new RibbonNode("Button");
+            this.separator20 = new RibbonNode("Separator");
+            this.button118 = new RibbonNode("Button");
+            this.button117 = new RibbonNode("Button");
+            this.separator22 = new RibbonNode("Separator");
+            this.menu5 = new RibbonNode("Menu");
+            this.button55 = new RibbonNode("Button");
+            this.separator40 = new RibbonNode("Separator");
+            this.button60 = new RibbonNode("Button");
+            this.button74 = new RibbonNode("Button");
+            this.separator15 = new RibbonNode("Separator");
+            this.button90 = new RibbonNode("Button");
+            this.button89 = new RibbonNode("Button");
+            this.separator9 = new RibbonNode("Separator");
+            this.button47 = new RibbonNode("Button");
+            this.button48 = new RibbonNode("Button");
+            this.button49 = new RibbonNode("Button");
+            this.checkBox1 = new RibbonNode("CheckBox");
+            this.separator24 = new RibbonNode("Separator");
+            this.button113 = new RibbonNode("Button");
+            this.menu10 = new RibbonNode("Menu");
+            this.button249 = new RibbonNode("Button");
+            this.button250 = new RibbonNode("Button");
+            this.button252 = new RibbonNode("Button");
+            this.button152 = new RibbonNode("Button");
+            this.button78 = new RibbonNode("Button");
+            this.button79 = new RibbonNode("Button");
+            this.separator19 = new RibbonNode("Separator");
+            this.button116 = new RibbonNode("Button");
+            this.button80 = new RibbonNode("Button");
+            this.splitButton3 = new RibbonNode("SplitButton");
+            this.button21 = new RibbonNode("Button");
+            this.button22 = new RibbonNode("Button");
+            this.button26 = new RibbonNode("Button");
+            this.separator2 = new RibbonNode("Separator");
+            this.button24 = new RibbonNode("Button");
+            this.button25 = new RibbonNode("Button");
+            this.splitButton6 = new RibbonNode("SplitButton");
+            this.button227 = new RibbonNode("Button");
+            this.button251 = new RibbonNode("Button");
+            this.button109 = new RibbonNode("Button");
+            this.button75 = new RibbonNode("Button");
+            this.button111 = new RibbonNode("Button");
+            this.separator21 = new RibbonNode("Separator");
+            this.button110 = new RibbonNode("Button");
+            this.splitButton2 = new RibbonNode("SplitButton");
+            this.button16 = new RibbonNode("Button");
+            this.button17 = new RibbonNode("Button");
+            this.button53 = new RibbonNode("Button");
+            this.button114 = new RibbonNode("Button");
+            this.separator27 = new RibbonNode("Separator");
+            this.button86 = new RibbonNode("Button");
+            this.button72 = new RibbonNode("Button");
+            this.separator1 = new RibbonNode("Separator");
+            this.button19 = new RibbonNode("Button");
+            this.button18 = new RibbonNode("Button");
+            this.separator35 = new RibbonNode("Separator");
+            this.button174 = new RibbonNode("Button");
+            this.button20 = new RibbonNode("Button");
+            this.splitButton4 = new RibbonNode("SplitButton");
+            this.button50 = new RibbonNode("Button");
+            this.button51 = new RibbonNode("Button");
+            this.separator30 = new RibbonNode("Separator");
+            this.button107 = new RibbonNode("Button");
+            this.splitButton8 = new RibbonNode("SplitButton");
+            this.button10 = new RibbonNode("Button");
+            this.button9 = new RibbonNode("Button");
+            this.button203 = new RibbonNode("Button");
+            this.splitButton5 = new RibbonNode("SplitButton");
+            this.button70 = new RibbonNode("Button");
+            this.separator49 = new RibbonNode("Separator");
+            this.splitButton19 = new RibbonNode("SplitButton");
+            this.button7 = new RibbonNode("Button");
+            this.splitButton17 = new RibbonNode("SplitButton");
+            this.splitButton20 = new RibbonNode("SplitButton");
+            this.button240 = new RibbonNode("Button");
+            this.button243 = new RibbonNode("Button");
+            this.button246 = new RibbonNode("Button");
+            this.button244 = new RibbonNode("Button");
+            this.button245 = new RibbonNode("Button");
+            this.button248 = new RibbonNode("Button");
+            this.button247 = new RibbonNode("Button");
+            this.separator55 = new RibbonNode("Separator");
+            this.button241 = new RibbonNode("Button");
+            this.button242 = new RibbonNode("Button");
+            this.splitButton14 = new RibbonNode("SplitButton");
+            this.button219 = new RibbonNode("Button");
+            this.separator47 = new RibbonNode("Separator");
+            this.button14 = new RibbonNode("Button");
+            this.button153 = new RibbonNode("Button");
+            this.separator46 = new RibbonNode("Separator");
+            this.button154 = new RibbonNode("Button");
+            this.button157 = new RibbonNode("Button");
+            this.separator45 = new RibbonNode("Separator");
+            this.button215 = new RibbonNode("Button");
+            this.button216 = new RibbonNode("Button");
+            this.separator44 = new RibbonNode("Separator");
+            this.button217 = new RibbonNode("Button");
+            this.button218 = new RibbonNode("Button");
+            this.button96 = new RibbonNode("Button");
+            this.button13 = new RibbonNode("Button");
+            this.splitButton12 = new RibbonNode("SplitButton");
+            this.button140 = new RibbonNode("Button");
+            this.button141 = new RibbonNode("Button");
+            this.button142 = new RibbonNode("Button");
+            this.separator32 = new RibbonNode("Separator");
+            this.button143 = new RibbonNode("Button");
+            this.button144 = new RibbonNode("Button");
+            this.button145 = new RibbonNode("Button");
+            this.separator41 = new RibbonNode("Separator");
+            this.button146 = new RibbonNode("Button");
+            this.button147 = new RibbonNode("Button");
+            this.separator43 = new RibbonNode("Separator");
+            this.button155 = new RibbonNode("Button");
+            this.button156 = new RibbonNode("Button");
+            this.separator42 = new RibbonNode("Separator");
+            this.to_slide = new RibbonNode("Button");
+            this.to_shape = new RibbonNode("Button");
+            this.button212 = new RibbonNode("Button");
+            this.button207 = new RibbonNode("Button");
+            this.button138 = new RibbonNode("Button");
+            this.button11 = new RibbonNode("Button");
+            this.group5 = new RibbonNode("Group");
+            this.splitButton1 = new RibbonNode("SplitButton");
+            this.button94 = new RibbonNode("Button");
+            this.button255 = new RibbonNode("Button");
+            this.button129 = new RibbonNode("Button");
+            this.button8 = new RibbonNode("Button");
+            this.separator34 = new RibbonNode("Separator");
+            this.button15 = new RibbonNode("Button");
+            this.button158 = new RibbonNode("Button");
+            this.button173 = new RibbonNode("Button");
+            this.separator7 = new RibbonNode("Separator");
+            this.button28 = new RibbonNode("Button");
+            this.button30 = new RibbonNode("Button");
+            this.button29 = new RibbonNode("Button");
+            this.button34 = new RibbonNode("Button");
+            this.button131 = new RibbonNode("Button");
+            this.button202 = new RibbonNode("Button");
+            this.separator3 = new RibbonNode("Separator");
+            this.button130 = new RibbonNode("Button");
+            this.button31 = new RibbonNode("Button");
+            this.button32 = new RibbonNode("Button");
+            this.button33 = new RibbonNode("Button");
+            this.menu4 = new RibbonNode("Menu");
+            this.button82 = new RibbonNode("Button");
+            this.separator11 = new RibbonNode("Separator");
+            this.button38 = new RibbonNode("Button");
+            this.button39 = new RibbonNode("Button");
+            this.separator5 = new RibbonNode("Separator");
+            this.button40 = new RibbonNode("Button");
+            this.button42 = new RibbonNode("Button");
+            this.button41 = new RibbonNode("Button");
+            this.separator6 = new RibbonNode("Separator");
+            this.button43 = new RibbonNode("Button");
+            this.button44 = new RibbonNode("Button");
+            this.button45 = new RibbonNode("Button");
+            this.button46 = new RibbonNode("Button");
+            this.menu7 = new RibbonNode("Menu");
+            this.button115 = new RibbonNode("Button");
+            this.button85 = new RibbonNode("Button");
+            this.button128 = new RibbonNode("Button");
+            this.button126 = new RibbonNode("Button");
+            this.separator13 = new RibbonNode("Separator");
+            this.button27 = new RibbonNode("Button");
+            this.button63 = new RibbonNode("Button");
+            this.button64 = new RibbonNode("Button");
+            this.button65 = new RibbonNode("Button");
+            this.separator10 = new RibbonNode("Separator");
+            this.button66 = new RibbonNode("Button");
+            this.button67 = new RibbonNode("Button");
+            this.button68 = new RibbonNode("Button");
+            this.menu8 = new RibbonNode("Menu");
+            this.button69 = new RibbonNode("Button");
+            this.separator17 = new RibbonNode("Separator");
+            this.button84 = new RibbonNode("Button");
+            this.button95 = new RibbonNode("Button");
+            this.button100 = new RibbonNode("Button");
+            this.button93 = new RibbonNode("Button");
+            this.separator12 = new RibbonNode("Separator");
+            this.button83 = new RibbonNode("Button");
+            this.button101 = new RibbonNode("Button");
+            this.menu19 = new RibbonNode("Menu");
+            this.separator54 = new RibbonNode("Separator");
+            this.button239 = new RibbonNode("Button");
+            this.button238 = new RibbonNode("Button");
+            this.button237 = new RibbonNode("Button");
+            this.separator53 = new RibbonNode("Separator");
+            this.menu13 = new RibbonNode("Menu");
+            this.button56 = new RibbonNode("Button");
+            this.button159 = new RibbonNode("Button");
+            this.button160 = new RibbonNode("Button");
+            this.button161 = new RibbonNode("Button");
+            this.menu14 = new RibbonNode("Menu");
+            this.button162 = new RibbonNode("Button");
+            this.button164 = new RibbonNode("Button");
+            this.button165 = new RibbonNode("Button");
+            this.button163 = new RibbonNode("Button");
+            this.menu16 = new RibbonNode("Menu");
+            this.button166 = new RibbonNode("Button");
+            this.button167 = new RibbonNode("Button");
+            this.button169 = new RibbonNode("Button");
+            this.button168 = new RibbonNode("Button");
+            this.menu15 = new RibbonNode("Menu");
+            this.button170 = new RibbonNode("Button");
+            this.menu17 = new RibbonNode("Menu");
+            this.button201 = new RibbonNode("Button");
+            this.button204 = new RibbonNode("Button");
+            this.button205 = new RibbonNode("Button");
+            this.button206 = new RibbonNode("Button");
+            this.separator33 = new RibbonNode("Separator");
+            this.menu18 = new RibbonNode("Menu");
+            this.button198 = new RibbonNode("Button");
+            this.button199 = new RibbonNode("Button");
+            this.button200 = new RibbonNode("Button");
+            this.menu12 = new RibbonNode("Menu");
+            this.button196 = new RibbonNode("Button");
+            this.button197 = new RibbonNode("Button");
+            this.menu11 = new RibbonNode("Menu");
+            this.button81 = new RibbonNode("Button");
+            this.button5 = new RibbonNode("Button");
+            this.separator18 = new RibbonNode("Separator");
+            this.button102 = new RibbonNode("Button");
+            this.button103 = new RibbonNode("Button");
+            this.button104 = new RibbonNode("Button");
+            this.button105 = new RibbonNode("Button");
+            this.button106 = new RibbonNode("Button");
+            this.separator14 = new RibbonNode("Separator");
+            this.button87 = new RibbonNode("Button");
+            this.button88 = new RibbonNode("Button");
+            this.button92 = new RibbonNode("Button");
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
-            this.tab2 = this.Factory.CreateRibbonTab();
-            this.group6 = this.Factory.CreateRibbonGroup();
-            this.menu1 = this.Factory.CreateRibbonMenu();
-            this.button1 = this.Factory.CreateRibbonButton();
-            this.button71 = this.Factory.CreateRibbonButton();
-            this.button6 = this.Factory.CreateRibbonButton();
-            this.splitButton16 = this.Factory.CreateRibbonSplitButton();
-            this.toggleButton1 = this.Factory.CreateRibbonToggleButton();
-            this.button228 = this.Factory.CreateRibbonButton();
-            this.button3 = this.Factory.CreateRibbonButton();
-            this.button4 = this.Factory.CreateRibbonButton();
-            this.menu21 = this.Factory.CreateRibbonMenu();
-            this.button54 = this.Factory.CreateRibbonButton();
-            this.button52 = this.Factory.CreateRibbonButton();
-            this.button127 = this.Factory.CreateRibbonButton();
-            this.button132 = this.Factory.CreateRibbonButton();
-            this.splitButton18 = this.Factory.CreateRibbonSplitButton();
-            this.button233 = this.Factory.CreateRibbonButton();
-            this.button236 = this.Factory.CreateRibbonButton();
-            this.button234 = this.Factory.CreateRibbonButton();
-            this.separator52 = this.Factory.CreateRibbonSeparator();
-            this.button2 = this.Factory.CreateRibbonButton();
-            this.button230 = this.Factory.CreateRibbonButton();
-            this.separator51 = this.Factory.CreateRibbonSeparator();
-            this.button225 = this.Factory.CreateRibbonButton();
-            this.button231 = this.Factory.CreateRibbonButton();
-            this.button235 = this.Factory.CreateRibbonButton();
-            this.button232 = this.Factory.CreateRibbonButton();
-            this.button221 = this.Factory.CreateRibbonButton();
-            this.toggleButton4 = this.Factory.CreateRibbonToggleButton();
-            this.menu2 = this.Factory.CreateRibbonMenu();
-            this.button120 = this.Factory.CreateRibbonButton();
-            this.button121 = this.Factory.CreateRibbonButton();
-            this.separator25 = this.Factory.CreateRibbonSeparator();
-            this.button122 = this.Factory.CreateRibbonButton();
-            this.button123 = this.Factory.CreateRibbonButton();
-            this.separator26 = this.Factory.CreateRibbonSeparator();
-            this.button226 = this.Factory.CreateRibbonButton();
-            this.button172 = this.Factory.CreateRibbonButton();
-            this.button125 = this.Factory.CreateRibbonButton();
-            this.button73 = this.Factory.CreateRibbonButton();
-            this.menu9 = this.Factory.CreateRibbonMenu();
-            this.button76 = this.Factory.CreateRibbonButton();
-            this.button119 = this.Factory.CreateRibbonButton();
-            this.button77 = this.Factory.CreateRibbonButton();
-            this.separator23 = this.Factory.CreateRibbonSeparator();
-            this.button112 = this.Factory.CreateRibbonButton();
-            this.splitButton15 = this.Factory.CreateRibbonSplitButton();
-            this.button124 = this.Factory.CreateRibbonButton();
-            this.button214 = this.Factory.CreateRibbonButton();
-            this.button213 = this.Factory.CreateRibbonButton();
-            this.button178 = this.Factory.CreateRibbonButton();
-            this.splitButton13 = this.Factory.CreateRibbonSplitButton();
-            this.splitButton10 = this.Factory.CreateRibbonSplitButton();
-            this.button149 = this.Factory.CreateRibbonButton();
-            this.button148 = this.Factory.CreateRibbonButton();
-            this.button150 = this.Factory.CreateRibbonButton();
-            this.separator29 = this.Factory.CreateRibbonSeparator();
-            this.checkBox2 = this.Factory.CreateRibbonCheckBox();
-            this.separator50 = this.Factory.CreateRibbonSeparator();
-            this.button176 = this.Factory.CreateRibbonButton();
-            this.button177 = this.Factory.CreateRibbonButton();
-            this.button190 = this.Factory.CreateRibbonButton();
-            this.button208 = this.Factory.CreateRibbonButton();
-            this.button179 = this.Factory.CreateRibbonButton();
-            this.button195 = this.Factory.CreateRibbonButton();
-            this.separator38 = this.Factory.CreateRibbonSeparator();
-            this.button180 = this.Factory.CreateRibbonButton();
-            this.button189 = this.Factory.CreateRibbonButton();
-            this.separator39 = this.Factory.CreateRibbonSeparator();
-            this.button181 = this.Factory.CreateRibbonButton();
-            this.button182 = this.Factory.CreateRibbonButton();
-            this.button183 = this.Factory.CreateRibbonButton();
-            this.button184 = this.Factory.CreateRibbonButton();
-            this.button186 = this.Factory.CreateRibbonButton();
-            this.separator36 = this.Factory.CreateRibbonSeparator();
-            this.button91 = this.Factory.CreateRibbonButton();
-            this.button188 = this.Factory.CreateRibbonButton();
-            this.button187 = this.Factory.CreateRibbonButton();
-            this.button185 = this.Factory.CreateRibbonButton();
-            this.separator37 = this.Factory.CreateRibbonSeparator();
-            this.button192 = this.Factory.CreateRibbonButton();
-            this.button191 = this.Factory.CreateRibbonButton();
-            this.button193 = this.Factory.CreateRibbonButton();
-            this.button194 = this.Factory.CreateRibbonButton();
-            this.button175 = this.Factory.CreateRibbonButton();
-            this.button209 = this.Factory.CreateRibbonButton();
-            this.button210 = this.Factory.CreateRibbonButton();
-            this.button222 = this.Factory.CreateRibbonButton();
-            this.button224 = this.Factory.CreateRibbonButton();
-            this.button223 = this.Factory.CreateRibbonButton();
-            this.splitButton11 = this.Factory.CreateRibbonSplitButton();
-            this.button211 = this.Factory.CreateRibbonButton();
-            this.splitButton9 = this.Factory.CreateRibbonSplitButton();
-            this.button98 = this.Factory.CreateRibbonButton();
-            this.button133 = this.Factory.CreateRibbonButton();
-            this.button134 = this.Factory.CreateRibbonButton();
-            this.button135 = this.Factory.CreateRibbonButton();
-            this.button136 = this.Factory.CreateRibbonButton();
-            this.separator28 = this.Factory.CreateRibbonSeparator();
-            this.button137 = this.Factory.CreateRibbonButton();
-            this.splitButton7 = this.Factory.CreateRibbonSplitButton();
-            this.button151 = this.Factory.CreateRibbonButton();
-            this.button229 = this.Factory.CreateRibbonButton();
-            this.button220 = this.Factory.CreateRibbonButton();
-            this.separator31 = this.Factory.CreateRibbonSeparator();
-            this.button97 = this.Factory.CreateRibbonButton();
-            this.button12 = this.Factory.CreateRibbonButton();
-            this.separator16 = this.Factory.CreateRibbonSeparator();
-            this.button99 = this.Factory.CreateRibbonButton();
-            this.menu3 = this.Factory.CreateRibbonMenu();
-            this.button35 = this.Factory.CreateRibbonButton();
-            this.button36 = this.Factory.CreateRibbonButton();
-            this.button37 = this.Factory.CreateRibbonButton();
-            this.separator4 = this.Factory.CreateRibbonSeparator();
-            this.button139 = this.Factory.CreateRibbonButton();
-            this.button23 = this.Factory.CreateRibbonButton();
-            this.menu6 = this.Factory.CreateRibbonMenu();
-            this.button57 = this.Factory.CreateRibbonButton();
-            this.button58 = this.Factory.CreateRibbonButton();
-            this.separator8 = this.Factory.CreateRibbonSeparator();
-            this.button108 = this.Factory.CreateRibbonButton();
-            this.button59 = this.Factory.CreateRibbonButton();
-            this.button61 = this.Factory.CreateRibbonButton();
-            this.button62 = this.Factory.CreateRibbonButton();
-            this.separator20 = this.Factory.CreateRibbonSeparator();
-            this.button118 = this.Factory.CreateRibbonButton();
-            this.button117 = this.Factory.CreateRibbonButton();
-            this.separator22 = this.Factory.CreateRibbonSeparator();
-            this.menu5 = this.Factory.CreateRibbonMenu();
-            this.button55 = this.Factory.CreateRibbonButton();
-            this.separator40 = this.Factory.CreateRibbonSeparator();
-            this.button60 = this.Factory.CreateRibbonButton();
-            this.button74 = this.Factory.CreateRibbonButton();
-            this.separator15 = this.Factory.CreateRibbonSeparator();
-            this.button90 = this.Factory.CreateRibbonButton();
-            this.button89 = this.Factory.CreateRibbonButton();
-            this.separator9 = this.Factory.CreateRibbonSeparator();
-            this.button47 = this.Factory.CreateRibbonButton();
-            this.button48 = this.Factory.CreateRibbonButton();
-            this.button49 = this.Factory.CreateRibbonButton();
-            this.checkBox1 = this.Factory.CreateRibbonCheckBox();
-            this.separator24 = this.Factory.CreateRibbonSeparator();
-            this.button113 = this.Factory.CreateRibbonButton();
-            this.menu10 = this.Factory.CreateRibbonMenu();
-            this.button152 = this.Factory.CreateRibbonButton();
-            this.button78 = this.Factory.CreateRibbonButton();
-            this.button79 = this.Factory.CreateRibbonButton();
-            this.separator19 = this.Factory.CreateRibbonSeparator();
-            this.button116 = this.Factory.CreateRibbonButton();
-            this.button80 = this.Factory.CreateRibbonButton();
-            this.splitButton3 = this.Factory.CreateRibbonSplitButton();
-            this.button21 = this.Factory.CreateRibbonButton();
-            this.button22 = this.Factory.CreateRibbonButton();
-            this.button26 = this.Factory.CreateRibbonButton();
-            this.separator2 = this.Factory.CreateRibbonSeparator();
-            this.button24 = this.Factory.CreateRibbonButton();
-            this.button25 = this.Factory.CreateRibbonButton();
-            this.splitButton6 = this.Factory.CreateRibbonSplitButton();
-            this.button227 = this.Factory.CreateRibbonButton();
-            this.button109 = this.Factory.CreateRibbonButton();
-            this.button75 = this.Factory.CreateRibbonButton();
-            this.button111 = this.Factory.CreateRibbonButton();
-            this.separator21 = this.Factory.CreateRibbonSeparator();
-            this.button110 = this.Factory.CreateRibbonButton();
-            this.splitButton2 = this.Factory.CreateRibbonSplitButton();
-            this.button16 = this.Factory.CreateRibbonButton();
-            this.button17 = this.Factory.CreateRibbonButton();
-            this.button53 = this.Factory.CreateRibbonButton();
-            this.button114 = this.Factory.CreateRibbonButton();
-            this.separator27 = this.Factory.CreateRibbonSeparator();
-            this.button86 = this.Factory.CreateRibbonButton();
-            this.button72 = this.Factory.CreateRibbonButton();
-            this.separator1 = this.Factory.CreateRibbonSeparator();
-            this.button19 = this.Factory.CreateRibbonButton();
-            this.button18 = this.Factory.CreateRibbonButton();
-            this.separator35 = this.Factory.CreateRibbonSeparator();
-            this.button174 = this.Factory.CreateRibbonButton();
-            this.button20 = this.Factory.CreateRibbonButton();
-            this.splitButton4 = this.Factory.CreateRibbonSplitButton();
-            this.button50 = this.Factory.CreateRibbonButton();
-            this.button51 = this.Factory.CreateRibbonButton();
-            this.separator30 = this.Factory.CreateRibbonSeparator();
-            this.button107 = this.Factory.CreateRibbonButton();
-            this.splitButton8 = this.Factory.CreateRibbonSplitButton();
-            this.button10 = this.Factory.CreateRibbonButton();
-            this.button9 = this.Factory.CreateRibbonButton();
-            this.button203 = this.Factory.CreateRibbonButton();
-            this.splitButton5 = this.Factory.CreateRibbonSplitButton();
-            this.button70 = this.Factory.CreateRibbonButton();
-            this.splitButton19 = this.Factory.CreateRibbonSplitButton();
-            this.button7 = this.Factory.CreateRibbonButton();
-            this.splitButton17 = this.Factory.CreateRibbonSplitButton();
-            this.splitButton20 = this.Factory.CreateRibbonSplitButton();
-            this.button240 = this.Factory.CreateRibbonButton();
-            this.splitButton14 = this.Factory.CreateRibbonSplitButton();
-            this.button219 = this.Factory.CreateRibbonButton();
-            this.separator47 = this.Factory.CreateRibbonSeparator();
-            this.button14 = this.Factory.CreateRibbonButton();
-            this.button153 = this.Factory.CreateRibbonButton();
-            this.separator46 = this.Factory.CreateRibbonSeparator();
-            this.button154 = this.Factory.CreateRibbonButton();
-            this.button157 = this.Factory.CreateRibbonButton();
-            this.separator45 = this.Factory.CreateRibbonSeparator();
-            this.button215 = this.Factory.CreateRibbonButton();
-            this.button216 = this.Factory.CreateRibbonButton();
-            this.separator44 = this.Factory.CreateRibbonSeparator();
-            this.button217 = this.Factory.CreateRibbonButton();
-            this.button218 = this.Factory.CreateRibbonButton();
-            this.button96 = this.Factory.CreateRibbonButton();
-            this.button13 = this.Factory.CreateRibbonButton();
-            this.splitButton12 = this.Factory.CreateRibbonSplitButton();
-            this.button140 = this.Factory.CreateRibbonButton();
-            this.button141 = this.Factory.CreateRibbonButton();
-            this.button142 = this.Factory.CreateRibbonButton();
-            this.separator32 = this.Factory.CreateRibbonSeparator();
-            this.button143 = this.Factory.CreateRibbonButton();
-            this.button144 = this.Factory.CreateRibbonButton();
-            this.button145 = this.Factory.CreateRibbonButton();
-            this.separator41 = this.Factory.CreateRibbonSeparator();
-            this.button146 = this.Factory.CreateRibbonButton();
-            this.button147 = this.Factory.CreateRibbonButton();
-            this.separator43 = this.Factory.CreateRibbonSeparator();
-            this.button155 = this.Factory.CreateRibbonButton();
-            this.button156 = this.Factory.CreateRibbonButton();
-            this.separator42 = this.Factory.CreateRibbonSeparator();
-            this.to_slide = this.Factory.CreateRibbonButton();
-            this.to_shape = this.Factory.CreateRibbonButton();
-            this.button212 = this.Factory.CreateRibbonButton();
-            this.button207 = this.Factory.CreateRibbonButton();
-            this.button138 = this.Factory.CreateRibbonButton();
-            this.button11 = this.Factory.CreateRibbonButton();
-            this.splitButton1 = this.Factory.CreateRibbonSplitButton();
-            this.button94 = this.Factory.CreateRibbonButton();
-            this.button129 = this.Factory.CreateRibbonButton();
-            this.button8 = this.Factory.CreateRibbonButton();
-            this.separator34 = this.Factory.CreateRibbonSeparator();
-            this.button15 = this.Factory.CreateRibbonButton();
-            this.button158 = this.Factory.CreateRibbonButton();
-            this.button173 = this.Factory.CreateRibbonButton();
-            this.separator7 = this.Factory.CreateRibbonSeparator();
-            this.button28 = this.Factory.CreateRibbonButton();
-            this.button30 = this.Factory.CreateRibbonButton();
-            this.button29 = this.Factory.CreateRibbonButton();
-            this.button34 = this.Factory.CreateRibbonButton();
-            this.button131 = this.Factory.CreateRibbonButton();
-            this.button202 = this.Factory.CreateRibbonButton();
-            this.separator3 = this.Factory.CreateRibbonSeparator();
-            this.button130 = this.Factory.CreateRibbonButton();
-            this.button31 = this.Factory.CreateRibbonButton();
-            this.button32 = this.Factory.CreateRibbonButton();
-            this.button33 = this.Factory.CreateRibbonButton();
-            this.menu4 = this.Factory.CreateRibbonMenu();
-            this.button82 = this.Factory.CreateRibbonButton();
-            this.separator11 = this.Factory.CreateRibbonSeparator();
-            this.button38 = this.Factory.CreateRibbonButton();
-            this.button39 = this.Factory.CreateRibbonButton();
-            this.separator5 = this.Factory.CreateRibbonSeparator();
-            this.button40 = this.Factory.CreateRibbonButton();
-            this.button42 = this.Factory.CreateRibbonButton();
-            this.button41 = this.Factory.CreateRibbonButton();
-            this.separator6 = this.Factory.CreateRibbonSeparator();
-            this.button43 = this.Factory.CreateRibbonButton();
-            this.button44 = this.Factory.CreateRibbonButton();
-            this.button45 = this.Factory.CreateRibbonButton();
-            this.button46 = this.Factory.CreateRibbonButton();
-            this.menu7 = this.Factory.CreateRibbonMenu();
-            this.button115 = this.Factory.CreateRibbonButton();
-            this.button85 = this.Factory.CreateRibbonButton();
-            this.button128 = this.Factory.CreateRibbonButton();
-            this.button126 = this.Factory.CreateRibbonButton();
-            this.separator13 = this.Factory.CreateRibbonSeparator();
-            this.button27 = this.Factory.CreateRibbonButton();
-            this.button63 = this.Factory.CreateRibbonButton();
-            this.button64 = this.Factory.CreateRibbonButton();
-            this.button65 = this.Factory.CreateRibbonButton();
-            this.separator10 = this.Factory.CreateRibbonSeparator();
-            this.button66 = this.Factory.CreateRibbonButton();
-            this.button67 = this.Factory.CreateRibbonButton();
-            this.button68 = this.Factory.CreateRibbonButton();
-            this.menu8 = this.Factory.CreateRibbonMenu();
-            this.button69 = this.Factory.CreateRibbonButton();
-            this.separator17 = this.Factory.CreateRibbonSeparator();
-            this.button84 = this.Factory.CreateRibbonButton();
-            this.button95 = this.Factory.CreateRibbonButton();
-            this.button100 = this.Factory.CreateRibbonButton();
-            this.button93 = this.Factory.CreateRibbonButton();
-            this.separator12 = this.Factory.CreateRibbonSeparator();
-            this.button83 = this.Factory.CreateRibbonButton();
-            this.button101 = this.Factory.CreateRibbonButton();
-            this.menu19 = this.Factory.CreateRibbonMenu();
-            this.separator54 = this.Factory.CreateRibbonSeparator();
-            this.button239 = this.Factory.CreateRibbonButton();
-            this.button238 = this.Factory.CreateRibbonButton();
-            this.button237 = this.Factory.CreateRibbonButton();
-            this.separator53 = this.Factory.CreateRibbonSeparator();
-            this.menu13 = this.Factory.CreateRibbonMenu();
-            this.button56 = this.Factory.CreateRibbonButton();
-            this.button159 = this.Factory.CreateRibbonButton();
-            this.button160 = this.Factory.CreateRibbonButton();
-            this.button161 = this.Factory.CreateRibbonButton();
-            this.menu14 = this.Factory.CreateRibbonMenu();
-            this.button162 = this.Factory.CreateRibbonButton();
-            this.button164 = this.Factory.CreateRibbonButton();
-            this.button165 = this.Factory.CreateRibbonButton();
-            this.button163 = this.Factory.CreateRibbonButton();
-            this.menu16 = this.Factory.CreateRibbonMenu();
-            this.button166 = this.Factory.CreateRibbonButton();
-            this.button167 = this.Factory.CreateRibbonButton();
-            this.button169 = this.Factory.CreateRibbonButton();
-            this.button168 = this.Factory.CreateRibbonButton();
-            this.menu15 = this.Factory.CreateRibbonMenu();
-            this.button170 = this.Factory.CreateRibbonButton();
-            this.menu17 = this.Factory.CreateRibbonMenu();
-            this.button201 = this.Factory.CreateRibbonButton();
-            this.button204 = this.Factory.CreateRibbonButton();
-            this.button205 = this.Factory.CreateRibbonButton();
-            this.button206 = this.Factory.CreateRibbonButton();
-            this.separator33 = this.Factory.CreateRibbonSeparator();
-            this.menu18 = this.Factory.CreateRibbonMenu();
-            this.button198 = this.Factory.CreateRibbonButton();
-            this.button199 = this.Factory.CreateRibbonButton();
-            this.button200 = this.Factory.CreateRibbonButton();
-            this.menu12 = this.Factory.CreateRibbonMenu();
-            this.button196 = this.Factory.CreateRibbonButton();
-            this.button197 = this.Factory.CreateRibbonButton();
-            this.menu11 = this.Factory.CreateRibbonMenu();
-            this.button81 = this.Factory.CreateRibbonButton();
-            this.button5 = this.Factory.CreateRibbonButton();
-            this.separator18 = this.Factory.CreateRibbonSeparator();
-            this.button102 = this.Factory.CreateRibbonButton();
-            this.button103 = this.Factory.CreateRibbonButton();
-            this.button104 = this.Factory.CreateRibbonButton();
-            this.button105 = this.Factory.CreateRibbonButton();
-            this.button106 = this.Factory.CreateRibbonButton();
-            this.separator14 = this.Factory.CreateRibbonSeparator();
-            this.button87 = this.Factory.CreateRibbonButton();
-            this.button88 = this.Factory.CreateRibbonButton();
-            this.button92 = this.Factory.CreateRibbonButton();
-            this.button171 = this.Factory.CreateRibbonButton();
-            this.separator55 = this.Factory.CreateRibbonSeparator();
-            this.button241 = this.Factory.CreateRibbonButton();
-            this.button242 = this.Factory.CreateRibbonButton();
-            this.button243 = this.Factory.CreateRibbonButton();
-            this.button244 = this.Factory.CreateRibbonButton();
-            this.button245 = this.Factory.CreateRibbonButton();
-            this.button246 = this.Factory.CreateRibbonButton();
-            this.button247 = this.Factory.CreateRibbonButton();
-            this.button248 = this.Factory.CreateRibbonButton();
-            this.tab1.SuspendLayout();
-            this.group1.SuspendLayout();
-            this.group2.SuspendLayout();
-            this.group3.SuspendLayout();
-            this.buttonGroup1.SuspendLayout();
-            this.buttonGroup3.SuspendLayout();
-            this.buttonGroup2.SuspendLayout();
-            this.group4.SuspendLayout();
-            this.group5.SuspendLayout();
-            this.tab2.SuspendLayout();
-            this.group6.SuspendLayout();
-            this.SuspendLayout();
+            this.tab2 = new RibbonNode("Tab");
+            this.group6 = new RibbonNode("Group");
+            this.button171 = new RibbonNode("Button");
             // 
             // tab1
             // 
@@ -420,7 +393,7 @@
             this.tab1.Groups.Add(this.group3);
             this.tab1.Groups.Add(this.group4);
             this.tab1.Groups.Add(this.group5);
-            this.tab1.Label = "PresPio";
+            this.tab1.Label = "iDesk plus";
             this.tab1.Name = "tab1";
             // 
             // group1
@@ -429,125 +402,13 @@
             this.group1.Label = "关于我们";
             this.group1.Name = "group1";
             // 
-            // group2
-            // 
-            this.group2.DialogLauncher = ribbonDialogLauncherImpl1;
-            this.group2.Items.Add(this.splitButton16);
-            this.group2.Items.Add(this.button3);
-            this.group2.Items.Add(this.button4);
-            this.group2.Items.Add(this.menu21);
-            this.group2.Label = "配色组";
-            this.group2.Name = "group2";
-            // 
-            // group3
-            // 
-            this.group3.DialogLauncher = ribbonDialogLauncherImpl2;
-            this.group3.Items.Add(this.splitButton18);
-            this.group3.Items.Add(this.toggleButton4);
-            this.group3.Items.Add(this.menu2);
-            this.group3.Items.Add(this.menu9);
-            this.group3.Items.Add(this.splitButton15);
-            this.group3.Items.Add(this.separator48);
-            this.group3.Items.Add(this.splitButton13);
-            this.group3.Items.Add(this.buttonGroup1);
-            this.group3.Items.Add(this.buttonGroup3);
-            this.group3.Items.Add(this.buttonGroup2);
-            this.group3.Label = "编辑组";
-            this.group3.Name = "group3";
-            this.group3.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group3_DialogLauncherClick);
-            // 
-            // separator48
-            // 
-            this.separator48.Name = "separator48";
-            // 
-            // buttonGroup1
-            // 
-            this.buttonGroup1.Items.Add(this.button175);
-            this.buttonGroup1.Items.Add(this.button209);
-            this.buttonGroup1.Items.Add(this.button210);
-            this.buttonGroup1.Name = "buttonGroup1";
-            // 
-            // buttonGroup3
-            // 
-            this.buttonGroup3.Items.Add(this.button222);
-            this.buttonGroup3.Items.Add(this.button224);
-            this.buttonGroup3.Items.Add(this.button223);
-            this.buttonGroup3.Name = "buttonGroup3";
-            // 
-            // buttonGroup2
-            // 
-            this.buttonGroup2.Items.Add(this.splitButton11);
-            this.buttonGroup2.Items.Add(this.splitButton9);
-            this.buttonGroup2.Name = "buttonGroup2";
-            // 
-            // group4
-            // 
-            this.group4.DialogLauncher = ribbonDialogLauncherImpl3;
-            this.group4.Items.Add(this.splitButton7);
-            this.group4.Items.Add(this.menu3);
-            this.group4.Items.Add(this.button23);
-            this.group4.Items.Add(this.menu6);
-            this.group4.Items.Add(this.menu5);
-            this.group4.Items.Add(this.menu10);
-            this.group4.Items.Add(this.splitButton3);
-            this.group4.Items.Add(this.splitButton6);
-            this.group4.Items.Add(this.splitButton2);
-            this.group4.Items.Add(this.splitButton4);
-            this.group4.Items.Add(this.splitButton8);
-            this.group4.Items.Add(this.splitButton5);
-            this.group4.Items.Add(this.separator49);
-            this.group4.Items.Add(this.splitButton19);
-            this.group4.Items.Add(this.splitButton17);
-            this.group4.Items.Add(this.splitButton20);
-            this.group4.Items.Add(this.splitButton14);
-            this.group4.Items.Add(this.button96);
-            this.group4.Items.Add(this.button13);
-            this.group4.Items.Add(this.splitButton12);
-            this.group4.Items.Add(this.button212);
-            this.group4.Items.Add(this.button207);
-            this.group4.Items.Add(this.button138);
-            this.group4.Items.Add(this.button11);
-            this.group4.Label = "图形组";
-            this.group4.Name = "group4";
-            this.group4.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group4_DialogLauncherClick);
-            // 
-            // separator49
-            // 
-            this.separator49.Name = "separator49";
-            // 
-            // group5
-            // 
-            this.group5.DialogLauncher = ribbonDialogLauncherImpl4;
-            this.group5.Items.Add(this.splitButton1);
-            this.group5.Items.Add(this.menu4);
-            this.group5.Items.Add(this.menu7);
-            this.group5.Items.Add(this.menu8);
-            this.group5.Items.Add(this.menu19);
-            this.group5.Items.Add(this.menu11);
-            this.group5.Items.Add(this.button92);
-            this.group5.Label = "工具组";
-            this.group5.Name = "group5";
-            this.group5.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group5_DialogLauncherClick);
-            // 
-            // tab2
-            // 
-            this.tab2.Groups.Add(this.group6);
-            this.tab2.Label = "实验室";
-            this.tab2.Name = "tab2";
-            // 
-            // group6
-            // 
-            this.group6.Items.Add(this.button171);
-            this.group6.Label = "AI助手";
-            this.group6.Name = "group6";
-            // 
             // menu1
             // 
             this.menu1.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
             this.menu1.Items.Add(this.button1);
             this.menu1.Items.Add(this.button71);
             this.menu1.Items.Add(this.button6);
-            this.menu1.Label = "Pio";
+            this.menu1.Label = "iDesk plus";
             this.menu1.Name = "menu1";
             this.menu1.OfficeImageId = "FileSaveAsPowerPointPptx";
             this.menu1.ShowImage = true;
@@ -558,7 +419,7 @@
             this.button1.Name = "button1";
             this.button1.OfficeImageId = "ShowMembersPage";
             this.button1.ShowImage = true;
-            this.button1.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button1_Click);
+            this.button1.Click += button1_Click;
             // 
             // button71
             // 
@@ -566,7 +427,7 @@
             this.button71.Name = "button71";
             this.button71.OfficeImageId = "PasteExcelChartDestinationTheme";
             this.button71.ShowImage = true;
-            this.button71.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button71_Click);
+            this.button71.Click += button71_Click;
             // 
             // button6
             // 
@@ -574,7 +435,17 @@
             this.button6.Name = "button6";
             this.button6.OfficeImageId = "WebComponent";
             this.button6.ShowImage = true;
-            this.button6.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button6_Click);
+            this.button6.Click += button6_Click;
+            //
+            // group2
+            //
+            this.group2.DialogLauncher = ribbonDialogLauncherImpl1;
+            this.group2.Items.Add(this.splitButton16);
+            this.group2.Items.Add(this.button3);
+            this.group2.Items.Add(this.button4);
+            this.group2.Items.Add(this.menu21);
+            this.group2.Label = "配色组";
+            this.group2.Name = "group2";
             // 
             // splitButton16
             // 
@@ -584,7 +455,7 @@
             this.splitButton16.Label = "配色";
             this.splitButton16.Name = "splitButton16";
             this.splitButton16.OfficeImageId = "FontColorCycle";
-            this.splitButton16.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton16_Click);
+            this.splitButton16.Click += splitButton16_Click;
             // 
             // toggleButton1
             // 
@@ -592,7 +463,7 @@
             this.toggleButton1.Name = "toggleButton1";
             this.toggleButton1.OfficeImageId = "PasteExcelChartDestinationTheme";
             this.toggleButton1.ShowImage = true;
-            this.toggleButton1.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.toggleButton1_Click_1);
+            this.toggleButton1.Click += toggleButton1_Click_1;
             // 
             // button228
             // 
@@ -600,7 +471,7 @@
             this.button228.Name = "button228";
             this.button228.OfficeImageId = "PasteExcelChartDestinationTheme";
             this.button228.ShowImage = true;
-            this.button228.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button228_Click);
+            this.button228.Click += button228_Click;
             // 
             // button3
             // 
@@ -610,7 +481,7 @@
             this.button3.ScreenTip = "主题设计";
             this.button3.ShowImage = true;
             this.button3.SuperTip = "创建PPT主题";
-            this.button3.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button3_Click);
+            this.button3.Click += button3_Click;
             // 
             // button4
             // 
@@ -618,7 +489,7 @@
             this.button4.Name = "button4";
             this.button4.OfficeImageId = "QuickFontStylesGallery";
             this.button4.ShowImage = true;
-            this.button4.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button4_Click);
+            this.button4.Click += button4_Click;
             // 
             // menu21
             // 
@@ -637,7 +508,7 @@
             this.button54.Label = "随机";
             this.button54.Name = "button54";
             this.button54.ShowImage = true;
-            this.button54.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button54_Click);
+            this.button54.Click += button54_Click;
             // 
             // button52
             // 
@@ -645,7 +516,7 @@
             this.button52.Label = "同系";
             this.button52.Name = "button52";
             this.button52.ShowImage = true;
-            this.button52.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button52_Click_1);
+            this.button52.Click += button52_Click_1;
             // 
             // button127
             // 
@@ -653,7 +524,7 @@
             this.button127.Label = "互补";
             this.button127.Name = "button127";
             this.button127.ShowImage = true;
-            this.button127.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button127_Click);
+            this.button127.Click += button127_Click;
             // 
             // button132
             // 
@@ -661,7 +532,24 @@
             this.button132.Label = "对比";
             this.button132.Name = "button132";
             this.button132.ShowImage = true;
-            this.button132.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button132_Click);
+            this.button132.Click += button132_Click;
+            //
+            // group3
+            //
+            this.group3.DialogLauncher = ribbonDialogLauncherImpl2;
+            this.group3.Items.Add(this.splitButton18);
+            this.group3.Items.Add(this.toggleButton4);
+            this.group3.Items.Add(this.menu2);
+            this.group3.Items.Add(this.menu9);
+            this.group3.Items.Add(this.splitButton15);
+            this.group3.Items.Add(this.separator48);
+            this.group3.Items.Add(this.splitButton13);
+            this.group3.Items.Add(this.buttonGroup1);
+            this.group3.Items.Add(this.buttonGroup3);
+            this.group3.Items.Add(this.buttonGroup2);
+            this.group3.Label = "编辑组";
+            this.group3.Name = "group3";
+            this.group3.DialogLauncherClick += group3_DialogLauncherClick;
             // 
             // splitButton18
             // 
@@ -681,7 +569,7 @@
             this.splitButton18.Items.Add(this.button221);
             this.splitButton18.Label = "AI助手";
             this.splitButton18.Name = "splitButton18";
-            this.splitButton18.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton18_Click);
+            this.splitButton18.Click += splitButton18_Click;
             // 
             // button233
             // 
@@ -689,7 +577,7 @@
             this.button233.Name = "button233";
             this.button233.OfficeImageId = "AddCalendarFromInternet";
             this.button233.ShowImage = true;
-            this.button233.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button233_Click);
+            this.button233.Click += button233_Click;
             // 
             // button236
             // 
@@ -697,7 +585,7 @@
             this.button236.Name = "button236";
             this.button236.OfficeImageId = "AddCalendarFromInternet";
             this.button236.ShowImage = true;
-            this.button236.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button236_Click);
+            this.button236.Click += button236_Click;
             // 
             // button234
             // 
@@ -705,7 +593,7 @@
             this.button234.Name = "button234";
             this.button234.OfficeImageId = "AddCalendarFromInternet";
             this.button234.ShowImage = true;
-            this.button234.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button234_Click);
+            this.button234.Click += button234_Click;
             // 
             // separator52
             // 
@@ -717,7 +605,7 @@
             this.button2.Name = "button2";
             this.button2.OfficeImageId = "AddCalendarFromInternet";
             this.button2.ShowImage = true;
-            this.button2.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button2_Click_2);
+            this.button2.Click += button2_Click_2;
             // 
             // button230
             // 
@@ -725,7 +613,7 @@
             this.button230.Name = "button230";
             this.button230.OfficeImageId = "AddCalendarFromInternet";
             this.button230.ShowImage = true;
-            this.button230.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button230_Click);
+            this.button230.Click += button230_Click;
             // 
             // separator51
             // 
@@ -737,7 +625,7 @@
             this.button225.Name = "button225";
             this.button225.OfficeImageId = "AddCalendarFromInternet";
             this.button225.ShowImage = true;
-            this.button225.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button225_Click);
+            this.button225.Click += button225_Click;
             // 
             // button231
             // 
@@ -745,7 +633,7 @@
             this.button231.Name = "button231";
             this.button231.OfficeImageId = "AddCalendarFromInternet";
             this.button231.ShowImage = true;
-            this.button231.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button231_Click);
+            this.button231.Click += button231_Click;
             // 
             // button235
             // 
@@ -753,7 +641,7 @@
             this.button235.Name = "button235";
             this.button235.OfficeImageId = "AddCalendarFromInternet";
             this.button235.ShowImage = true;
-            this.button235.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button235_Click);
+            this.button235.Click += button235_Click;
             // 
             // button232
             // 
@@ -761,7 +649,7 @@
             this.button232.Name = "button232";
             this.button232.OfficeImageId = "AddCalendarFromInternet";
             this.button232.ShowImage = true;
-            this.button232.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button232_Click);
+            this.button232.Click += button232_Click;
             // 
             // button221
             // 
@@ -769,7 +657,7 @@
             this.button221.Name = "button221";
             this.button221.OfficeImageId = "AddCalendarFromInternet";
             this.button221.ShowImage = true;
-            this.button221.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button221_Click);
+            this.button221.Click += button221_Click;
             // 
             // toggleButton4
             // 
@@ -778,12 +666,13 @@
             this.toggleButton4.Name = "toggleButton4";
             this.toggleButton4.ShowImage = true;
             this.toggleButton4.Visible = false;
-            this.toggleButton4.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.toggleButton4_Click);
+            this.toggleButton4.Click += toggleButton4_Click;
             // 
             // menu2
             // 
             this.menu2.Items.Add(this.button120);
             this.menu2.Items.Add(this.button121);
+            this.menu2.Items.Add(this.button253);
             this.menu2.Items.Add(this.separator25);
             this.menu2.Items.Add(this.button122);
             this.menu2.Items.Add(this.button123);
@@ -802,7 +691,7 @@
             this.button120.Name = "button120";
             this.button120.OfficeImageId = "GroupMasterPagesNew";
             this.button120.ShowImage = true;
-            this.button120.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button120_Click);
+            this.button120.Click += button120_Click;
             // 
             // button121
             // 
@@ -812,7 +701,14 @@
             this.button121.ScreenTip = "文字拆分";
             this.button121.ShowImage = true;
             this.button121.SuperTip = "功能1.原位拆分文字；功能2.按下Ctrl键保留文字";
-            this.button121.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button121_Click);
+            this.button121.Click += button121_Click;
+            //
+            // button253
+            //
+            this.button253.Label = "文稿加粗";
+            this.button253.Name = "button253";
+            this.button253.ShowImage = true;
+            this.button253.Click += button253_Click;
             // 
             // separator25
             // 
@@ -824,7 +720,7 @@
             this.button122.Name = "button122";
             this.button122.OfficeImageId = "GroupMasterPagesEdit";
             this.button122.ShowImage = true;
-            this.button122.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button122_Click);
+            this.button122.Click += button122_Click;
             // 
             // button123
             // 
@@ -832,7 +728,7 @@
             this.button123.Name = "button123";
             this.button123.OfficeImageId = "GroupSiteAssetsEdit";
             this.button123.ShowImage = true;
-            this.button123.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button123_Click);
+            this.button123.Click += button123_Click;
             // 
             // separator26
             // 
@@ -844,7 +740,7 @@
             this.button226.Name = "button226";
             this.button226.OfficeImageId = "WatermarkRemove";
             this.button226.ShowImage = true;
-            this.button226.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button226_Click);
+            this.button226.Click += button226_Click;
             // 
             // button172
             // 
@@ -854,7 +750,7 @@
             this.button172.ScreenTip = "删除空格";
             this.button172.ShowImage = true;
             this.button172.SuperTip = "删除选择的段落空格，按下Ctrl则删除当前页所有段落空格。";
-            this.button172.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button172_Click);
+            this.button172.Click += button172_Click;
             // 
             // button125
             // 
@@ -864,14 +760,14 @@
             this.button125.ScreenTip = "清除文本边距";
             this.button125.ShowImage = true;
             this.button125.SuperTip = "将所选文本框的边距清除";
-            this.button125.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button125_Click);
+            this.button125.Click += button125_Click;
             // 
             // button73
             // 
             this.button73.Label = "形文分离";
             this.button73.Name = "button73";
             this.button73.ShowImage = true;
-            this.button73.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button73_Click);
+            this.button73.Click += button73_Click;
             // 
             // menu9
             // 
@@ -890,7 +786,7 @@
             this.button76.Name = "button76";
             this.button76.OfficeImageId = "NewIssueTrackerTool";
             this.button76.ShowImage = true;
-            this.button76.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button76_Click);
+            this.button76.Click += button76_Click;
             // 
             // button119
             // 
@@ -898,7 +794,7 @@
             this.button119.Name = "button119";
             this.button119.OfficeImageId = "ThemeFontsGallery";
             this.button119.ShowImage = true;
-            this.button119.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button119_Click_1);
+            this.button119.Click += button119_Click_1;
             // 
             // button77
             // 
@@ -906,7 +802,7 @@
             this.button77.Name = "button77";
             this.button77.OfficeImageId = "SmartAlign";
             this.button77.ShowImage = true;
-            this.button77.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button77_Click);
+            this.button77.Click += button77_Click;
             // 
             // separator23
             // 
@@ -918,7 +814,7 @@
             this.button112.Name = "button112";
             this.button112.OfficeImageId = "RulesConditionIsCheckedGallery";
             this.button112.ShowImage = true;
-            this.button112.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button112_Click_1);
+            this.button112.Click += button112_Click_1;
             // 
             // splitButton15
             // 
@@ -929,7 +825,7 @@
             this.splitButton15.Items.Add(this.button178);
             this.splitButton15.Label = "备注";
             this.splitButton15.Name = "splitButton15";
-            this.splitButton15.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton15_Click);
+            this.splitButton15.Click += splitButton15_Click;
             // 
             // button124
             // 
@@ -937,7 +833,7 @@
             this.button124.Name = "button124";
             this.button124.OfficeImageId = "OptionEditableForm";
             this.button124.ShowImage = true;
-            this.button124.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button124_Click_1);
+            this.button124.Click += button124_Click_1;
             // 
             // button214
             // 
@@ -945,7 +841,7 @@
             this.button214.Name = "button214";
             this.button214.OfficeImageId = "GroupLayoutPagesEdit";
             this.button214.ShowImage = true;
-            this.button214.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button214_Click);
+            this.button214.Click += button214_Click;
             // 
             // button213
             // 
@@ -953,7 +849,7 @@
             this.button213.Name = "button213";
             this.button213.OfficeImageId = "GroupListToolDesignerCreate";
             this.button213.ShowImage = true;
-            this.button213.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button213_Click);
+            this.button213.Click += button213_Click;
             // 
             // button178
             // 
@@ -961,7 +857,11 @@
             this.button178.Name = "button178";
             this.button178.OfficeImageId = "PivotTableClearMenu";
             this.button178.ShowImage = true;
-            this.button178.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button178_Click);
+            this.button178.Click += button178_Click;
+            //
+            // separator48
+            //
+            this.separator48.Name = "separator48";
             // 
             // splitButton13
             // 
@@ -996,7 +896,7 @@
             this.splitButton13.Label = "清除";
             this.splitButton13.Name = "splitButton13";
             this.splitButton13.OfficeImageId = "ClearFormatting";
-            this.splitButton13.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton13_Click);
+            this.splitButton13.Click += splitButton13_Click;
             // 
             // splitButton10
             // 
@@ -1009,7 +909,7 @@
             this.splitButton10.Label = "文本清除";
             this.splitButton10.Name = "splitButton10";
             this.splitButton10.OfficeImageId = "ClearFormatting";
-            this.splitButton10.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton10_Click);
+            this.splitButton10.Click += splitButton10_Click;
             // 
             // button149
             // 
@@ -1017,7 +917,7 @@
             this.button149.Name = "button149";
             this.button149.OfficeImageId = "ViewSinglePage";
             this.button149.ShowImage = true;
-            this.button149.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button149_Click);
+            this.button149.Click += button149_Click;
             // 
             // button148
             // 
@@ -1025,7 +925,7 @@
             this.button148.Name = "button148";
             this.button148.OfficeImageId = "XDPreviewToolBar";
             this.button148.ShowImage = true;
-            this.button148.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button148_Click);
+            this.button148.Click += button148_Click;
             // 
             // button150
             // 
@@ -1033,7 +933,7 @@
             this.button150.Name = "button150";
             this.button150.OfficeImageId = "MasterPageRename";
             this.button150.ShowImage = true;
-            this.button150.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button150_Click);
+            this.button150.Click += button150_Click;
             // 
             // separator29
             // 
@@ -1043,7 +943,7 @@
             // 
             this.checkBox2.Label = "自适应模式";
             this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.checkBox2_Click);
+            this.checkBox2.Click += checkBox2_Click;
             // 
             // separator50
             // 
@@ -1054,35 +954,35 @@
             this.button176.Label = "空白母版";
             this.button176.Name = "button176";
             this.button176.ShowImage = true;
-            this.button176.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button176_Click);
+            this.button176.Click += button176_Click;
             // 
             // button177
             // 
             this.button177.Label = "空白页面";
             this.button177.Name = "button177";
             this.button177.ShowImage = true;
-            this.button177.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button177_Click);
+            this.button177.Click += button177_Click;
             // 
             // button190
             // 
             this.button190.Label = "空白文本";
             this.button190.Name = "button190";
             this.button190.ShowImage = true;
-            this.button190.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button190_Click);
+            this.button190.Click += button190_Click;
             // 
             // button208
             // 
             this.button208.Label = "画外图形";
             this.button208.Name = "button208";
             this.button208.ShowImage = true;
-            this.button208.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button208_Click);
+            this.button208.Click += button208_Click;
             // 
             // button179
             // 
             this.button179.Label = "文档属性";
             this.button179.Name = "button179";
             this.button179.ShowImage = true;
-            this.button179.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button179_Click);
+            this.button179.Click += button179_Click;
             // 
             // button195
             // 
@@ -1090,7 +990,7 @@
             this.button195.Name = "button195";
             this.button195.ShowImage = true;
             this.button195.Visible = false;
-            this.button195.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button195_Click);
+            this.button195.Click += button195_Click;
             // 
             // separator38
             // 
@@ -1101,14 +1001,14 @@
             this.button180.Label = "清空占位";
             this.button180.Name = "button180";
             this.button180.ShowImage = true;
-            this.button180.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button180_Click);
+            this.button180.Click += button180_Click;
             // 
             // button189
             // 
             this.button189.Label = "清除组合";
             this.button189.Name = "button189";
             this.button189.ShowImage = true;
-            this.button189.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button189_Click);
+            this.button189.Click += button189_Click;
             // 
             // separator39
             // 
@@ -1119,35 +1019,35 @@
             this.button181.Label = "删除图片";
             this.button181.Name = "button181";
             this.button181.ShowImage = true;
-            this.button181.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button181_Click);
+            this.button181.Click += button181_Click;
             // 
             // button182
             // 
             this.button182.Label = "删除表格";
             this.button182.Name = "button182";
             this.button182.ShowImage = true;
-            this.button182.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button182_Click);
+            this.button182.Click += button182_Click;
             // 
             // button183
             // 
             this.button183.Label = "删除图表";
             this.button183.Name = "button183";
             this.button183.ShowImage = true;
-            this.button183.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button183_Click);
+            this.button183.Click += button183_Click;
             // 
             // button184
             // 
             this.button184.Label = "删除图示";
             this.button184.Name = "button184";
             this.button184.ShowImage = true;
-            this.button184.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button184_Click);
+            this.button184.Click += button184_Click;
             // 
             // button186
             // 
             this.button186.Label = "删除Smart";
             this.button186.Name = "button186";
             this.button186.ShowImage = true;
-            this.button186.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button186_Click);
+            this.button186.Click += button186_Click;
             // 
             // separator36
             // 
@@ -1158,28 +1058,28 @@
             this.button91.Label = "删除动画";
             this.button91.Name = "button91";
             this.button91.ShowImage = true;
-            this.button91.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button91_Click);
+            this.button91.Click += button91_Click;
             // 
             // button188
             // 
             this.button188.Label = "删除评论";
             this.button188.Name = "button188";
             this.button188.ShowImage = true;
-            this.button188.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button188_Click);
+            this.button188.Click += button188_Click;
             // 
             // button187
             // 
             this.button187.Label = "删除墨迹";
             this.button187.Name = "button187";
             this.button187.ShowImage = true;
-            this.button187.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button187_Click);
+            this.button187.Click += button187_Click;
             // 
             // button185
             // 
             this.button185.Label = "删除标注";
             this.button185.Name = "button185";
             this.button185.ShowImage = true;
-            this.button185.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button185_Click);
+            this.button185.Click += button185_Click;
             // 
             // separator37
             // 
@@ -1190,28 +1090,35 @@
             this.button192.Label = "删除音频";
             this.button192.Name = "button192";
             this.button192.ShowImage = true;
-            this.button192.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button192_Click);
+            this.button192.Click += button192_Click;
             // 
             // button191
             // 
             this.button191.Label = "删除视频";
             this.button191.Name = "button191";
             this.button191.ShowImage = true;
-            this.button191.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button191_Click);
+            this.button191.Click += button191_Click;
             // 
             // button193
             // 
             this.button193.Label = "其他媒体";
             this.button193.Name = "button193";
             this.button193.ShowImage = true;
-            this.button193.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button193_Click);
+            this.button193.Click += button193_Click;
             // 
             // button194
             // 
             this.button194.Label = "混合媒体";
             this.button194.Name = "button194";
             this.button194.ShowImage = true;
-            this.button194.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button194_Click);
+            this.button194.Click += button194_Click;
+            //
+            // buttonGroup1
+            //
+            this.buttonGroup1.Items.Add(this.button175);
+            this.buttonGroup1.Items.Add(this.button209);
+            this.buttonGroup1.Items.Add(this.button210);
+            this.buttonGroup1.Name = "buttonGroup1";
             // 
             // button175
             // 
@@ -1220,7 +1127,7 @@
             this.button175.OfficeImageId = "TextAlignLeft";
             this.button175.ShowImage = true;
             this.button175.ShowLabel = false;
-            this.button175.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button175_Click_1);
+            this.button175.Click += button175_Click_1;
             // 
             // button209
             // 
@@ -1229,7 +1136,7 @@
             this.button209.OfficeImageId = "TextAlignMenu";
             this.button209.ShowImage = true;
             this.button209.ShowLabel = false;
-            this.button209.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button209_Click_1);
+            this.button209.Click += button209_Click_1;
             // 
             // button210
             // 
@@ -1238,7 +1145,14 @@
             this.button210.OfficeImageId = "TextAlignRight";
             this.button210.ShowImage = true;
             this.button210.ShowLabel = false;
-            this.button210.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button210_Click_1);
+            this.button210.Click += button210_Click_1;
+            //
+            // buttonGroup3
+            //
+            this.buttonGroup3.Items.Add(this.button222);
+            this.buttonGroup3.Items.Add(this.button224);
+            this.buttonGroup3.Items.Add(this.button223);
+            this.buttonGroup3.Name = "buttonGroup3";
             // 
             // button222
             // 
@@ -1247,7 +1161,7 @@
             this.button222.OfficeImageId = "AlignJustifyMenu";
             this.button222.ShowImage = true;
             this.button222.ShowLabel = false;
-            this.button222.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button222_Click);
+            this.button222.Click += button222_Click;
             // 
             // button224
             // 
@@ -1256,7 +1170,7 @@
             this.button224.OfficeImageId = "ParagraphDistributed";
             this.button224.ShowImage = true;
             this.button224.ShowLabel = false;
-            this.button224.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button224_Click);
+            this.button224.Click += button224_Click;
             // 
             // button223
             // 
@@ -1265,7 +1179,13 @@
             this.button223.OfficeImageId = "ParagraphPaneShowHide";
             this.button223.ShowImage = true;
             this.button223.ShowLabel = false;
-            this.button223.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button223_Click);
+            this.button223.Click += button223_Click;
+            //
+            // buttonGroup2
+            //
+            this.buttonGroup2.Items.Add(this.splitButton11);
+            this.buttonGroup2.Items.Add(this.splitButton9);
+            this.buttonGroup2.Name = "buttonGroup2";
             // 
             // splitButton11
             // 
@@ -1275,14 +1195,14 @@
             this.splitButton11.Name = "splitButton11";
             this.splitButton11.OfficeImageId = "GroupParagraphLayout";
             this.splitButton11.ShowLabel = false;
-            this.splitButton11.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton11_Click);
+            this.splitButton11.Click += splitButton11_Click;
             // 
             // button211
             // 
             this.button211.Label = "右侧缩进";
             this.button211.Name = "button211";
             this.button211.ShowImage = true;
-            this.button211.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button211_Click);
+            this.button211.Click += button211_Click;
             // 
             // splitButton9
             // 
@@ -1298,42 +1218,42 @@
             this.splitButton9.Name = "splitButton9";
             this.splitButton9.OfficeImageId = "LineSpacing";
             this.splitButton9.ShowLabel = false;
-            this.splitButton9.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton9_Click);
+            this.splitButton9.Click += splitButton9_Click;
             // 
             // button98
             // 
             this.button98.Label = "1.0倍行距";
             this.button98.Name = "button98";
             this.button98.ShowImage = true;
-            this.button98.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button98_Click_3);
+            this.button98.Click += button98_Click_3;
             // 
             // button133
             // 
             this.button133.Label = "1.2倍行距";
             this.button133.Name = "button133";
             this.button133.ShowImage = true;
-            this.button133.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button133_Click_1);
+            this.button133.Click += button133_Click_1;
             // 
             // button134
             // 
             this.button134.Label = "1.3倍行距";
             this.button134.Name = "button134";
             this.button134.ShowImage = true;
-            this.button134.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button134_Click);
+            this.button134.Click += button134_Click;
             // 
             // button135
             // 
             this.button135.Label = "1.5倍行距";
             this.button135.Name = "button135";
             this.button135.ShowImage = true;
-            this.button135.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button135_Click);
+            this.button135.Click += button135_Click;
             // 
             // button136
             // 
             this.button136.Label = "2.0倍行距";
             this.button136.Name = "button136";
             this.button136.ShowImage = true;
-            this.button136.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button136_Click);
+            this.button136.Click += button136_Click;
             // 
             // separator28
             // 
@@ -1344,7 +1264,38 @@
             this.button137.Label = "行距设置";
             this.button137.Name = "button137";
             this.button137.ShowImage = true;
-            this.button137.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button137_Click);
+            this.button137.Click += button137_Click;
+            //
+            // group4
+            //
+            this.group4.DialogLauncher = ribbonDialogLauncherImpl3;
+            this.group4.Items.Add(this.splitButton7);
+            this.group4.Items.Add(this.menu3);
+            this.group4.Items.Add(this.button23);
+            this.group4.Items.Add(this.menu6);
+            this.group4.Items.Add(this.menu5);
+            this.group4.Items.Add(this.menu10);
+            this.group4.Items.Add(this.splitButton3);
+            this.group4.Items.Add(this.splitButton6);
+            this.group4.Items.Add(this.splitButton2);
+            this.group4.Items.Add(this.splitButton4);
+            this.group4.Items.Add(this.splitButton8);
+            this.group4.Items.Add(this.splitButton5);
+            this.group4.Items.Add(this.separator49);
+            this.group4.Items.Add(this.splitButton19);
+            this.group4.Items.Add(this.splitButton17);
+            this.group4.Items.Add(this.splitButton20);
+            this.group4.Items.Add(this.splitButton14);
+            this.group4.Items.Add(this.button96);
+            this.group4.Items.Add(this.button13);
+            this.group4.Items.Add(this.splitButton12);
+            this.group4.Items.Add(this.button212);
+            this.group4.Items.Add(this.button207);
+            this.group4.Items.Add(this.button138);
+            this.group4.Items.Add(this.button11);
+            this.group4.Label = "图形组";
+            this.group4.Name = "group4";
+            this.group4.DialogLauncherClick += group4_DialogLauncherClick;
             // 
             // splitButton7
             // 
@@ -1359,7 +1310,7 @@
             this.splitButton7.Items.Add(this.button99);
             this.splitButton7.Label = "图库";
             this.splitButton7.Name = "splitButton7";
-            this.splitButton7.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton7_Click);
+            this.splitButton7.Click += splitButton7_Click;
             // 
             // button151
             // 
@@ -1369,7 +1320,7 @@
             this.button151.ScreenTip = "SVG粘贴（小顽）";
             this.button151.ShowImage = true;
             this.button151.SuperTip = "将复制到剪切板的SVG数据粘贴到幻灯片中，按下Ctrl键转换为形状。";
-            this.button151.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button151_Click);
+            this.button151.Click += button151_Click;
             // 
             // button229
             // 
@@ -1377,7 +1328,7 @@
             this.button229.Name = "button229";
             this.button229.OfficeImageId = "GroupPictureButton";
             this.button229.ShowImage = true;
-            this.button229.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button229_Click);
+            this.button229.Click += button229_Click;
             // 
             // button220
             // 
@@ -1385,7 +1336,7 @@
             this.button220.Name = "button220";
             this.button220.OfficeImageId = "VisioTheme";
             this.button220.ShowImage = true;
-            this.button220.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button220_Click);
+            this.button220.Click += button220_Click;
             // 
             // separator31
             // 
@@ -1399,7 +1350,7 @@
             this.button97.ScreenTip = "压缩图片";
             this.button97.ShowImage = true;
             this.button97.SuperTip = "原生图片压缩";
-            this.button97.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button97_Click);
+            this.button97.Click += button97_Click;
             // 
             // button12
             // 
@@ -1409,7 +1360,7 @@
             this.button12.ScreenTip = "重置大小";
             this.button12.ShowImage = true;
             this.button12.SuperTip = "恢复图片原来尺寸";
-            this.button12.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button12_Click_1);
+            this.button12.Click += button12_Click_1;
             // 
             // separator16
             // 
@@ -1421,7 +1372,7 @@
             this.button99.Name = "button99";
             this.button99.OfficeImageId = "PhotoAlbumEdit";
             this.button99.ShowImage = true;
-            this.button99.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button99_Click);
+            this.button99.Click += button99_Click;
             // 
             // menu3
             // 
@@ -1441,7 +1392,7 @@
             this.button35.Name = "button35";
             this.button35.OfficeImageId = "GroupCellLayout";
             this.button35.ShowImage = true;
-            this.button35.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button35_Click);
+            this.button35.Click += button35_Click;
             // 
             // button36
             // 
@@ -1449,7 +1400,7 @@
             this.button36.Name = "button36";
             this.button36.OfficeImageId = "EditSpdPage";
             this.button36.ShowImage = true;
-            this.button36.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button36_Click);
+            this.button36.Click += button36_Click;
             // 
             // button37
             // 
@@ -1457,7 +1408,7 @@
             this.button37.Name = "button37";
             this.button37.OfficeImageId = "EquationChangeLimitLocation";
             this.button37.ShowImage = true;
-            this.button37.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button37_Click);
+            this.button37.Click += button37_Click;
             // 
             // separator4
             // 
@@ -1469,7 +1420,7 @@
             this.button139.Name = "button139";
             this.button139.OfficeImageId = "RulesManageAndCreate";
             this.button139.ShowImage = true;
-            this.button139.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button139_Click);
+            this.button139.Click += button139_Click;
             // 
             // button23
             // 
@@ -1478,12 +1429,13 @@
             this.button23.ScreenTip = "空白版式";
             this.button23.ShowImage = true;
             this.button23.SuperTip = "新增一页空白页，按下Ctrl键时为清空母版页面内容。";
-            this.button23.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button23_Click);
+            this.button23.Click += button23_Click;
             // 
             // menu6
             // 
             this.menu6.Items.Add(this.button57);
             this.menu6.Items.Add(this.button58);
+            this.menu6.Items.Add(this.button254);
             this.menu6.Items.Add(this.separator8);
             this.menu6.Items.Add(this.button108);
             this.menu6.Items.Add(this.button59);
@@ -1503,7 +1455,7 @@
             this.button57.Name = "button57";
             this.button57.OfficeImageId = "RulesConditionContainsGallery";
             this.button57.ShowImage = true;
-            this.button57.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button57_Click);
+            this.button57.Click += button57_Click;
             // 
             // button58
             // 
@@ -1511,7 +1463,14 @@
             this.button58.Name = "button58";
             this.button58.OfficeImageId = "RulesConditionIsEqualToGallery";
             this.button58.ShowImage = true;
-            this.button58.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button58_Click);
+            this.button58.Click += button58_Click;
+            //
+            // button254
+            //
+            this.button254.Label = "线段圆头";
+            this.button254.Name = "button254";
+            this.button254.ShowImage = true;
+            this.button254.Click += button254_Click;
             // 
             // separator8
             // 
@@ -1523,7 +1482,7 @@
             this.button108.Name = "button108";
             this.button108.OfficeImageId = "GroupPermissionGroupsActions";
             this.button108.ShowImage = true;
-            this.button108.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button108_Click_1);
+            this.button108.Click += button108_Click_1;
             // 
             // button59
             // 
@@ -1531,7 +1490,7 @@
             this.button59.Name = "button59";
             this.button59.OfficeImageId = "FileDocumentInspect";
             this.button59.ShowImage = true;
-            this.button59.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button59_Click);
+            this.button59.Click += button59_Click;
             // 
             // button61
             // 
@@ -1539,7 +1498,7 @@
             this.button61.Name = "button61";
             this.button61.OfficeImageId = "FileDatabaseProperties";
             this.button61.ShowImage = true;
-            this.button61.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button61_Click);
+            this.button61.Click += button61_Click;
             // 
             // button62
             // 
@@ -1547,7 +1506,7 @@
             this.button62.Name = "button62";
             this.button62.OfficeImageId = "FileAddDigitalSignature";
             this.button62.ShowImage = true;
-            this.button62.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button62_Click);
+            this.button62.Click += button62_Click;
             // 
             // separator20
             // 
@@ -1559,7 +1518,7 @@
             this.button118.Name = "button118";
             this.button118.OfficeImageId = "ConditionalFormattingHighlightEqualTo";
             this.button118.ShowImage = true;
-            this.button118.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button118_Click);
+            this.button118.Click += button118_Click;
             // 
             // button117
             // 
@@ -1567,7 +1526,7 @@
             this.button117.Name = "button117";
             this.button117.OfficeImageId = "Connections";
             this.button117.ShowImage = true;
-            this.button117.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button117_Click);
+            this.button117.Click += button117_Click;
             // 
             // separator22
             // 
@@ -1599,7 +1558,7 @@
             this.button55.Name = "button55";
             this.button55.OfficeImageId = "ShapeConnectorStyleCurved";
             this.button55.ShowImage = true;
-            this.button55.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button55_Click_3);
+            this.button55.Click += button55_Click_3;
             // 
             // separator40
             // 
@@ -1611,7 +1570,7 @@
             this.button60.Name = "button60";
             this.button60.OfficeImageId = "SoftEdgesMoreOptions";
             this.button60.ShowImage = true;
-            this.button60.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button60_Click);
+            this.button60.Click += button60_Click;
             // 
             // button74
             // 
@@ -1619,7 +1578,7 @@
             this.button74.Name = "button74";
             this.button74.OfficeImageId = "XDInsertPictureControl";
             this.button74.ShowImage = true;
-            this.button74.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button74_Click);
+            this.button74.Click += button74_Click;
             // 
             // separator15
             // 
@@ -1634,7 +1593,7 @@
             this.button90.ShowImage = true;
             this.button90.SuperTip = "所选对象左右偏移";
             this.button90.Visible = false;
-            this.button90.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button90_Click);
+            this.button90.Click += button90_Click;
             // 
             // button89
             // 
@@ -1644,7 +1603,7 @@
             this.button89.ScreenTip = "对象背景";
             this.button89.ShowImage = true;
             this.button89.SuperTip = "一键将所选对象填充至页面背景";
-            this.button89.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button89_Click);
+            this.button89.Click += button89_Click;
             // 
             // separator9
             // 
@@ -1656,7 +1615,7 @@
             this.button47.Name = "button47";
             this.button47.OfficeImageId = "SmartArtRecolorImages";
             this.button47.ShowImage = true;
-            this.button47.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button47_Click);
+            this.button47.Click += button47_Click;
             // 
             // button48
             // 
@@ -1664,7 +1623,7 @@
             this.button48.Name = "button48";
             this.button48.OfficeImageId = "PictureSwapMenu";
             this.button48.ShowImage = true;
-            this.button48.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button48_Click);
+            this.button48.Click += button48_Click;
             // 
             // button49
             // 
@@ -1672,13 +1631,13 @@
             this.button49.Name = "button49";
             this.button49.OfficeImageId = "PictureArtisticEffectsGallery";
             this.button49.ShowImage = true;
-            this.button49.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button49_Click);
+            this.button49.Click += button49_Click;
             // 
             // checkBox1
             // 
             this.checkBox1.Label = "保留格式";
             this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.checkBox1_Click);
+            this.checkBox1.Click += checkBox1_Click;
             // 
             // separator24
             // 
@@ -1690,10 +1649,13 @@
             this.button113.Name = "button113";
             this.button113.OfficeImageId = "DiagramRadialInsertClassic";
             this.button113.ShowImage = true;
-            this.button113.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button113_Click);
+            this.button113.Click += button113_Click;
             // 
             // menu10
             // 
+            this.menu10.Items.Add(this.button249);
+            this.menu10.Items.Add(this.button250);
+            this.menu10.Items.Add(this.button252);
             this.menu10.Items.Add(this.button152);
             this.menu10.Items.Add(this.button78);
             this.menu10.Items.Add(this.button79);
@@ -1704,6 +1666,27 @@
             this.menu10.Name = "menu10";
             this.menu10.ShowImage = true;
             // 
+            // button249
+            //
+            this.button249.Label = "智能树状";
+            this.button249.Name = "button249";
+            this.button249.ShowImage = true;
+            this.button249.Click += button249_Click;
+            //
+            // button250
+            //
+            this.button250.Label = "智能网格";
+            this.button250.Name = "button250";
+            this.button250.ShowImage = true;
+            this.button250.Click += button250_Click;
+            //
+            // button252
+            //
+            this.button252.Label = "同类组合";
+            this.button252.Name = "button252";
+            this.button252.ShowImage = true;
+            this.button252.Click += button252_Click;
+            //
             // button152
             // 
             this.button152.Label = "周围组合";
@@ -1712,7 +1695,7 @@
             this.button152.ScreenTip = "周围组合";
             this.button152.ShowImage = true;
             this.button152.SuperTip = "自动识别一定范围内的元素并组合";
-            this.button152.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button152_Click);
+            this.button152.Click += button152_Click;
             // 
             // button78
             // 
@@ -1721,7 +1704,7 @@
             this.button78.Name = "button78";
             this.button78.OfficeImageId = "ObjectsGroup";
             this.button78.ShowImage = true;
-            this.button78.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button78_Click);
+            this.button78.Click += button78_Click;
             // 
             // button79
             // 
@@ -1731,7 +1714,7 @@
             this.button79.ScreenTip = "取消组合";
             this.button79.ShowImage = true;
             this.button79.SuperTip = "取消所选组合，按下Ctrl键取消当前页组合";
-            this.button79.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button79_Click);
+            this.button79.Click += button79_Click;
             // 
             // separator19
             // 
@@ -1743,7 +1726,7 @@
             this.button116.Name = "button116";
             this.button116.OfficeImageId = "SendCopySendNow";
             this.button116.ShowImage = true;
-            this.button116.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button116_Click);
+            this.button116.Click += button116_Click;
             // 
             // button80
             // 
@@ -1751,7 +1734,7 @@
             this.button80.Name = "button80";
             this.button80.ShowImage = true;
             this.button80.Visible = false;
-            this.button80.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button80_Click);
+            this.button80.Click += button80_Click;
             // 
             // splitButton3
             // 
@@ -1763,7 +1746,7 @@
             this.splitButton3.Items.Add(this.button25);
             this.splitButton3.Label = "母版转换";
             this.splitButton3.Name = "splitButton3";
-            this.splitButton3.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton3_Click);
+            this.splitButton3.Click += splitButton3_Click;
             // 
             // button21
             // 
@@ -1771,7 +1754,7 @@
             this.button21.Name = "button21";
             this.button21.OfficeImageId = "ShowVisualAids";
             this.button21.ShowImage = true;
-            this.button21.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button21_Click);
+            this.button21.Click += button21_Click;
             // 
             // button22
             // 
@@ -1779,7 +1762,7 @@
             this.button22.Name = "button22";
             this.button22.OfficeImageId = "ShowWebPartZoneBorders";
             this.button22.ShowImage = true;
-            this.button22.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button22_Click);
+            this.button22.Click += button22_Click;
             // 
             // button26
             // 
@@ -1787,7 +1770,7 @@
             this.button26.Name = "button26";
             this.button26.OfficeImageId = "SlideMasterInsertPlaceholderMenu";
             this.button26.ShowImage = true;
-            this.button26.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button26_Click);
+            this.button26.Click += button26_Click;
             // 
             // separator2
             // 
@@ -1799,7 +1782,7 @@
             this.button24.Name = "button24";
             this.button24.OfficeImageId = "SlideMasterInsertPlaceholderMenu";
             this.button24.ShowImage = true;
-            this.button24.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button24_Click);
+            this.button24.Click += button24_Click;
             // 
             // button25
             // 
@@ -1809,11 +1792,12 @@
             this.button25.ScreenTip = "清除母版";
             this.button25.ShowImage = true;
             this.button25.SuperTip = "清除文档中未使用的空白母版";
-            this.button25.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button25_Click);
+            this.button25.Click += button25_Click;
             // 
             // splitButton6
             // 
             this.splitButton6.Items.Add(this.button227);
+            this.splitButton6.Items.Add(this.button251);
             this.splitButton6.Items.Add(this.button109);
             this.splitButton6.Items.Add(this.button75);
             this.splitButton6.Items.Add(this.button111);
@@ -1823,7 +1807,7 @@
             this.splitButton6.Name = "splitButton6";
             this.splitButton6.ScreenTip = "快速形状";
             this.splitButton6.SuperTip = "快速添加形状，如果按下Crtl则添加遮罩层";
-            this.splitButton6.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton6_Click);
+            this.splitButton6.Click += splitButton6_Click;
             // 
             // button227
             // 
@@ -1831,7 +1815,14 @@
             this.button227.Name = "button227";
             this.button227.OfficeImageId = "RectangleHotspot";
             this.button227.ShowImage = true;
-            this.button227.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button227_Click_1);
+            this.button227.Click += button227_Click_1;
+            //
+            // button251
+            //
+            this.button251.Label = "矩形轮廓";
+            this.button251.Name = "button251";
+            this.button251.ShowImage = true;
+            this.button251.Click += button251_Click;
             // 
             // button109
             // 
@@ -1842,7 +1833,7 @@
             this.button109.ScreenTip = "形状衔接";
             this.button109.ShowImage = true;
             this.button109.SuperTip = "为两个所选内容图形进行衔接";
-            this.button109.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button109_Click_1);
+            this.button109.Click += button109_Click_1;
             // 
             // button75
             // 
@@ -1850,7 +1841,7 @@
             this.button75.Name = "button75";
             this.button75.OfficeImageId = "RectangleHotspot";
             this.button75.ShowImage = true;
-            this.button75.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button75_Click);
+            this.button75.Click += button75_Click;
             // 
             // button111
             // 
@@ -1858,7 +1849,7 @@
             this.button111.Name = "button111";
             this.button111.OfficeImageId = "GlueToShapeGeometry";
             this.button111.ShowImage = true;
-            this.button111.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button111_Click_1);
+            this.button111.Click += button111_Click_1;
             // 
             // separator21
             // 
@@ -1870,7 +1861,7 @@
             this.button110.Name = "button110";
             this.button110.OfficeImageId = "AdministrationHome";
             this.button110.ShowImage = true;
-            this.button110.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button110_Click_1);
+            this.button110.Click += button110_Click_1;
             // 
             // splitButton2
             // 
@@ -1889,7 +1880,7 @@
             this.splitButton2.Items.Add(this.button20);
             this.splitButton2.Label = "快速转图";
             this.splitButton2.Name = "splitButton2";
-            this.splitButton2.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton2_Click);
+            this.splitButton2.Click += splitButton2_Click;
             // 
             // button16
             // 
@@ -1897,7 +1888,7 @@
             this.button16.Name = "button16";
             this.button16.OfficeImageId = "SaveAsPng";
             this.button16.ShowImage = true;
-            this.button16.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button16_Click);
+            this.button16.Click += button16_Click;
             // 
             // button17
             // 
@@ -1905,7 +1896,7 @@
             this.button17.Name = "button17";
             this.button17.OfficeImageId = "SaveAsJpg";
             this.button17.ShowImage = true;
-            this.button17.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button17_Click);
+            this.button17.Click += button17_Click;
             // 
             // button53
             // 
@@ -1915,7 +1906,7 @@
             this.button53.ScreenTip = "图元增强";
             this.button53.ShowImage = true;
             this.button53.SuperTip = "将所选内容转换为WMF格式图元。";
-            this.button53.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button53_Click_1);
+            this.button53.Click += button53_Click_1;
             // 
             // button114
             // 
@@ -1925,7 +1916,7 @@
             this.button114.ScreenTip = "页面转图";
             this.button114.ShowImage = true;
             this.button114.SuperTip = "将所选页面内元素转为Png";
-            this.button114.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button114_Click_2);
+            this.button114.Click += button114_Click_2;
             // 
             // separator27
             // 
@@ -1939,7 +1930,7 @@
             this.button86.ScreenTip = "高清导图";
             this.button86.ShowImage = true;
             this.button86.SuperTip = "按下Ctrl设置DPI，默认为300";
-            this.button86.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button86_Click);
+            this.button86.Click += button86_Click;
             // 
             // button72
             // 
@@ -1949,7 +1940,7 @@
             this.button72.ScreenTip = "页面覆图";
             this.button72.ShowImage = true;
             this.button72.SuperTip = "将页面转换为图片并覆盖至页面";
-            this.button72.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button72_Click);
+            this.button72.Click += button72_Click;
             // 
             // separator1
             // 
@@ -1961,7 +1952,7 @@
             this.button19.Name = "button19";
             this.button19.OfficeImageId = "SaveAsPng";
             this.button19.ShowImage = true;
-            this.button19.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button19_Click);
+            this.button19.Click += button19_Click;
             // 
             // button18
             // 
@@ -1969,7 +1960,7 @@
             this.button18.Name = "button18";
             this.button18.OfficeImageId = "SaveAsJpg";
             this.button18.ShowImage = true;
-            this.button18.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button18_Click);
+            this.button18.Click += button18_Click;
             // 
             // separator35
             // 
@@ -1981,7 +1972,7 @@
             this.button174.Name = "button174";
             this.button174.OfficeImageId = "SaveAsBmp";
             this.button174.ShowImage = true;
-            this.button174.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button174_Click);
+            this.button174.Click += button174_Click;
             // 
             // button20
             // 
@@ -1989,7 +1980,7 @@
             this.button20.Name = "button20";
             this.button20.OfficeImageId = "SaveAsEmf";
             this.button20.ShowImage = true;
-            this.button20.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button20_Click);
+            this.button20.Click += button20_Click;
             // 
             // splitButton4
             // 
@@ -1999,7 +1990,7 @@
             this.splitButton4.Items.Add(this.button107);
             this.splitButton4.Label = "跨页工具";
             this.splitButton4.Name = "splitButton4";
-            this.splitButton4.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton4_Click);
+            this.splitButton4.Click += splitButton4_Click;
             // 
             // button50
             // 
@@ -2007,7 +1998,7 @@
             this.button50.Name = "button50";
             this.button50.OfficeImageId = "JotNoteTagCopyResults";
             this.button50.ShowImage = true;
-            this.button50.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button50_Click);
+            this.button50.Click += button50_Click;
             // 
             // button51
             // 
@@ -2015,7 +2006,7 @@
             this.button51.Name = "button51";
             this.button51.ShowImage = true;
             this.button51.Visible = false;
-            this.button51.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button51_Click);
+            this.button51.Click += button51_Click;
             // 
             // separator30
             // 
@@ -2027,7 +2018,7 @@
             this.button107.Name = "button107";
             this.button107.OfficeImageId = "InsertInlineFrame";
             this.button107.ShowImage = true;
-            this.button107.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button107_Click_1);
+            this.button107.Click += button107_Click_1;
             // 
             // splitButton8
             // 
@@ -2038,7 +2029,7 @@
             this.splitButton8.Name = "splitButton8";
             this.splitButton8.ScreenTip = "质感渐变（只为设计）";
             this.splitButton8.SuperTip = "按Ctrl键进行渐变值步进设置。";
-            this.splitButton8.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton8_Click);
+            this.splitButton8.Click += splitButton8_Click;
             // 
             // button10
             // 
@@ -2046,7 +2037,7 @@
             this.button10.Name = "button10";
             this.button10.OfficeImageId = "TextEffectsMoreShadowsDialog";
             this.button10.ShowImage = true;
-            this.button10.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button10_Click_1);
+            this.button10.Click += button10_Click_1;
             // 
             // button9
             // 
@@ -2056,7 +2047,7 @@
             this.button9.ScreenTip = "发光质感";
             this.button9.ShowImage = true;
             this.button9.SuperTip = "为所选内容设置发光效果，按Ctrl键进行设置。";
-            this.button9.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button9_Click_1);
+            this.button9.Click += button9_Click_1;
             // 
             // button203
             // 
@@ -2064,7 +2055,7 @@
             this.button203.Name = "button203";
             this.button203.OfficeImageId = "ShapeFillMoreGradientsDialog";
             this.button203.ShowImage = true;
-            this.button203.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button203_Click);
+            this.button203.Click += button203_Click;
             // 
             // splitButton5
             // 
@@ -2073,7 +2064,7 @@
             this.splitButton5.Name = "splitButton5";
             this.splitButton5.ScreenTip = "对象隐藏";
             this.splitButton5.SuperTip = "选择元素则隐藏元素，选择幻灯片则隐藏幻灯片";
-            this.splitButton5.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton5_Click);
+            this.splitButton5.Click += splitButton5_Click;
             // 
             // button70
             // 
@@ -2083,7 +2074,11 @@
             this.button70.ScreenTip = "对象显示";
             this.button70.ShowImage = true;
             this.button70.SuperTip = "一键显示隐藏的内容";
-            this.button70.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button70_Click);
+            this.button70.Click += button70_Click;
+            //
+            // separator49
+            //
+            this.separator49.Name = "separator49";
             // 
             // splitButton19
             // 
@@ -2092,7 +2087,7 @@
             this.splitButton19.Label = "阵列";
             this.splitButton19.Name = "splitButton19";
             this.splitButton19.OfficeImageId = "ControlPaddingMedium";
-            this.splitButton19.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton19_Click);
+            this.splitButton19.Click += splitButton19_Click;
             // 
             // button7
             // 
@@ -2100,7 +2095,7 @@
             this.button7.Name = "button7";
             this.button7.OfficeImageId = "XDBlock";
             this.button7.ShowImage = true;
-            this.button7.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button7_Click_1);
+            this.button7.Click += button7_Click_1;
             // 
             // splitButton17
             // 
@@ -2108,18 +2103,18 @@
             this.splitButton17.Label = "互换";
             this.splitButton17.Name = "splitButton17";
             this.splitButton17.OfficeImageId = "CircularReferences";
-            this.splitButton17.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton17_Click);
+            this.splitButton17.Click += splitButton17_Click;
             // 
             // splitButton20
             // 
             this.splitButton20.Items.Add(this.button240);
-            this.splitButton20.Items.Add(this.separator55);
-            this.splitButton20.Items.Add(this.button248);
-            this.splitButton20.Items.Add(this.button247);
+            this.splitButton20.Items.Add(this.button243);
             this.splitButton20.Items.Add(this.button246);
             this.splitButton20.Items.Add(this.button244);
             this.splitButton20.Items.Add(this.button245);
-            this.splitButton20.Items.Add(this.button243);
+            this.splitButton20.Items.Add(this.button248);
+            this.splitButton20.Items.Add(this.button247);
+            this.splitButton20.Items.Add(this.separator55);
             this.splitButton20.Items.Add(this.button241);
             this.splitButton20.Items.Add(this.button242);
             this.splitButton20.Label = "镜像";
@@ -2131,7 +2126,67 @@
             this.button240.Label = "颜色镜像";
             this.button240.Name = "button240";
             this.button240.ShowImage = true;
-            this.button240.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button240_Click);
+            this.button240.Click += button240_Click;
+            //
+            // button243
+            //
+            this.button243.Label = "尺寸镜像";
+            this.button243.Name = "button243";
+            this.button243.ShowImage = true;
+            this.button243.Click += button243_Click;
+            //
+            // button246
+            //
+            this.button246.Label = "角度镜像";
+            this.button246.Name = "button246";
+            this.button246.ShowImage = true;
+            this.button246.Click += button246_Click;
+            //
+            // button244
+            //
+            this.button244.Label = "格式镜像";
+            this.button244.Name = "button244";
+            this.button244.ShowImage = true;
+            this.button244.Click += button244_Click;
+            //
+            // button245
+            //
+            this.button245.Label = "位置镜像";
+            this.button245.Name = "button245";
+            this.button245.ShowImage = true;
+            this.button245.Click += button245_Click;
+            //
+            // button248
+            //
+            this.button248.Label = "动画效果";
+            this.button248.Name = "button248";
+            this.button248.ShowImage = true;
+            this.button248.Click += button248_Click;
+            //
+            // button247
+            //
+            this.button247.Label = "文本格式";
+            this.button247.Name = "button247";
+            this.button247.ShowImage = true;
+            this.button247.Click += button247_Click;
+            //
+            // separator55
+            //
+            this.separator55.Name = "separator55";
+            //
+            // button241
+            //
+            this.button241.Label = "高度统一";
+            this.button241.Name = "button241";
+            this.button241.ShowImage = true;
+            this.button241.Click += button241_Click;
+            //
+            // button242
+            //
+            this.button242.Label = "宽度统一";
+            this.button242.Name = "button242";
+            this.button242.ShowImage = true;
+            this.button242.Click += button242_Click;
             // 
             // splitButton14
             // 
@@ -2151,14 +2206,14 @@
             this.splitButton14.Label = "复制";
             this.splitButton14.Name = "splitButton14";
             this.splitButton14.OfficeImageId = "CopySplitButton";
-            this.splitButton14.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton14_Click);
+            this.splitButton14.Click += splitButton14_Click;
             // 
             // button219
             // 
             this.button219.Label = "button219";
             this.button219.Name = "button219";
             this.button219.ShowImage = true;
-            this.button219.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button219_Click);
+            this.button219.Click += button219_Click;
             // 
             // separator47
             // 
@@ -2169,14 +2224,14 @@
             this.button14.Label = "左侧复制";
             this.button14.Name = "button14";
             this.button14.ShowImage = true;
-            this.button14.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button14_Click_1);
+            this.button14.Click += button14_Click_1;
             // 
             // button153
             // 
             this.button153.Label = "右侧复制";
             this.button153.Name = "button153";
             this.button153.ShowImage = true;
-            this.button153.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button153_Click_2);
+            this.button153.Click += button153_Click_2;
             // 
             // separator46
             // 
@@ -2187,14 +2242,14 @@
             this.button154.Label = "顶部复制";
             this.button154.Name = "button154";
             this.button154.ShowImage = true;
-            this.button154.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button154_Click_1);
+            this.button154.Click += button154_Click_1;
             // 
             // button157
             // 
             this.button157.Label = "底部复制";
             this.button157.Name = "button157";
             this.button157.ShowImage = true;
-            this.button157.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button157_Click_1);
+            this.button157.Click += button157_Click_1;
             // 
             // separator45
             // 
@@ -2205,14 +2260,14 @@
             this.button215.Label = "左上复制";
             this.button215.Name = "button215";
             this.button215.ShowImage = true;
-            this.button215.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button215_Click);
+            this.button215.Click += button215_Click;
             // 
             // button216
             // 
             this.button216.Label = "左下复制";
             this.button216.Name = "button216";
             this.button216.ShowImage = true;
-            this.button216.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button216_Click);
+            this.button216.Click += button216_Click;
             // 
             // separator44
             // 
@@ -2223,14 +2278,14 @@
             this.button217.Label = "右上复制";
             this.button217.Name = "button217";
             this.button217.ShowImage = true;
-            this.button217.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button217_Click);
+            this.button217.Click += button217_Click;
             // 
             // button218
             // 
             this.button218.Label = "右下复制";
             this.button218.Name = "button218";
             this.button218.ShowImage = true;
-            this.button218.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button218_Click);
+            this.button218.Click += button218_Click;
             // 
             // button96
             // 
@@ -2241,7 +2296,7 @@
             this.button96.ScreenTip = "编辑顶点";
             this.button96.ShowImage = true;
             this.button96.SuperTip = "编辑顶点，按下Crtl键后平滑顶点";
-            this.button96.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button96_Click);
+            this.button96.Click += button96_Click;
             // 
             // button13
             // 
@@ -2250,7 +2305,7 @@
             this.button13.Name = "button13";
             this.button13.OfficeImageId = "SlicerCut";
             this.button13.ShowImage = true;
-            this.button13.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button13_Click);
+            this.button13.Click += button13_Click;
             // 
             // splitButton12
             // 
@@ -2274,28 +2329,28 @@
             this.splitButton12.Label = " 对齐增强";
             this.splitButton12.Name = "splitButton12";
             this.splitButton12.Visible = false;
-            this.splitButton12.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton12_Click);
+            this.splitButton12.Click += splitButton12_Click;
             // 
             // button140
             // 
             this.button140.Label = "左对齐";
             this.button140.Name = "button140";
             this.button140.ShowImage = true;
-            this.button140.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button140_Click_2);
+            this.button140.Click += button140_Click_2;
             // 
             // button141
             // 
             this.button141.Label = "横向居中";
             this.button141.Name = "button141";
             this.button141.ShowImage = true;
-            this.button141.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button141_Click_1);
+            this.button141.Click += button141_Click_1;
             // 
             // button142
             // 
             this.button142.Label = "右对齐";
             this.button142.Name = "button142";
             this.button142.ShowImage = true;
-            this.button142.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button142_Click_1);
+            this.button142.Click += button142_Click_1;
             // 
             // separator32
             // 
@@ -2306,21 +2361,21 @@
             this.button143.Label = "顶对齐";
             this.button143.Name = "button143";
             this.button143.ShowImage = true;
-            this.button143.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button143_Click_1);
+            this.button143.Click += button143_Click_1;
             // 
             // button144
             // 
             this.button144.Label = "纵向对齐";
             this.button144.Name = "button144";
             this.button144.ShowImage = true;
-            this.button144.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button144_Click_1);
+            this.button144.Click += button144_Click_1;
             // 
             // button145
             // 
             this.button145.Label = "底对齐";
             this.button145.Name = "button145";
             this.button145.ShowImage = true;
-            this.button145.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button145_Click_1);
+            this.button145.Click += button145_Click_1;
             // 
             // separator41
             // 
@@ -2331,14 +2386,14 @@
             this.button146.Label = "横向等距";
             this.button146.Name = "button146";
             this.button146.ShowImage = true;
-            this.button146.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button146_Click_1);
+            this.button146.Click += button146_Click_1;
             // 
             // button147
             // 
             this.button147.Label = "纵向等距";
             this.button147.Name = "button147";
             this.button147.ShowImage = true;
-            this.button147.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button147_Click_2);
+            this.button147.Click += button147_Click_2;
             // 
             // separator43
             // 
@@ -2349,14 +2404,14 @@
             this.button155.Label = "横向居中（集合）";
             this.button155.Name = "button155";
             this.button155.ShowImage = true;
-            this.button155.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button155_Click_1);
+            this.button155.Click += button155_Click_1;
             // 
             // button156
             // 
             this.button156.Label = "纵向居中（集合）";
             this.button156.Name = "button156";
             this.button156.ShowImage = true;
-            this.button156.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button156_Click_1);
+            this.button156.Click += button156_Click_1;
             // 
             // separator42
             // 
@@ -2367,7 +2422,7 @@
             this.to_slide.Label = "页面对齐";
             this.to_slide.Name = "to_slide";
             this.to_slide.ShowImage = true;
-            this.to_slide.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button153_Click_1);
+            this.to_slide.Click += button153_Click_1;
             // 
             // to_shape
             // 
@@ -2380,31 +2435,46 @@
             this.button212.Label = "button212";
             this.button212.Name = "button212";
             this.button212.Visible = false;
-            this.button212.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button212_Click);
+            this.button212.Click += button212_Click;
             // 
             // button207
             // 
             this.button207.Label = "button207";
             this.button207.Name = "button207";
             this.button207.Visible = false;
-            this.button207.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button207_Click);
+            this.button207.Click += button207_Click;
             // 
             // button138
             // 
             this.button138.Label = "button138";
             this.button138.Name = "button138";
             this.button138.Visible = false;
-            this.button138.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button138_Click_2);
+            this.button138.Click += button138_Click_2;
             // 
             // button11
             // 
             this.button11.Label = "";
             this.button11.Name = "button11";
             // 
+            // group5
+            //
+            this.group5.DialogLauncher = ribbonDialogLauncherImpl4;
+            this.group5.Items.Add(this.splitButton1);
+            this.group5.Items.Add(this.menu4);
+            this.group5.Items.Add(this.menu7);
+            this.group5.Items.Add(this.menu8);
+            this.group5.Items.Add(this.menu19);
+            this.group5.Items.Add(this.menu11);
+            this.group5.Items.Add(this.button92);
+            this.group5.Label = "工具组";
+            this.group5.Name = "group5";
+            this.group5.DialogLauncherClick += group5_DialogLauncherClick;
+            //
             // splitButton1
             // 
             this.splitButton1.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
             this.splitButton1.Items.Add(this.button94);
+            this.splitButton1.Items.Add(this.button255);
             this.splitButton1.Items.Add(this.button129);
             this.splitButton1.Items.Add(this.button8);
             this.splitButton1.Items.Add(this.separator34);
@@ -2425,14 +2495,21 @@
             this.splitButton1.Items.Add(this.button33);
             this.splitButton1.Label = "定稿";
             this.splitButton1.Name = "splitButton1";
-            this.splitButton1.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.splitButton1_Click);
+            this.splitButton1.Click += splitButton1_Click;
             // 
             // button94
             // 
             this.button94.Label = "超级水印";
             this.button94.Name = "button94";
             this.button94.ShowImage = true;
-            this.button94.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button94_Click);
+            this.button94.Click += button94_Click;
+            //
+            // button255
+            //
+            this.button255.Label = "button255";
+            this.button255.Name = "button255";
+            this.button255.ShowImage = true;
+            this.button255.Click += button255_Click;
             // 
             // button129
             // 
@@ -2440,7 +2517,7 @@
             this.button129.Name = "button129";
             this.button129.OfficeImageId = "QuickSearchHasMobilePhone";
             this.button129.ShowImage = true;
-            this.button129.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button129_Click);
+            this.button129.Click += button129_Click;
             // 
             // button8
             // 
@@ -2448,7 +2525,7 @@
             this.button8.Name = "button8";
             this.button8.OfficeImageId = "MindMapLayout";
             this.button8.ShowImage = true;
-            this.button8.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button8_Click_1);
+            this.button8.Click += button8_Click_1;
             // 
             // separator34
             // 
@@ -2459,7 +2536,7 @@
             this.button15.Label = "批量拆分";
             this.button15.Name = "button15";
             this.button15.ShowImage = true;
-            this.button15.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button15_Click_1);
+            this.button15.Click += button15_Click_1;
             // 
             // button158
             // 
@@ -2469,7 +2546,7 @@
             this.button158.ScreenTip = "单页拆分";
             this.button158.ShowImage = true;
             this.button158.SuperTip = "将PPT拆分为单页";
-            this.button158.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button158_Click);
+            this.button158.Click += button158_Click;
             // 
             // button173
             // 
@@ -2478,7 +2555,7 @@
             this.button173.OfficeImageId = "GroupMasterPage";
             this.button173.ShowImage = true;
             this.button173.Visible = false;
-            this.button173.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button173_Click);
+            this.button173.Click += button173_Click;
             // 
             // separator7
             // 
@@ -2490,7 +2567,7 @@
             this.button28.Name = "button28";
             this.button28.OfficeImageId = "SendPdf";
             this.button28.ShowImage = true;
-            this.button28.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button28_Click);
+            this.button28.Click += button28_Click;
             // 
             // button30
             // 
@@ -2498,7 +2575,7 @@
             this.button30.Name = "button30";
             this.button30.OfficeImageId = "SaveAsBmp";
             this.button30.ShowImage = true;
-            this.button30.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button30_Click);
+            this.button30.Click += button30_Click;
             // 
             // button29
             // 
@@ -2506,7 +2583,7 @@
             this.button29.Name = "button29";
             this.button29.OfficeImageId = "FileSaveAsPowerPointOpenDocumentPresentation";
             this.button29.ShowImage = true;
-            this.button29.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button29_Click);
+            this.button29.Click += button29_Click;
             // 
             // button34
             // 
@@ -2514,7 +2591,7 @@
             this.button34.Name = "button34";
             this.button34.OfficeImageId = "FileSaveAsPowerPointPptx";
             this.button34.ShowImage = true;
-            this.button34.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button34_Click);
+            this.button34.Click += button34_Click;
             // 
             // button131
             // 
@@ -2522,7 +2599,7 @@
             this.button131.Name = "button131";
             this.button131.OfficeImageId = "ArrangeBySubject";
             this.button131.ShowImage = true;
-            this.button131.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button131_Click);
+            this.button131.Click += button131_Click;
             // 
             // button202
             // 
@@ -2531,7 +2608,7 @@
             this.button202.OfficeImageId = "HtmlBalanceBraces";
             this.button202.ShowImage = true;
             this.button202.Visible = false;
-            this.button202.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button202_Click);
+            this.button202.Click += button202_Click;
             // 
             // separator3
             // 
@@ -2543,7 +2620,7 @@
             this.button130.Name = "button130";
             this.button130.OfficeImageId = "FileNewBlogPost";
             this.button130.ShowImage = true;
-            this.button130.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button130_Click);
+            this.button130.Click += button130_Click;
             // 
             // button31
             // 
@@ -2551,7 +2628,7 @@
             this.button31.Name = "button31";
             this.button31.OfficeImageId = "FileSaveAsPowerPointOpenDocumentPresentation";
             this.button31.ShowImage = true;
-            this.button31.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button31_Click);
+            this.button31.Click += button31_Click;
             // 
             // button32
             // 
@@ -2559,7 +2636,7 @@
             this.button32.Name = "button32";
             this.button32.OfficeImageId = "FileSaveAsPowerPointPptx";
             this.button32.ShowImage = true;
-            this.button32.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button32_Click);
+            this.button32.Click += button32_Click;
             // 
             // button33
             // 
@@ -2567,7 +2644,7 @@
             this.button33.Name = "button33";
             this.button33.OfficeImageId = "FileSaveAsWordDocx";
             this.button33.ShowImage = true;
-            this.button33.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button33_Click);
+            this.button33.Click += button33_Click;
             // 
             // menu4
             // 
@@ -2594,7 +2671,7 @@
             this.button82.Name = "button82";
             this.button82.OfficeImageId = "ContainerGallery";
             this.button82.ShowImage = true;
-            this.button82.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button82_Click);
+            this.button82.Click += button82_Click;
             // 
             // separator11
             // 
@@ -2606,7 +2683,7 @@
             this.button38.Name = "button38";
             this.button38.OfficeImageId = "ContainerMargins";
             this.button38.ShowImage = true;
-            this.button38.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button38_Click);
+            this.button38.Click += button38_Click;
             // 
             // button39
             // 
@@ -2614,7 +2691,7 @@
             this.button39.Name = "button39";
             this.button39.OfficeImageId = "DiagramExpandClassic";
             this.button39.ShowImage = true;
-            this.button39.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button39_Click);
+            this.button39.Click += button39_Click;
             // 
             // separator5
             // 
@@ -2626,7 +2703,7 @@
             this.button40.Name = "button40";
             this.button40.OfficeImageId = "CategoryCollapse";
             this.button40.ShowImage = true;
-            this.button40.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button40_Click);
+            this.button40.Click += button40_Click;
             // 
             // button42
             // 
@@ -2634,7 +2711,7 @@
             this.button42.Name = "button42";
             this.button42.OfficeImageId = "CategoryCollapse";
             this.button42.ShowImage = true;
-            this.button42.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button42_Click);
+            this.button42.Click += button42_Click;
             // 
             // button41
             // 
@@ -2642,7 +2719,7 @@
             this.button41.Name = "button41";
             this.button41.OfficeImageId = "CategoryCollapse";
             this.button41.ShowImage = true;
-            this.button41.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button41_Click);
+            this.button41.Click += button41_Click;
             // 
             // separator6
             // 
@@ -2654,7 +2731,7 @@
             this.button43.Name = "button43";
             this.button43.OfficeImageId = "AccessFormModalDialog";
             this.button43.ShowImage = true;
-            this.button43.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button43_Click);
+            this.button43.Click += button43_Click;
             // 
             // button44
             // 
@@ -2662,7 +2739,7 @@
             this.button44.Name = "button44";
             this.button44.OfficeImageId = "AccessFormModalDialog";
             this.button44.ShowImage = true;
-            this.button44.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button44_Click);
+            this.button44.Click += button44_Click;
             // 
             // button45
             // 
@@ -2670,7 +2747,7 @@
             this.button45.Name = "button45";
             this.button45.OfficeImageId = "AudioAndVideoGiveFeedback";
             this.button45.ShowImage = true;
-            this.button45.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button45_Click);
+            this.button45.Click += button45_Click;
             // 
             // button46
             // 
@@ -2678,7 +2755,7 @@
             this.button46.Name = "button46";
             this.button46.OfficeImageId = "AccessFormWizard";
             this.button46.ShowImage = true;
-            this.button46.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button46_Click);
+            this.button46.Click += button46_Click;
             // 
             // menu7
             // 
@@ -2707,7 +2784,7 @@
             this.button115.Name = "button115";
             this.button115.OfficeImageId = "GroupInkSelect";
             this.button115.ShowImage = true;
-            this.button115.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button115_Click);
+            this.button115.Click += button115_Click;
             // 
             // button85
             // 
@@ -2717,7 +2794,7 @@
             this.button85.ScreenTip = "反向选择";
             this.button85.ShowImage = true;
             this.button85.SuperTip = "反向选择内容";
-            this.button85.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button85_Click);
+            this.button85.Click += button85_Click;
             // 
             // button128
             // 
@@ -2725,7 +2802,7 @@
             this.button128.Name = "button128";
             this.button128.OfficeImageId = "TableSelectMenu";
             this.button128.ShowImage = true;
-            this.button128.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button128_Click);
+            this.button128.Click += button128_Click;
             // 
             // button126
             // 
@@ -2733,7 +2810,7 @@
             this.button126.Name = "button126";
             this.button126.OfficeImageId = "TimelineGotoSelectedTask";
             this.button126.ShowImage = true;
-            this.button126.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button126_Click);
+            this.button126.Click += button126_Click;
             // 
             // separator13
             // 
@@ -2745,7 +2822,7 @@
             this.button27.Name = "button27";
             this.button27.OfficeImageId = "SparklineAccentColorMenu";
             this.button27.ShowImage = true;
-            this.button27.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button27_Click_1);
+            this.button27.Click += button27_Click_1;
             // 
             // button63
             // 
@@ -2753,7 +2830,7 @@
             this.button63.Label = "边框颜色";
             this.button63.Name = "button63";
             this.button63.ShowImage = true;
-            this.button63.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button63_Click);
+            this.button63.Click += button63_Click;
             // 
             // button64
             // 
@@ -2761,7 +2838,7 @@
             this.button64.Label = "线宽大小";
             this.button64.Name = "button64";
             this.button64.ShowImage = true;
-            this.button64.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button64_Click);
+            this.button64.Click += button64_Click;
             // 
             // button65
             // 
@@ -2769,7 +2846,7 @@
             this.button65.Label = "形状类型";
             this.button65.Name = "button65";
             this.button65.ShowImage = true;
-            this.button65.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button65_Click);
+            this.button65.Click += button65_Click;
             // 
             // separator10
             // 
@@ -2781,7 +2858,7 @@
             this.button66.Label = "字体大小";
             this.button66.Name = "button66";
             this.button66.ShowImage = true;
-            this.button66.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button66_Click);
+            this.button66.Click += button66_Click;
             // 
             // button67
             // 
@@ -2789,7 +2866,7 @@
             this.button67.Label = "字体颜色";
             this.button67.Name = "button67";
             this.button67.ShowImage = true;
-            this.button67.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button67_Click);
+            this.button67.Click += button67_Click;
             // 
             // button68
             // 
@@ -2797,7 +2874,7 @@
             this.button68.Label = "字体名称";
             this.button68.Name = "button68";
             this.button68.ShowImage = true;
-            this.button68.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button68_Click);
+            this.button68.Click += button68_Click;
             // 
             // menu8
             // 
@@ -2821,7 +2898,7 @@
             this.button69.Label = "便捷参考";
             this.button69.Name = "button69";
             this.button69.ShowImage = true;
-            this.button69.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button69_Click);
+            this.button69.Click += button69_Click;
             // 
             // separator17
             // 
@@ -2835,7 +2912,7 @@
             this.button84.ScreenTip = "对象参考";
             this.button84.ShowImage = true;
             this.button84.SuperTip = "根据选择对象边框建立参考线(当前页）";
-            this.button84.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button84_Click);
+            this.button84.Click += button84_Click;
             // 
             // button95
             // 
@@ -2843,7 +2920,7 @@
             this.button95.Label = "水平参考";
             this.button95.Name = "button95";
             this.button95.ShowImage = true;
-            this.button95.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button95_Click_1);
+            this.button95.Click += button95_Click_1;
             // 
             // button100
             // 
@@ -2851,7 +2928,7 @@
             this.button100.Label = "垂直参考";
             this.button100.Name = "button100";
             this.button100.ShowImage = true;
-            this.button100.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button100_Click);
+            this.button100.Click += button100_Click;
             // 
             // button93
             // 
@@ -2859,7 +2936,7 @@
             this.button93.Label = "清除参考";
             this.button93.Name = "button93";
             this.button93.ShowImage = true;
-            this.button93.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button93_Click);
+            this.button93.Click += button93_Click;
             // 
             // separator12
             // 
@@ -2880,7 +2957,7 @@
             this.button101.Label = "原生参考";
             this.button101.Name = "button101";
             this.button101.ShowImage = true;
-            this.button101.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button101_Click);
+            this.button101.Click += button101_Click;
             // 
             // menu19
             // 
@@ -2912,21 +2989,21 @@
             this.button239.Label = "演示字体";
             this.button239.Name = "button239";
             this.button239.ShowImage = true;
-            this.button239.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button239_Click);
+            this.button239.Click += button239_Click;
             // 
             // button238
             // 
             this.button238.Label = "PPT世界";
             this.button238.Name = "button238";
             this.button238.ShowImage = true;
-            this.button238.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button238_Click);
+            this.button238.Click += button238_Click;
             // 
             // button237
             // 
             this.button237.Label = "AboutPPT导航";
             this.button237.Name = "button237";
             this.button237.ShowImage = true;
-            this.button237.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button237_Click);
+            this.button237.Click += button237_Click;
             // 
             // separator53
             // 
@@ -2952,7 +3029,7 @@
             this.button56.ScreenTip = "Unsplash";
             this.button56.ShowImage = true;
             this.button56.SuperTip = "知名的免版权图库，有上百万张高质量图片。";
-            this.button56.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button56_Click);
+            this.button56.Click += button56_Click;
             // 
             // button159
             // 
@@ -2962,7 +3039,7 @@
             this.button159.ScreenTip = "Pixabay";
             this.button159.ShowImage = true;
             this.button159.SuperTip = "图片数量超多，但是质量参差不齐，支持中文搜索，全站免版权可商用。";
-            this.button159.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button159_Click);
+            this.button159.Click += button159_Click;
             // 
             // button160
             // 
@@ -2981,7 +3058,7 @@
             this.button161.ScreenTip = "hippopx";
             this.button161.ShowImage = true;
             this.button161.SuperTip = "中文站点，同样是基于 CC0 授权的图片站，质量还不错。";
-            this.button161.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button161_Click);
+            this.button161.Click += button161_Click;
             // 
             // menu14
             // 
@@ -3002,7 +3079,7 @@
             this.button162.ScreenTip = "TopPNG";
             this.button162.ShowImage = true;
             this.button162.SuperTip = "拥有上百万张免抠图，而且图片质量还不错。";
-            this.button162.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button162_Click);
+            this.button162.Click += button162_Click;
             // 
             // button164
             // 
@@ -3010,7 +3087,7 @@
             this.button164.Label = "Pngimg";
             this.button164.Name = "button164";
             this.button164.ShowImage = true;
-            this.button164.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button164_Click);
+            this.button164.Click += button164_Click;
             // 
             // button165
             // 
@@ -3020,7 +3097,7 @@
             this.button165.ScreenTip = "3D icons";
             this.button165.ShowImage = true;
             this.button165.SuperTip = "一个免抠3D素材下载网站，支持下载小尺寸的3D插画";
-            this.button165.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button165_Click);
+            this.button165.Click += button165_Click;
             // 
             // button163
             // 
@@ -3028,7 +3105,7 @@
             this.button163.Label = "觅元素";
             this.button163.Name = "button163";
             this.button163.ShowImage = true;
-            this.button163.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button163_Click);
+            this.button163.Click += button163_Click;
             // 
             // menu16
             // 
@@ -3047,7 +3124,7 @@
             this.button166.Label = "Picular";
             this.button166.Name = "button166";
             this.button166.ShowImage = true;
-            this.button166.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button166_Click);
+            this.button166.Click += button166_Click;
             // 
             // button167
             // 
@@ -3055,7 +3132,7 @@
             this.button167.Label = "Grabient";
             this.button167.Name = "button167";
             this.button167.ShowImage = true;
-            this.button167.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button167_Click);
+            this.button167.Click += button167_Click;
             // 
             // button169
             // 
@@ -3063,7 +3140,7 @@
             this.button169.Label = "Paletton";
             this.button169.Name = "button169";
             this.button169.ShowImage = true;
-            this.button169.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button169_Click);
+            this.button169.Click += button169_Click;
             // 
             // button168
             // 
@@ -3071,7 +3148,7 @@
             this.button168.Label = "Color Lisa";
             this.button168.Name = "button168";
             this.button168.ShowImage = true;
-            this.button168.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button168_Click);
+            this.button168.Click += button168_Click;
             // 
             // menu15
             // 
@@ -3087,7 +3164,7 @@
             this.button170.Label = "字体天下";
             this.button170.Name = "button170";
             this.button170.ShowImage = true;
-            this.button170.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button170_Click);
+            this.button170.Click += button170_Click;
             // 
             // menu17
             // 
@@ -3105,28 +3182,28 @@
             this.button201.Label = "花瓣网";
             this.button201.Name = "button201";
             this.button201.ShowImage = true;
-            this.button201.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button201_Click);
+            this.button201.Click += button201_Click;
             // 
             // button204
             // 
             this.button204.Label = "站酷网";
             this.button204.Name = "button204";
             this.button204.ShowImage = true;
-            this.button204.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button204_Click_1);
+            this.button204.Click += button204_Click_1;
             // 
             // button205
             // 
             this.button205.Label = "UI中国";
             this.button205.Name = "button205";
             this.button205.ShowImage = true;
-            this.button205.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button205_Click);
+            this.button205.Click += button205_Click;
             // 
             // button206
             // 
             this.button206.Label = "Dribbble";
             this.button206.Name = "button206";
             this.button206.ShowImage = true;
-            this.button206.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button206_Click);
+            this.button206.Click += button206_Click;
             // 
             // separator33
             // 
@@ -3147,21 +3224,21 @@
             this.button198.Label = "佐糖抠图";
             this.button198.Name = "button198";
             this.button198.ShowImage = true;
-            this.button198.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button198_Click);
+            this.button198.Click += button198_Click;
             // 
             // button199
             // 
             this.button199.Label = "皮卡抠图";
             this.button199.Name = "button199";
             this.button199.ShowImage = true;
-            this.button199.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button199_Click);
+            this.button199.Click += button199_Click;
             // 
             // button200
             // 
             this.button200.Label = "Pixmiller";
             this.button200.Name = "button200";
             this.button200.ShowImage = true;
-            this.button200.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button200_Click);
+            this.button200.Click += button200_Click;
             // 
             // menu12
             // 
@@ -3177,14 +3254,14 @@
             this.button196.Label = "AboutPPT·音律";
             this.button196.Name = "button196";
             this.button196.ShowImage = true;
-            this.button196.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button196_Click);
+            this.button196.Click += button196_Click;
             // 
             // button197
             // 
             this.button197.Label = "PPT世界";
             this.button197.Name = "button197";
             this.button197.ShowImage = true;
-            this.button197.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button197_Click);
+            this.button197.Click += button197_Click;
             // 
             // menu11
             // 
@@ -3212,7 +3289,7 @@
             this.button81.ScreenTip = "页面定位";
             this.button81.ShowImage = true;
             this.button81.SuperTip = "为当前页面添加定位色块";
-            this.button81.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button81_Click);
+            this.button81.Click += button81_Click;
             // 
             // button5
             // 
@@ -3222,7 +3299,7 @@
             this.button5.ScreenTip = "取消定位";
             this.button5.ShowImage = true;
             this.button5.SuperTip = "取消当前页面的定位色块";
-            this.button5.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button5_Click_1);
+            this.button5.Click += button5_Click_1;
             // 
             // separator18
             // 
@@ -3234,7 +3311,7 @@
             this.button102.Label = "文档分节";
             this.button102.Name = "button102";
             this.button102.ShowImage = true;
-            this.button102.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button102_Click);
+            this.button102.Click += button102_Click;
             // 
             // button103
             // 
@@ -3242,7 +3319,7 @@
             this.button103.Label = "折叠分节";
             this.button103.Name = "button103";
             this.button103.ShowImage = true;
-            this.button103.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button103_Click);
+            this.button103.Click += button103_Click;
             // 
             // button104
             // 
@@ -3250,7 +3327,7 @@
             this.button104.Label = "展开分节";
             this.button104.Name = "button104";
             this.button104.ShowImage = true;
-            this.button104.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button104_Click);
+            this.button104.Click += button104_Click;
             // 
             // button105
             // 
@@ -3258,7 +3335,7 @@
             this.button105.Label = "删除分节";
             this.button105.Name = "button105";
             this.button105.ShowImage = true;
-            this.button105.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button105_Click);
+            this.button105.Click += button105_Click;
             // 
             // button106
             // 
@@ -3266,7 +3343,7 @@
             this.button106.Label = "移除分节";
             this.button106.Name = "button106";
             this.button106.ShowImage = true;
-            this.button106.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button106_Click);
+            this.button106.Click += button106_Click;
             // 
             // separator14
             // 
@@ -3280,7 +3357,7 @@
             this.button87.ScreenTip = "对象锁定";
             this.button87.ShowImage = true;
             this.button87.SuperTip = "为全文档所有对象进行锁定，禁止移动位置。";
-            this.button87.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button87_Click);
+            this.button87.Click += button87_Click;
             // 
             // button88
             // 
@@ -3288,7 +3365,7 @@
             this.button88.Label = "对象解锁";
             this.button88.Name = "button88";
             this.button88.ShowImage = true;
-            this.button88.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button88_Click);
+            this.button88.Click += button88_Click;
             // 
             // button92
             // 
@@ -3298,477 +3375,403 @@
             this.button92.ScreenTip = "规整名称";
             this.button92.ShowImage = true;
             this.button92.SuperTip = "快速对所选对象进行命名";
-            this.button92.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button92_Click);
+            this.button92.Click += button92_Click;
+            // 
+            // tab2
+            // 
+            this.tab2.Groups.Add(this.group6);
+            this.tab2.Label = "实验室";
+            this.tab2.Name = "tab2";
+            // 
+            // group6
+            // 
+            this.group6.Items.Add(this.button171);
+            this.group6.Label = "AI助手";
+            this.group6.Name = "group6";
             // 
             // button171
             // 
             this.button171.Label = "AI实验室";
             this.button171.Name = "button171";
-            this.button171.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button171_Click);
-            // 
-            // separator55
-            // 
-            this.separator55.Name = "separator55";
-            // 
-            // button241
-            // 
-            this.button241.Label = "高度统一";
-            this.button241.Name = "button241";
-            this.button241.ShowImage = true;
-            this.button241.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button241_Click);
-            // 
-            // button242
-            // 
-            this.button242.Label = "宽度统一";
-            this.button242.Name = "button242";
-            this.button242.ShowImage = true;
-            this.button242.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button242_Click);
-            // 
-            // button243
-            // 
-            this.button243.Label = "尺寸镜像";
-            this.button243.Name = "button243";
-            this.button243.ShowImage = true;
-            this.button243.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button243_Click);
-            // 
-            // button244
-            // 
-            this.button244.Label = "格式镜像";
-            this.button244.Name = "button244";
-            this.button244.ShowImage = true;
-            this.button244.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button244_Click);
-            // 
-            // button245
-            // 
-            this.button245.Label = "位置镜像";
-            this.button245.Name = "button245";
-            this.button245.ShowImage = true;
-            this.button245.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button245_Click);
-            // 
-            // button246
-            // 
-            this.button246.Label = "角度镜像";
-            this.button246.Name = "button246";
-            this.button246.ShowImage = true;
-            this.button246.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button246_Click);
-            // 
-            // button247
-            // 
-            this.button247.Label = "文本格式";
-            this.button247.Name = "button247";
-            this.button247.ShowImage = true;
-            this.button247.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button247_Click);
-            // 
-            // button248
-            // 
-            this.button248.Label = "动画效果";
-            this.button248.Name = "button248";
-            this.button248.ShowImage = true;
-            this.button248.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.button248_Click);
+            this.button171.Click += button171_Click;
             // 
             // MyRibbon
             // 
-            this.Name = "MyRibbon";
-            this.RibbonType = "Microsoft.PowerPoint.Presentation";
             this.Tabs.Add(this.tab1);
             this.Tabs.Add(this.tab2);
-            this.Load += new Microsoft.Office.Tools.Ribbon.RibbonUIEventHandler(this.Ribbon1_Load);
-            this.tab1.ResumeLayout(false);
-            this.tab1.PerformLayout();
-            this.group1.ResumeLayout(false);
-            this.group1.PerformLayout();
-            this.group2.ResumeLayout(false);
-            this.group2.PerformLayout();
-            this.group3.ResumeLayout(false);
-            this.group3.PerformLayout();
-            this.buttonGroup1.ResumeLayout(false);
-            this.buttonGroup1.PerformLayout();
-            this.buttonGroup3.ResumeLayout(false);
-            this.buttonGroup3.PerformLayout();
-            this.buttonGroup2.ResumeLayout(false);
-            this.buttonGroup2.PerformLayout();
-            this.group4.ResumeLayout(false);
-            this.group4.PerformLayout();
-            this.group5.ResumeLayout(false);
-            this.group5.PerformLayout();
-            this.tab2.ResumeLayout(false);
-            this.tab2.PerformLayout();
-            this.group6.ResumeLayout(false);
-            this.group6.PerformLayout();
-            this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        internal Microsoft.Office.Tools.Ribbon.RibbonTab tab1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group4;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group5;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button4;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button6;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button13;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button16;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button17;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button18;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button19;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button20;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button21;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button22;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button23;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button24;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button25;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button26;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button28;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button30;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button29;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button34;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button31;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button32;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button33;
+        internal RibbonNode tab1;
+        internal RibbonNode group1;
+        internal RibbonNode group2;
+        internal RibbonNode group3;
+        internal RibbonNode group4;
+        internal RibbonNode group5;
+        internal RibbonNode button3;
+        internal RibbonNode button4;
+        internal RibbonNode menu1;
+        internal RibbonNode button6;
+        internal RibbonNode button1;
+        internal RibbonNode menu2;
+        internal RibbonNode button13;
+        internal RibbonNode splitButton1;
+        internal RibbonNode splitButton2;
+        internal RibbonNode button16;
+        internal RibbonNode button17;
+        internal RibbonNode separator1;
+        internal RibbonNode button18;
+        internal RibbonNode button19;
+        internal RibbonNode button20;
+        internal RibbonNode splitButton3;
+        internal RibbonNode button21;
+        internal RibbonNode button22;
+        internal RibbonNode button23;
+        internal RibbonNode separator2;
+        internal RibbonNode button24;
+        internal RibbonNode button25;
+        internal RibbonNode button26;
+        internal RibbonNode button28;
+        internal RibbonNode button30;
+        internal RibbonNode button29;
+        internal RibbonNode button34;
+        internal RibbonNode separator3;
+        internal RibbonNode button31;
+        internal RibbonNode button32;
+        internal RibbonNode button33;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button35;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button36;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button37;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator4;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu4;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button38;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button39;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator5;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button40;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button41;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button42;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator6;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button43;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button44;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button45;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button46;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu5;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu6;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator7;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button47;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button48;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button49;
-        internal Microsoft.Office.Tools.Ribbon.RibbonCheckBox checkBox1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button54;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton4;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button50;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button51;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button57;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button58;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator8;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button59;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button60;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator9;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button61;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button62;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu7;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button27;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button63;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button64;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button65;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator10;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button66;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button67;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button68;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu8;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button69;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton5;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button70;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button71;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button72;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button73;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button74;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton6;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button75;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu9;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button76;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button77;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button90;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button89;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu10;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button78;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button79;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button80;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button86;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button82;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator11;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button85;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator13;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button84;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator12;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button83;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu11;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button81;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator14;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button87;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button88;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button92;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator15;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button5;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button93;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button94;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button96;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button97;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton7;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button12;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator16;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button99;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator17;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button95;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button100;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button101;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator18;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button102;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button103;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button104;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button105;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button106;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button115;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator19;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button116;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator20;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button117;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button118;
-        internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton toggleButton4;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button108;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button109;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator21;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button110;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button111;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator22;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator23;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button112;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator24;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button113;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button119;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button120;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button121;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button122;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button123;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator25;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button8;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button9;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton8;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button10;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button11;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button52;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button125;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator26;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button126;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button128;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button129;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button130;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button131;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton9;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton10;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton11;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button98;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button133;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button134;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button135;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button136;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator28;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button137;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button139;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button148;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button149;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button150;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator29;
-        internal Microsoft.Office.Tools.Ribbon.RibbonCheckBox checkBox2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator30;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button107;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button151;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator31;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button152;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button53;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton12;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu13;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu14;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu15;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu16;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu17;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator33;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu18;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu19;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button127;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button132;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button56;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button159;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button160;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button161;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button162;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button163;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button164;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button165;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button166;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button167;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button168;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button169;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button170;
-        public Microsoft.Office.Tools.Ribbon.RibbonTab tab2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group6;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button171;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button172;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button158;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator34;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button173;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button174;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator35;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator27;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton13;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button91;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button176;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator36;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator37;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button177;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button178;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button179;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button180;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator38;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator39;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button181;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button182;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button183;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button184;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button185;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button186;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button187;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button188;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button189;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button190;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button192;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button191;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button193;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button194;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button195;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu12;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button197;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button196;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button198;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button199;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button200;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button201;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button202;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button203;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu menu21;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button204;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button205;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button206;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button7;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator40;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button138;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button207;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button208;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button211;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button212;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button213;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button214;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button55;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button114;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button140;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button142;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button141;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator32;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button143;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button144;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button145;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator41;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button146;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button147;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator42;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton to_slide;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton to_shape;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator43;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button155;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button156;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton14;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button14;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button153;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button154;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button157;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator46;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator45;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button215;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button216;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator44;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button217;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button218;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button219;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator47;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton15;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button220;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton16;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton17;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton19;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton20;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButtonGroup buttonGroup1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button175;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button209;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button210;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButtonGroup buttonGroup3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button222;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button223;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button224;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButtonGroup buttonGroup2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator48;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator49;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button226;
-        internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton toggleButton1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button228;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button15;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button124;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button227;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button229;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator50;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton splitButton18;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button221;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button225;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button230;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button231;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button232;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button233;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button234;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator51;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator52;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button235;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button236;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator54;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button237;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator53;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button238;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button239;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button240;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator55;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button243;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button241;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button242;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button244;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button245;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button246;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button247;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button248;
+        internal RibbonNode menu3;
+        internal RibbonNode button35;
+        internal RibbonNode button36;
+        internal RibbonNode button37;
+        internal RibbonNode separator4;
+        internal RibbonNode menu4;
+        internal RibbonNode button38;
+        internal RibbonNode button39;
+        internal RibbonNode separator5;
+        internal RibbonNode button40;
+        internal RibbonNode button41;
+        internal RibbonNode button42;
+        internal RibbonNode separator6;
+        internal RibbonNode button43;
+        internal RibbonNode button44;
+        internal RibbonNode button45;
+        internal RibbonNode button46;
+        internal RibbonNode menu5;
+        internal RibbonNode menu6;
+        internal RibbonNode separator7;
+        internal RibbonNode button47;
+        internal RibbonNode button48;
+        internal RibbonNode button49;
+        internal RibbonNode checkBox1;
+        internal RibbonNode button54;
+        internal RibbonNode splitButton4;
+        internal RibbonNode button50;
+        internal RibbonNode button51;
+        internal RibbonNode button57;
+        internal RibbonNode button58;
+        internal RibbonNode separator8;
+        internal RibbonNode button59;
+        internal RibbonNode button60;
+        internal RibbonNode separator9;
+        internal RibbonNode button61;
+        internal RibbonNode button62;
+        internal RibbonNode menu7;
+        internal RibbonNode button27;
+        internal RibbonNode button63;
+        internal RibbonNode button64;
+        internal RibbonNode button65;
+        internal RibbonNode separator10;
+        internal RibbonNode button66;
+        internal RibbonNode button67;
+        internal RibbonNode button68;
+        internal RibbonNode menu8;
+        internal RibbonNode button69;
+        internal RibbonNode splitButton5;
+        internal RibbonNode button70;
+        internal RibbonNode button71;
+        internal RibbonNode button72;
+        internal RibbonNode button73;
+        internal RibbonNode button74;
+        internal RibbonNode splitButton6;
+        internal RibbonNode button75;
+        internal RibbonNode menu9;
+        internal RibbonNode button76;
+        internal RibbonNode button77;
+        internal RibbonNode button90;
+        internal RibbonNode button89;
+        internal RibbonNode menu10;
+        internal RibbonNode button78;
+        internal RibbonNode button79;
+        internal RibbonNode button80;
+        internal RibbonNode button86;
+        internal RibbonNode button82;
+        internal RibbonNode separator11;
+        internal RibbonNode button85;
+        internal RibbonNode separator13;
+        internal RibbonNode button84;
+        internal RibbonNode separator12;
+        internal RibbonNode button83;
+        internal RibbonNode menu11;
+        internal RibbonNode button81;
+        internal RibbonNode separator14;
+        internal RibbonNode button87;
+        internal RibbonNode button88;
+        internal RibbonNode button92;
+        internal RibbonNode separator15;
+        internal RibbonNode button5;
+        internal RibbonNode button93;
+        internal RibbonNode button94;
+        internal RibbonNode button96;
+        internal RibbonNode button97;
+        internal RibbonNode splitButton7;
+        internal RibbonNode button12;
+        internal RibbonNode separator16;
+        internal RibbonNode button99;
+        internal RibbonNode separator17;
+        internal RibbonNode button95;
+        internal RibbonNode button100;
+        internal RibbonNode button101;
+        internal RibbonNode separator18;
+        internal RibbonNode button102;
+        internal RibbonNode button103;
+        internal RibbonNode button104;
+        internal RibbonNode button105;
+        internal RibbonNode button106;
+        internal RibbonNode button115;
+        internal RibbonNode separator19;
+        internal RibbonNode button116;
+        internal RibbonNode separator20;
+        internal RibbonNode button117;
+        internal RibbonNode button118;
+        internal RibbonNode toggleButton4;
+        internal RibbonNode button108;
+        internal RibbonNode button109;
+        internal RibbonNode separator21;
+        internal RibbonNode button110;
+        internal RibbonNode button111;
+        internal RibbonNode separator22;
+        internal RibbonNode separator23;
+        internal RibbonNode button112;
+        internal RibbonNode separator24;
+        internal RibbonNode button113;
+        internal RibbonNode button119;
+        internal RibbonNode button120;
+        internal RibbonNode button121;
+        internal RibbonNode button122;
+        internal RibbonNode button123;
+        internal RibbonNode separator25;
+        internal RibbonNode button8;
+        internal RibbonNode button9;
+        internal RibbonNode splitButton8;
+        internal RibbonNode button10;
+        internal RibbonNode button11;
+        internal RibbonNode button52;
+        internal RibbonNode button125;
+        internal RibbonNode separator26;
+        internal RibbonNode button126;
+        internal RibbonNode button128;
+        internal RibbonNode button129;
+        internal RibbonNode button130;
+        internal RibbonNode button131;
+        internal RibbonNode splitButton9;
+        internal RibbonNode splitButton10;
+        internal RibbonNode splitButton11;
+        internal RibbonNode button98;
+        internal RibbonNode button133;
+        internal RibbonNode button134;
+        internal RibbonNode button135;
+        internal RibbonNode button136;
+        internal RibbonNode separator28;
+        internal RibbonNode button137;
+        internal RibbonNode button139;
+        internal RibbonNode button148;
+        internal RibbonNode button149;
+        internal RibbonNode button150;
+        internal RibbonNode separator29;
+        internal RibbonNode checkBox2;
+        internal RibbonNode separator30;
+        internal RibbonNode button107;
+        internal RibbonNode button151;
+        internal RibbonNode separator31;
+        internal RibbonNode button152;
+        internal RibbonNode button53;
+        internal RibbonNode splitButton12;
+        internal RibbonNode menu13;
+        internal RibbonNode menu14;
+        internal RibbonNode menu15;
+        internal RibbonNode menu16;
+        internal RibbonNode menu17;
+        internal RibbonNode separator33;
+        internal RibbonNode menu18;
+        internal RibbonNode menu19;
+        internal RibbonNode button127;
+        internal RibbonNode button132;
+        internal RibbonNode button56;
+        internal RibbonNode button159;
+        internal RibbonNode button160;
+        internal RibbonNode button161;
+        internal RibbonNode button162;
+        internal RibbonNode button163;
+        internal RibbonNode button164;
+        internal RibbonNode button165;
+        internal RibbonNode button166;
+        internal RibbonNode button167;
+        internal RibbonNode button168;
+        internal RibbonNode button169;
+        internal RibbonNode button170;
+        public RibbonNode tab2;
+        internal RibbonNode group6;
+        internal RibbonNode button171;
+        internal RibbonNode button172;
+        internal RibbonNode button158;
+        internal RibbonNode separator34;
+        internal RibbonNode button173;
+        internal RibbonNode button174;
+        internal RibbonNode separator35;
+        internal RibbonNode separator27;
+        internal RibbonNode splitButton13;
+        internal RibbonNode button91;
+        internal RibbonNode button176;
+        internal RibbonNode separator36;
+        internal RibbonNode separator37;
+        internal RibbonNode button177;
+        internal RibbonNode button178;
+        internal RibbonNode button179;
+        internal RibbonNode button180;
+        internal RibbonNode separator38;
+        internal RibbonNode separator39;
+        internal RibbonNode button181;
+        internal RibbonNode button182;
+        internal RibbonNode button183;
+        internal RibbonNode button184;
+        internal RibbonNode button185;
+        internal RibbonNode button186;
+        internal RibbonNode button187;
+        internal RibbonNode button188;
+        internal RibbonNode button189;
+        internal RibbonNode button190;
+        internal RibbonNode button192;
+        internal RibbonNode button191;
+        internal RibbonNode button193;
+        internal RibbonNode button194;
+        internal RibbonNode button195;
+        internal RibbonNode menu12;
+        internal RibbonNode button197;
+        internal RibbonNode button196;
+        internal RibbonNode button198;
+        internal RibbonNode button199;
+        internal RibbonNode button200;
+        internal RibbonNode button201;
+        internal RibbonNode button202;
+        internal RibbonNode button203;
+        internal RibbonNode menu21;
+        internal RibbonNode button204;
+        internal RibbonNode button205;
+        internal RibbonNode button206;
+        internal RibbonNode button7;
+        internal RibbonNode separator40;
+        internal RibbonNode button138;
+        internal RibbonNode button207;
+        internal RibbonNode button208;
+        internal RibbonNode button211;
+        internal RibbonNode button212;
+        internal RibbonNode button213;
+        internal RibbonNode button214;
+        internal RibbonNode button55;
+        internal RibbonNode button114;
+        internal RibbonNode button140;
+        internal RibbonNode button142;
+        internal RibbonNode button141;
+        internal RibbonNode separator32;
+        internal RibbonNode button143;
+        internal RibbonNode button144;
+        internal RibbonNode button145;
+        internal RibbonNode separator41;
+        internal RibbonNode button146;
+        internal RibbonNode button147;
+        internal RibbonNode separator42;
+        internal RibbonNode to_slide;
+        internal RibbonNode to_shape;
+        internal RibbonNode separator43;
+        internal RibbonNode button155;
+        internal RibbonNode button156;
+        internal RibbonNode splitButton14;
+        internal RibbonNode button14;
+        internal RibbonNode button153;
+        internal RibbonNode button154;
+        internal RibbonNode button157;
+        internal RibbonNode separator46;
+        internal RibbonNode separator45;
+        internal RibbonNode button215;
+        internal RibbonNode button216;
+        internal RibbonNode separator44;
+        internal RibbonNode button217;
+        internal RibbonNode button218;
+        internal RibbonNode button219;
+        internal RibbonNode separator47;
+        internal RibbonNode splitButton15;
+        internal RibbonNode button220;
+        internal RibbonNode splitButton16;
+        internal RibbonNode splitButton17;
+        internal RibbonNode splitButton19;
+        internal RibbonNode splitButton20;
+        internal RibbonNode buttonGroup1;
+        internal RibbonNode button175;
+        internal RibbonNode button209;
+        internal RibbonNode button210;
+        internal RibbonNode buttonGroup3;
+        internal RibbonNode button222;
+        internal RibbonNode button223;
+        internal RibbonNode button224;
+        internal RibbonNode buttonGroup2;
+        internal RibbonNode separator48;
+        internal RibbonNode separator49;
+        internal RibbonNode button226;
+        internal RibbonNode toggleButton1;
+        internal RibbonNode button228;
+        internal RibbonNode button15;
+        internal RibbonNode button124;
+        internal RibbonNode button227;
+        internal RibbonNode button229;
+        internal RibbonNode separator50;
+        internal RibbonNode splitButton18;
+        internal RibbonNode button2;
+        internal RibbonNode button221;
+        internal RibbonNode button225;
+        internal RibbonNode button230;
+        internal RibbonNode button231;
+        internal RibbonNode button232;
+        internal RibbonNode button233;
+        internal RibbonNode button234;
+        internal RibbonNode separator51;
+        internal RibbonNode separator52;
+        internal RibbonNode button235;
+        internal RibbonNode button236;
+        internal RibbonNode separator54;
+        internal RibbonNode button237;
+        internal RibbonNode separator53;
+        internal RibbonNode button238;
+        internal RibbonNode button239;
+        internal RibbonNode button240;
+        internal RibbonNode separator55;
+        internal RibbonNode button243;
+        internal RibbonNode button241;
+        internal RibbonNode button242;
+        internal RibbonNode button244;
+        internal RibbonNode button245;
+        internal RibbonNode button246;
+        internal RibbonNode button247;
+        internal RibbonNode button248;
+        internal RibbonNode button249;
+        internal RibbonNode button250;
+        internal RibbonNode button251;
+        internal RibbonNode button252;
+        internal RibbonNode button253;
+        internal RibbonNode button254;
+        internal RibbonNode button255;
         }
 
-    partial class ThisRibbonCollection
-    {
-        internal MyRibbon Ribbon1
-        {
-            get { return this.GetRibbon<MyRibbon>(); }
-        }
-    }
 }

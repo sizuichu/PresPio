@@ -329,7 +329,16 @@ namespace PresPio
                 var dataObject = new System.Windows.Forms.DataObject();
                 foreach (var format in formatData)
                     {
-                    dataObject.SetData(format.Key, format.Value);
+                    if (format.Key.StartsWith("idesk:text:", StringComparison.Ordinal))
+                        dataObject.SetData(format.Key.Substring(11), System.Text.Encoding.UTF8.GetString(format.Value));
+                    else if (format.Key.StartsWith("idesk:png:", StringComparison.Ordinal))
+                        {
+                        using var stream = new MemoryStream(format.Value);
+                        using var image = System.Drawing.Image.FromStream(stream);
+                        dataObject.SetData(format.Key.Substring(10), new System.Drawing.Bitmap(image));
+                        }
+                    else
+                        dataObject.SetData(format.Key, new MemoryStream(format.Value));
                     }
 
                 // 设置剪贴板
@@ -590,14 +599,15 @@ namespace PresPio
                             {
                             formatData[format] = bytes;
                             }
-                        else if (data != null)
+                        else if (data is string text)
                             {
-                            using (var memStream = new MemoryStream())
-                                {
-                                var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-                                formatter.Serialize(memStream, data);
-                                formatData[format] = memStream.ToArray();
-                                }
+                            formatData["idesk:text:" + format] = System.Text.Encoding.UTF8.GetBytes(text);
+                            }
+                        else if (data is System.Drawing.Image image)
+                            {
+                            using var stream = new MemoryStream();
+                            image.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                            formatData["idesk:png:" + format] = stream.ToArray();
                             }
                         }
                     catch (Exception)

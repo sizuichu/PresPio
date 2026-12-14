@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -13,7 +13,7 @@ using System.Windows.Forms;
 using HandyControl.Controls;
 using Microsoft.Office.Core;
 using Microsoft.Office.Interop.PowerPoint;
-using Microsoft.Office.Tools.Ribbon;
+
 using PresPio.Properties;
 using static PresPio.ThisAddIn;
 using Color = System.Drawing.Color;
@@ -31,9 +31,9 @@ namespace PresPio
         {
         public PowerPoint.Application app; //加载PPT项目
 
-        private void Ribbon1_Load(object sender, RibbonUIEventArgs e)
+        private void Ribbon1_Load(object sender, EventArgs e)
             {
-            new App().InitializeComponent(); //加载WPF
+            if (System.Windows.Application.Current == null) new App().InitializeComponent(); //加载WPF
 
             app = Globals.ThisAddIn.Application;//初始化项目
 
@@ -60,23 +60,23 @@ namespace PresPio
             }
 
         //以下为事件
-        private void button2_Click(object sender, RibbonControlEventArgs e)
+        private void button2_Click(object sender, EventArgs e)
             {
             Wpf_Colortheif wpf_Colortheif = new Wpf_Colortheif();
             wpf_Colortheif.Show();
             }
 
-        private void button3_Click(object sender, RibbonControlEventArgs e)
+        private void button3_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("ThemeColorsCreateNew");//新建配色方案
             }
 
-        private void button4_Click(object sender, RibbonControlEventArgs e)
+        private void button4_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("ThemeFontsCreateNew");//新建字体方案
             }
 
-        private void button5_Click(object sender, RibbonControlEventArgs e)
+        private void button5_Click(object sender, EventArgs e)
             {
             MyFunction F = new MyFunction();
             Selection sel = app.ActiveWindow.Selection;
@@ -84,19 +84,19 @@ namespace PresPio
             sel.ShapeRange.Fill.Transparency = 0.5f;
             }
 
-        private void button6_Click(object sender, RibbonControlEventArgs e)
+        private void button6_Click(object sender, EventArgs e)
             {
             string Location = AppDomain.CurrentDomain.BaseDirectory; //获取插件安装位置
             System.Diagnostics.Process.Start("Explorer.exe", Location); //打开安装位置
             }
 
-        private void button1_Click(object sender, RibbonControlEventArgs e)
+        private void button1_Click(object sender, EventArgs e)
             {
             Wpf_About wpf_About = new Wpf_About();
             wpf_About.ShowDialog();
             }
 
-        private void button8_Click(object sender, RibbonControlEventArgs e)
+        private void button8_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -183,7 +183,7 @@ namespace PresPio
                 }
             }
 
-        private void button9_Click(object sender, RibbonControlEventArgs e)
+        private void button9_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -224,7 +224,7 @@ namespace PresPio
                 }
             }
 
-        private void button10_Click(object sender, RibbonControlEventArgs e)
+        private void button10_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -262,7 +262,7 @@ namespace PresPio
                 }
             }
 
-        private void button11_Click(object sender, RibbonControlEventArgs e)
+        private void button11_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -288,11 +288,11 @@ namespace PresPio
                 }
             }
 
-        private void button12_Click(object sender, RibbonControlEventArgs e)
+        private void button12_Click(object sender, EventArgs e)
             {
             }
 
-        private void button13_Click(object sender, RibbonControlEventArgs e)
+        private void button13_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -325,28 +325,28 @@ namespace PresPio
                 }
             }
 
-        private void button14_Click(object sender, RibbonControlEventArgs e)
+        private void button14_Click(object sender, EventArgs e)
             {
             }
 
-        private void splitButton1_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton1_Click(object sender, EventArgs e)
             {
             Wpf_Publish wpf_Publish = new Wpf_Publish();
             wpf_Publish.ShowDialog();
             }
 
-        public static Microsoft.Office.Tools.CustomTaskPane taskPane;
+        public static Pane taskPane;
 
-        private void button15_Click(object sender, RibbonControlEventArgs e)
+        private void button15_Click(object sender, EventArgs e)
             {
             }
 
-        private void splitButton2_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton2_Click(object sender, EventArgs e)
             {
             button16_Click(sender, e);
             }
 
-        private void button16_Click(object sender, RibbonControlEventArgs e)
+        private void button16_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -398,7 +398,7 @@ namespace PresPio
                 }
             }
 
-        private void button17_Click(object sender, RibbonControlEventArgs e)
+        private void button17_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -442,7 +442,7 @@ namespace PresPio
                 }
             }
 
-        private void button18_Click(object sender, RibbonControlEventArgs e)
+        private void button18_Click(object sender, EventArgs e)
             {
             var sel = app.ActiveWindow.Selection;
             var slide = app.ActiveWindow.View.Slide;
@@ -512,7 +512,7 @@ namespace PresPio
                 }
             }
 
-        private void button19_Click(object sender, RibbonControlEventArgs e)
+        private void button19_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -577,7 +577,7 @@ namespace PresPio
                 }
             }
 
-        private void button20_Click(object sender, RibbonControlEventArgs e)
+        private void button20_Click(object sender, EventArgs e)
             {
             Selection selection = Globals.ThisAddIn.Application.ActiveWindow.Selection;
             if (selection.Type == PpSelectionType.ppSelectionNone)
@@ -683,7 +683,7 @@ namespace PresPio
                 }
             }
 
-        private void splitButton3_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton3_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -786,7 +786,7 @@ namespace PresPio
                 }
             }
 
-        private void button23_Click(object sender, RibbonControlEventArgs e)
+        private void button23_Click(object sender, EventArgs e)
             {
             Slides slides = Globals.ThisAddIn.Application.ActivePresentation.Slides;
             Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
@@ -820,7 +820,7 @@ namespace PresPio
                 }
             }
 
-        private void button24_Click(object sender, RibbonControlEventArgs e)
+        private void button24_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -833,7 +833,7 @@ namespace PresPio
             Growl.SuccessGlobal("版式补全成功");
             }
 
-        private void button25_Click(object sender, RibbonControlEventArgs e)
+        private void button25_Click(object sender, EventArgs e)
             {
             PowerPoint.Master slideMaster = app.ActivePresentation.SlideMaster;
             PowerPoint.CustomLayouts customLayouts = slideMaster?.CustomLayouts;
@@ -880,7 +880,7 @@ namespace PresPio
                 }
             }
 
-        private void button21_Click(object sender, RibbonControlEventArgs e)
+        private void button21_Click(object sender, EventArgs e)
             {
             try
                 {
@@ -898,7 +898,7 @@ namespace PresPio
                 }
             }
 
-        private void button22_Click(object sender, RibbonControlEventArgs e)
+        private void button22_Click(object sender, EventArgs e)
             {
             try
                 {
@@ -925,7 +925,7 @@ namespace PresPio
                 }
             }
 
-        private void button26_Click(object sender, RibbonControlEventArgs e)
+        private void button26_Click(object sender, EventArgs e)
             {
             try
                 {
@@ -938,11 +938,11 @@ namespace PresPio
                 }
             }
 
-        private void button27_Click(object sender, RibbonControlEventArgs e)
+        private void button27_Click(object sender, EventArgs e)
             {
             }
 
-        private void button29_Click(object sender, RibbonControlEventArgs e)
+        private void button29_Click(object sender, EventArgs e)
             {
             saveFileDialog1.Filter = "PPT文件（*.pot)|*.pot";
             //设置默认文件类型显示顺序（可以不设置）
@@ -961,12 +961,12 @@ namespace PresPio
                 }
             }
 
-        private void button28_Click(object sender, RibbonControlEventArgs e)
+        private void button28_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("FileSaveAsPdfOrXps");//导出PDF
             }
 
-        private void button30_Click(object sender, RibbonControlEventArgs e)
+        private void button30_Click(object sender, EventArgs e)
             {
             saveFileDialog1.Filter = "图片文件（*.bmp)|*.bmp";
             //设置默认文件类型显示顺序（可以不设置）
@@ -985,22 +985,22 @@ namespace PresPio
                 }
             }
 
-        private void button34_Click(object sender, RibbonControlEventArgs e)
+        private void button34_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("FileSaveAsOtherFormats");
             }
 
-        private void button31_Click(object sender, RibbonControlEventArgs e)
+        private void button31_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("FileDocumentInspect");
             }
 
-        private void button32_Click(object sender, RibbonControlEventArgs e)
+        private void button32_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("FileCompatibilityCheckerPowerPoint");
             }
 
-        private void button33_Click(object sender, RibbonControlEventArgs e)
+        private void button33_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("CreateHandoutsInWord");
             }
@@ -1018,7 +1018,7 @@ namespace PresPio
             eff2.Exit = MsoTriState.msoTrue;//退出效果
             }
 
-        private void button35_Click(object sender, RibbonControlEventArgs e)
+        private void button35_Click(object sender, EventArgs e)
             {
             // 获取当前视图中的幻灯片
             Slide slide = app.ActiveWindow.View.Slide;
@@ -1046,7 +1046,7 @@ namespace PresPio
             addTips(shp1, shp2, MsoAnimEffect.msoAnimEffectAppear);
             }
 
-        private void button36_Click(object sender, RibbonControlEventArgs e)
+        private void button36_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             Selection sel = app.ActiveWindow.Selection;
@@ -1071,7 +1071,7 @@ namespace PresPio
                 }
             }
 
-        private void button37_Click(object sender, RibbonControlEventArgs e)
+        private void button37_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             Selection sel = app.ActiveWindow.Selection;
@@ -1100,7 +1100,7 @@ namespace PresPio
                 }
             }
 
-        private void button38_Click(object sender, RibbonControlEventArgs e)
+        private void button38_Click(object sender, EventArgs e)
             {
             Selection selection = this.app.ActiveWindow.Selection;
             if (selection.Type != PpSelectionType.ppSelectionShapes)
@@ -1158,7 +1158,7 @@ namespace PresPio
             shape.Top = 0f;
             }
 
-        private void button39_Click(object sender, RibbonControlEventArgs e)
+        private void button39_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             float w = pre.PageSetup.SlideWidth;
@@ -1177,7 +1177,7 @@ namespace PresPio
                 }
             }
 
-        private void button40_Click(object sender, RibbonControlEventArgs e)
+        private void button40_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             try
@@ -1191,7 +1191,7 @@ namespace PresPio
                 }
             }
 
-        private void button41_Click(object sender, RibbonControlEventArgs e)
+        private void button41_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             try
@@ -1205,7 +1205,7 @@ namespace PresPio
                 }
             }
 
-        private void button42_Click(object sender, RibbonControlEventArgs e)
+        private void button42_Click(object sender, EventArgs e)
             {
             // 获取当前活动的演示文稿和幻灯片
             Presentation pre = app.ActivePresentation;
@@ -1241,7 +1241,7 @@ namespace PresPio
                 }
             }
 
-        private void button43_Click(object sender, RibbonControlEventArgs e)
+        private void button43_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             try
@@ -1255,7 +1255,7 @@ namespace PresPio
                 }
             }
 
-        private void button44_Click(object sender, RibbonControlEventArgs e)
+        private void button44_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             try
@@ -1269,7 +1269,7 @@ namespace PresPio
                 }
             }
 
-        private void button45_Click(object sender, RibbonControlEventArgs e)
+        private void button45_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             try
@@ -1283,7 +1283,7 @@ namespace PresPio
                 }
             }
 
-        private void button46_Click(object sender, RibbonControlEventArgs e)
+        private void button46_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             try
@@ -1297,7 +1297,7 @@ namespace PresPio
                 }
             }
 
-        private void button47_Click(object sender, RibbonControlEventArgs e)
+        private void button47_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionNone || sel.ShapeRange.Count <= 1)
@@ -1376,7 +1376,7 @@ namespace PresPio
                 }
             }
 
-        private void button48_Click(object sender, RibbonControlEventArgs e)
+        private void button48_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -1443,7 +1443,7 @@ namespace PresPio
                 }
             }
 
-        private void button49_Click(object sender, RibbonControlEventArgs e)
+        private void button49_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PowerPoint.PpSelectionType.ppSelectionShapes || sel.ShapeRange.Count < 2)
@@ -1507,17 +1507,17 @@ namespace PresPio
                 }
             }
 
-        private void checkBox1_Click(object sender, RibbonControlEventArgs e)
+        private void checkBox1_Click(object sender, EventArgs e)
             {
             Properties.Settings.Default.Replace = checkBox1.Checked;
             Properties.Settings.Default.Save();
             }
 
-        private void toggleButton1_Click(object sender, RibbonControlEventArgs e)
+        private void toggleButton1_Click(object sender, EventArgs e)
             {
             }
 
-        private void toggleButton3_Click(object sender, RibbonControlEventArgs e)
+        private void toggleButton3_Click(object sender, EventArgs e)
             {
             }
 
@@ -1540,7 +1540,7 @@ namespace PresPio
                 }
             }
 
-        private void button54_Click(object sender, RibbonControlEventArgs e)
+        private void button54_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             DelShpe("色块");
@@ -1573,21 +1573,21 @@ namespace PresPio
 
         #region
 
-        private void button55_Click(object sender, RibbonControlEventArgs e)
+        private void button55_Click(object sender, EventArgs e)
             {
             }
 
         #endregion
 
-        private void button52_Click(object sender, RibbonControlEventArgs e)
+        private void button52_Click(object sender, EventArgs e)
             {
             }
 
-        private void button51_Click(object sender, RibbonControlEventArgs e)
+        private void button51_Click(object sender, EventArgs e)
             {
             }
 
-        private void button60_Click(object sender, RibbonControlEventArgs e)
+        private void button60_Click(object sender, EventArgs e)
             {
             try
                 {
@@ -1623,7 +1623,7 @@ namespace PresPio
                 }
             }
 
-        private void button57_Click(object sender, RibbonControlEventArgs e)
+        private void button57_Click(object sender, EventArgs e)
             {
             YouDao youdao = new YouDao();
             Selection sel = app.ActiveWindow.Selection;
@@ -1668,7 +1668,7 @@ namespace PresPio
                 }
             }
 
-        private void button58_Click(object sender, RibbonControlEventArgs e)
+        private void button58_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Shape oShp;
@@ -1715,7 +1715,7 @@ namespace PresPio
                 }
             }
 
-        private void button69_Click(object sender, RibbonControlEventArgs e)
+        private void button69_Click(object sender, EventArgs e)
             {
             // 创建 Wpf_superGuide 对象实例
             Wpf_superGuide wpf_SuperGuide = new Wpf_superGuide();
@@ -1723,7 +1723,7 @@ namespace PresPio
             wpf_SuperGuide.Show();
             }
 
-        private void button70_Click(object sender, RibbonControlEventArgs e)
+        private void button70_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide myDocument = app.ActiveWindow.View.Slide;
@@ -1757,7 +1757,7 @@ namespace PresPio
                 }
             }
 
-        private void splitButton5_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton5_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
 
@@ -1786,15 +1786,15 @@ namespace PresPio
                 }
             }
 
-        private void button53_Click(object sender, RibbonControlEventArgs e)
+        private void button53_Click(object sender, EventArgs e)
             {
             }
 
-        private void comboBox1_TextChanged(object sender, RibbonControlEventArgs e)
+        private void comboBox1_TextChanged(object sender, EventArgs e)
             {
             }
 
-        private void button71_Click(object sender, RibbonControlEventArgs e)
+        private void button71_Click(object sender, EventArgs e)
             {
             //Form_iTheme iTheme = null;
             //if (iTheme == null || iTheme.IsDisposed)
@@ -1807,13 +1807,13 @@ namespace PresPio
             //    }
             }
 
-        private void splitButton4_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton4_Click(object sender, EventArgs e)
             {
             Wpf_crossPage wpf_CrossPage = new Wpf_crossPage();
             wpf_CrossPage.Show();
             }
 
-        private void button72_Click(object sender, RibbonControlEventArgs e)
+        private void button72_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -1844,7 +1844,7 @@ namespace PresPio
                 }
             }
 
-        private void button73_Click(object sender, RibbonControlEventArgs e)
+        private void button73_Click(object sender, EventArgs e)
             {
             Presentation pre = app.ActivePresentation;
             Selection sel = app.ActiveWindow.Selection;
@@ -1874,7 +1874,7 @@ namespace PresPio
                 }
             }
 
-        private void button74_Click(object sender, RibbonControlEventArgs e)
+        private void button74_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             string apath = Properties.Settings.Default.Temp_Path;
@@ -1936,11 +1936,11 @@ namespace PresPio
                 }
             }
 
-        private void button90_Click(object sender, RibbonControlEventArgs e)
+        private void button90_Click(object sender, EventArgs e)
             {
             }
 
-        private void splitButton6_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton6_Click(object sender, EventArgs e)
             {
             MsoAutoShapeType msoAutoShapeType = Properties.Settings.Default.Shape_Style;
             Color shpColor = Properties.Settings.Default.Shape_Color;
@@ -2024,7 +2024,7 @@ namespace PresPio
             shape.Select();
             }
 
-        private void button75_Click(object sender, RibbonControlEventArgs e)
+        private void button75_Click(object sender, EventArgs e)
             {
             PowerPoint.Application app = Globals.ThisAddIn.Application;
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
@@ -2043,7 +2043,7 @@ namespace PresPio
             //rectangle.Line.ForeColor.RGB = System.Drawing.Color.FromArgb(0, 0, 0).ToArgb();
             }
 
-        private void button81_Click(object sender, RibbonControlEventArgs e)
+        private void button81_Click(object sender, EventArgs e)
             {
             DeleCG();
             Slide slide = app.ActiveWindow.View.Slide;
@@ -2077,13 +2077,13 @@ namespace PresPio
                 }
             }
 
-        private void button5_Click_1(object sender, RibbonControlEventArgs e)
+        private void button5_Click_1(object sender, EventArgs e)
             {
             DeleCG();
             Growl.SuccessGlobal("取消定位成功！");
             }
 
-        private void button92_Click(object sender, RibbonControlEventArgs e)
+        private void button92_Click(object sender, EventArgs e)
             {
             PresPio.Public_Wpf.Wpf_UnitName wpf_UnitName = new PresPio.Public_Wpf.Wpf_UnitName();
             wpf_UnitName.Show();
@@ -2296,7 +2296,7 @@ namespace PresPio
                 }
             }
 
-        private void button80_Click(object sender, RibbonControlEventArgs e)
+        private void button80_Click(object sender, EventArgs e)
             {
             Selection sel = this.app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -2338,7 +2338,7 @@ namespace PresPio
             Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
             }
 
-        private void button79_Click(object sender, RibbonControlEventArgs e)
+        private void button79_Click(object sender, EventArgs e)
             {
             var sel = app.ActiveWindow.Selection;
 
@@ -2370,7 +2370,7 @@ namespace PresPio
                 }
             }
 
-        private void button94_Click(object sender, RibbonControlEventArgs e)
+        private void button94_Click(object sender, EventArgs e)
             {
             if (Control.ModifierKeys.HasFlag(Keys.Control))
                 {
@@ -2406,7 +2406,7 @@ namespace PresPio
                 }
             }
 
-        private void button84_Click(object sender, RibbonControlEventArgs e)
+        private void button84_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Presentation pre = app.ActiveWindow.Presentation;
@@ -2430,7 +2430,7 @@ namespace PresPio
                 }
             }
 
-        private void button93_Click(object sender, RibbonControlEventArgs e)
+        private void button93_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             int i = app.ActivePresentation.Guides.Count;
@@ -2463,16 +2463,16 @@ namespace PresPio
                 }
             }
 
-        private void button95_Click(object sender, RibbonControlEventArgs e)
+        private void button95_Click(object sender, EventArgs e)
             {
             }
 
-        private void group4_DialogLauncherClick(object sender, RibbonControlEventArgs e)
+        private void group4_DialogLauncherClick(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("SelectionPane");//调用选择窗格
             }
 
-        private void button87_Click(object sender, RibbonControlEventArgs e)
+        private void button87_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             int count = slide.Shapes.Count;
@@ -2500,7 +2500,7 @@ namespace PresPio
             Growl.SuccessGlobal("全文对象已锁定！");
             }
 
-        private void button88_Click(object sender, RibbonControlEventArgs e)
+        private void button88_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             int count = slide.Shapes.Count;
@@ -2513,7 +2513,7 @@ namespace PresPio
             Growl.SuccessGlobal("当页对象已解锁！");
             }
 
-        private void button96_Click(object sender, RibbonControlEventArgs e)
+        private void button96_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             if ((System.Windows.Forms.Control.ModifierKeys & Keys.Control) == Keys.Control)  //判断Ctrl键
@@ -2544,7 +2544,7 @@ namespace PresPio
                 }
             }
 
-        private void button97_Click(object sender, RibbonControlEventArgs e)
+        private void button97_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
 
@@ -2567,13 +2567,13 @@ namespace PresPio
                 }
             }
 
-        private void splitButton7_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton7_Click(object sender, EventArgs e)
             {
             PresPio.Public_Wpf.Wpf_PhotoGallery wpf_PhotoGallery = new PresPio.Public_Wpf.Wpf_PhotoGallery();
             wpf_PhotoGallery.Show();
             }
 
-        private void button12_Click_1(object sender, RibbonControlEventArgs e)
+        private void button12_Click_1(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
 
@@ -2595,7 +2595,7 @@ namespace PresPio
                 }
             }
 
-        private void gallery1_ButtonClick(object sender, RibbonControlEventArgs e)
+        private void gallery1_ButtonClick(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
 
@@ -2617,7 +2617,7 @@ namespace PresPio
                 }
             }
 
-        private void button99_Click(object sender, RibbonControlEventArgs e)
+        private void button99_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PpSelectionType.ppSelectionNone)
@@ -2631,70 +2631,70 @@ namespace PresPio
                 }
             }
 
-        private void button78_Click(object sender, RibbonControlEventArgs e)
+        private void button78_Click(object sender, EventArgs e)
             {
             Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
             }
 
-        private void button95_Click_1(object sender, RibbonControlEventArgs e)
+        private void button95_Click_1(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("AddHorizontalGuide");
             }
 
-        private void button100_Click(object sender, RibbonControlEventArgs e)
+        private void button100_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("AddVerticalGuide");
             }
 
-        private void button101_Click(object sender, RibbonControlEventArgs e)
+        private void button101_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("GridSettings");
             }
 
-        private void button102_Click(object sender, RibbonControlEventArgs e)
+        private void button102_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("SectionAdd");
             }
 
-        private void button103_Click(object sender, RibbonControlEventArgs e)
+        private void button103_Click(object sender, EventArgs e)
             {
             Growl.WarningGlobal("此功能要在存在节的文档中使用哦！");
             app.CommandBars.ExecuteMso("SectionCollapseAll");
             }
 
-        private void button104_Click(object sender, RibbonControlEventArgs e)
+        private void button104_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("SectionExpandAll");
             Growl.SuccessGlobal("所有分节已展开！");
             }
 
-        private void button105_Click(object sender, RibbonControlEventArgs e)
+        private void button105_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("SectionMergeWithPrevious");
             Growl.SuccessGlobal("当前分节已移除！");
             }
 
-        private void button106_Click(object sender, RibbonControlEventArgs e)
+        private void button106_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("SectionRemoveAll");
             Growl.SuccessGlobal("所有分节已移除！");
             }
 
-        private void button107_Click(object sender, RibbonControlEventArgs e)
+        private void button107_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("LockObject");
 
             Growl.SuccessGlobal("对象已锁定！");
             }
 
-        private void button108_Click(object sender, RibbonControlEventArgs e)
+        private void button108_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("UnlockObject");
 
             Growl.SuccessGlobal("对象已解锁！");
             }
 
-        private void button76_Click(object sender, RibbonControlEventArgs e)
+        private void button76_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PpSelectionType.ppSelectionShapes && sel.ShapeRange.Count > 0)
@@ -2746,7 +2746,7 @@ namespace PresPio
                 }
             }
 
-        private void button109_Click(object sender, RibbonControlEventArgs e)
+        private void button109_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PpSelectionType.ppSelectionSlides)
@@ -2775,7 +2775,7 @@ namespace PresPio
                 }
             }
 
-        private void button110_Click(object sender, RibbonControlEventArgs e)
+        private void button110_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide myDocument = app.ActiveWindow.View.Slide;
@@ -2792,17 +2792,17 @@ namespace PresPio
                 }
             }
 
-        private void button111_Click(object sender, RibbonControlEventArgs e)
+        private void button111_Click(object sender, EventArgs e)
             {
             Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsGroup");//组合
             }
 
-        private void button112_Click(object sender, RibbonControlEventArgs e)
+        private void button112_Click(object sender, EventArgs e)
             {
             Globals.ThisAddIn.Application.CommandBars.ExecuteMso("ObjectsUngroup");//组合
             }
 
-        private void button85_Click(object sender, RibbonControlEventArgs e)
+        private void button85_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -2885,7 +2885,7 @@ namespace PresPio
                 }
             }
 
-        private void button115_Click(object sender, RibbonControlEventArgs e)
+        private void button115_Click(object sender, EventArgs e)
             {
             app = Globals.ThisAddIn.Application;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -2911,7 +2911,7 @@ namespace PresPio
                 }
             }
 
-        private void button116_Click(object sender, RibbonControlEventArgs e)
+        private void button116_Click(object sender, EventArgs e)
             {
             Selection sel = this.app.ActiveWindow.Selection;
 
@@ -2944,7 +2944,7 @@ namespace PresPio
                 }
             }
 
-        private void button117_Click(object sender, RibbonControlEventArgs e)
+        private void button117_Click(object sender, EventArgs e)
             {
             var sel = app.ActiveWindow.Selection;
             var slide = app.ActiveWindow.View.Slide;
@@ -2993,7 +2993,7 @@ namespace PresPio
                 }
             }
 
-        private void button118_Click(object sender, RibbonControlEventArgs e)
+        private void button118_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -3051,7 +3051,7 @@ namespace PresPio
                 }
             }
 
-        private void toggleButton4_Click(object sender, RibbonControlEventArgs e)
+        private void toggleButton4_Click(object sender, EventArgs e)
             {
             //自适应窗格剪切板
             #region
@@ -3087,7 +3087,7 @@ namespace PresPio
 
         private void taskpane4_VisibleChanged(object sender, EventArgs e)//回调用户窗体事件
             {
-            MyRibbon ribbon = Globals.Ribbons.GetRibbon<MyRibbon>();//获得功能区
+            MyRibbon ribbon = Globals.Ribbons.Ribbon1;//获得功能区
             if (TaskPaneShared.taskPane.Visible)
                 {
                 ribbon.toggleButton4.Checked = true;
@@ -3121,7 +3121,7 @@ namespace PresPio
                 }
             }
 
-        private void group5_DialogLauncherClick(object sender, RibbonControlEventArgs e)
+        private void group5_DialogLauncherClick(object sender, EventArgs e)
             {
             //Wpf_Tools wpf_Tools = new Wpf_Tools();
             //wpf_Tools.Show();
@@ -3129,11 +3129,11 @@ namespace PresPio
             //ribbon.group5.Visible = false;
             }
 
-        private void button119_Click(object sender, RibbonControlEventArgs e)
+        private void button119_Click(object sender, EventArgs e)
             {
             }
 
-        private void button108_Click_1(object sender, RibbonControlEventArgs e)
+        private void button108_Click_1(object sender, EventArgs e)
             {
             app = Globals.ThisAddIn.Application;
             Selection sel = app.ActiveWindow.Selection;
@@ -3157,7 +3157,7 @@ namespace PresPio
                 }
             }
 
-        private void button89_Click(object sender, RibbonControlEventArgs e)
+        private void button89_Click(object sender, EventArgs e)
             {
             Presentation presentation = app.ActivePresentation;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -3195,11 +3195,11 @@ namespace PresPio
                 }
             }
 
-        private void button7_Click(object sender, RibbonControlEventArgs e)
+        private void button7_Click(object sender, EventArgs e)
             {
             }
 
-        private void button109_Click_1(object sender, RibbonControlEventArgs e)
+        private void button109_Click_1(object sender, EventArgs e)
             {
             Wpf_shapeCohesion wpf_ShapeCohesion = new Wpf_shapeCohesion();
             wpf_ShapeCohesion.Show();
@@ -3217,7 +3217,7 @@ namespace PresPio
             return result;
             }
 
-        private void button110_Click_1(object sender, RibbonControlEventArgs e)
+        private void button110_Click_1(object sender, EventArgs e)
             {
             Wpf_ShpStyle wpf_ShpStyle = new Wpf_ShpStyle();
             wpf_ShpStyle.Show();
@@ -3225,7 +3225,7 @@ namespace PresPio
             //ShpStyle.ShowDialog();
             }
 
-        private void button111_Click_1(object sender, RibbonControlEventArgs e)
+        private void button111_Click_1(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -3271,15 +3271,15 @@ namespace PresPio
                 }
             }
 
-        private void button98_Click(object sender, RibbonControlEventArgs e)
+        private void button98_Click(object sender, EventArgs e)
             {
             }
 
-        private void button59_Click(object sender, RibbonControlEventArgs e)
+        private void button59_Click(object sender, EventArgs e)
             {
-            Selection sel = app.ActiveWindow.Selection;
+                      Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
-            List<string> shps = new List<string> { };
+            List<string> shps = new List<string>();
             MyFunction F = new MyFunction();
             if (sel.Type != PpSelectionType.ppSelectionShapes)
                 {
@@ -3287,20 +3287,30 @@ namespace PresPio
                 }
             else
                 {
-                int count = sel.ShapeRange.Count;
-                for (int i = 0 ; i < count ; count--)
+                foreach (PowerPoint.Shape shp in sel.ShapeRange) // 使用foreach遍历更安全
                     {
-                    PowerPoint.Shape shp = sel.ShapeRange[count];//选择的图形
-                    float oldTop = shp.Top;
-                    float oldLeft = shp.Left;
-                    float oldWidth = shp.Width;
-                    float oldHeight = shp.Height;
-                    float ceNTop = oldTop + oldHeight;
-                    float ceNLeft = oldLeft + oldWidth;
-                    //添加角标
-                    PowerPoint.Shape newShp = slide.Shapes.AddShape(MsoAutoShapeType.msoShapeOval, ceNLeft - oldHeight / 4, ceNTop - oldHeight / 4, oldHeight / 2, oldHeight / 2);
+                    float shapeRight = shp.Left + shp.Width;
+                    float shapeBottom = shp.Top + shp.Height;
+
+                    // 计算角标大小（取原形状宽高的1/6，最小4px）
+                    float badgeSize = Math.Max(Math.Min(shp.Width, shp.Height) / 6, 4);
+
+                    // 计算位置（右下角偏移5%）
+                    float badgeLeft = shapeRight - badgeSize + (shp.Width );
+                    float badgeTop = shapeBottom - badgeSize + (shp.Height);
+
+                    PowerPoint.Shape newShp = slide.Shapes.AddShape(
+                        MsoAutoShapeType.msoShapeOval,
+                        badgeLeft,
+                        badgeTop,
+                        badgeSize,
+                        badgeSize
+                    );
+
+                    // 样式设置
                     newShp.ZOrder(MsoZOrderCmd.msoSendToBack);
                     newShp.Line.Visible = MsoTriState.msoFalse;
+                    newShp.Fill.ForeColor.RGB = F.RGB2Int(255, 0, 0); // 红色角标
                     shps.Add(newShp.Name);
                     }
                 }
@@ -3308,15 +3318,15 @@ namespace PresPio
             slide.Shapes.Range(shps.ToArray()).Select(MsoTriState.msoTrue);
             }
 
-        private void button98_Click_1(object sender, RibbonControlEventArgs e)
+        private void button98_Click_1(object sender, EventArgs e)
             {
             }
 
-        private void button98_Click_2(object sender, RibbonControlEventArgs e)
+        private void button98_Click_2(object sender, EventArgs e)
             {
             }
 
-        private void button112_Click_1(object sender, RibbonControlEventArgs e)
+        private void button112_Click_1(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PpSelectionType.ppSelectionShapes)
@@ -3332,7 +3342,7 @@ namespace PresPio
                 }
             }
 
-        private void button113_Click(object sender, RibbonControlEventArgs e)
+        private void button113_Click(object sender, EventArgs e)
             {
             try
                 {
@@ -3356,7 +3366,7 @@ namespace PresPio
                 }
             }
 
-        private void button62_Click(object sender, RibbonControlEventArgs e)
+        private void button62_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -3389,11 +3399,11 @@ namespace PresPio
             slide.Shapes.Range(shps.ToArray()).Select(MsoTriState.msoTrue);
             }
 
-        private void button114_Click(object sender, RibbonControlEventArgs e)
+        private void button114_Click(object sender, EventArgs e)
             {
             }
 
-        private void button119_Click_1(object sender, RibbonControlEventArgs e)
+        private void button119_Click_1(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             if (sel.Type == PpSelectionType.ppSelectionShapes && sel.ShapeRange.Count > 0)
@@ -3427,7 +3437,7 @@ namespace PresPio
                 }
             }
 
-        private void button77_Click(object sender, RibbonControlEventArgs e)
+        private void button77_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -3459,7 +3469,7 @@ namespace PresPio
                 }
             }
 
-        private void button120_Click(object sender, RibbonControlEventArgs e)
+        private void button120_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -3503,7 +3513,7 @@ namespace PresPio
                 }
             }
 
-        private void button121_Click(object sender, RibbonControlEventArgs e)
+        private void button121_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -3610,7 +3620,7 @@ namespace PresPio
                 }
             }
 
-        private void button122_Click(object sender, RibbonControlEventArgs e)
+        private void button122_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -3665,7 +3675,7 @@ namespace PresPio
                 }
             }
 
-        private void button123_Click(object sender, RibbonControlEventArgs e)
+        private void button123_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -3691,19 +3701,19 @@ namespace PresPio
                 }
             }
 
-        private void button50_Click(object sender, RibbonControlEventArgs e)
+        private void button50_Click(object sender, EventArgs e)
             {
             Wpf_crossPage wpf_CrossPage = new Wpf_crossPage();
             wpf_CrossPage.Show();
             }
 
-        private void button8_Click_1(object sender, RibbonControlEventArgs e)
+        private void button8_Click_1(object sender, EventArgs e)
             {
             Globals.ThisAddIn.Application.CommandBars.ExecuteMso("MSPPTInsertTableofContents");//插入缩放
             }
 
         //发光质感功能开始
-        private void button9_Click_1(object sender, RibbonControlEventArgs e)
+        private void button9_Click_1(object sender, EventArgs e)
             {
             MyFunction F = new MyFunction();
             Selection selection = this.app.ActiveWindow.Selection;
@@ -3733,7 +3743,7 @@ namespace PresPio
                 }
             }
 
-        private void splitButton8_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton8_Click(object sender, EventArgs e)
             {
             MyFunction F = new MyFunction();
             Selection selection = this.app.ActiveWindow.Selection;
@@ -3877,7 +3887,7 @@ namespace PresPio
                 }
             }
 
-        private void button10_Click_1(object sender, RibbonControlEventArgs e)
+        private void button10_Click_1(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             double num2 = Properties.Settings.Default.ShodwTra;
@@ -3942,13 +3952,13 @@ namespace PresPio
                 }
             }
 
-        private void button86_Click(object sender, RibbonControlEventArgs e)
+        private void button86_Click(object sender, EventArgs e)
             {
             Wpf_ImageExport wpf_ImageExport = new Wpf_ImageExport();
             wpf_ImageExport.Show();
             }
 
-        private void button52_Click_1(object sender, RibbonControlEventArgs e)
+        private void button52_Click_1(object sender, EventArgs e)
             {
             DelShpe("随机色块");
             Selection sel = app.ActiveWindow.Selection;
@@ -3997,11 +4007,11 @@ namespace PresPio
                 }
             }
 
-        private void button124_Click(object sender, RibbonControlEventArgs e)
+        private void button124_Click(object sender, EventArgs e)
             {
             }
 
-        private void button125_Click(object sender, RibbonControlEventArgs e)
+        private void button125_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
 
@@ -4033,7 +4043,7 @@ namespace PresPio
                 }
             }
 
-        private void button27_Click_1(object sender, RibbonControlEventArgs e)
+        private void button27_Click_1(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -4076,7 +4086,7 @@ namespace PresPio
                 }
             }
 
-        private void button63_Click(object sender, RibbonControlEventArgs e)
+        private void button63_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -4119,7 +4129,7 @@ namespace PresPio
                 }
             }
 
-        private void button64_Click(object sender, RibbonControlEventArgs e)
+        private void button64_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -4162,7 +4172,7 @@ namespace PresPio
                 }
             }
 
-        private void button65_Click(object sender, RibbonControlEventArgs e)
+        private void button65_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -4198,7 +4208,7 @@ namespace PresPio
                 }
             }
 
-        private void button126_Click(object sender, RibbonControlEventArgs e)
+        private void button126_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -4244,7 +4254,7 @@ namespace PresPio
                 }
             }
 
-        private void button128_Click(object sender, RibbonControlEventArgs e)
+        private void button128_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             if (sel.Type != PowerPoint.PpSelectionType.ppSelectionShapes)
@@ -4280,19 +4290,19 @@ namespace PresPio
                 }
             }
 
-        private void button129_Click(object sender, RibbonControlEventArgs e)
+        private void button129_Click(object sender, EventArgs e)
             {
             Wpf_Mockup wpf_Mockup = new Wpf_Mockup();
             wpf_Mockup.Show();
             }
 
-        private void button130_Click(object sender, RibbonControlEventArgs e)
+        private void button130_Click(object sender, EventArgs e)
             {
             Wpf_InfoDelete wpf_InfoDelete = new Wpf_InfoDelete();
             wpf_InfoDelete.ShowDialog();
             }
 
-        private void button131_Click(object sender, RibbonControlEventArgs e)
+        private void button131_Click(object sender, EventArgs e)
             {
             saveFileDialog1.Filter = "PPT文件（*.PPTX)|*.PPTX";
             //设置默认文件类型显示顺序（可以不设置）
@@ -4314,11 +4324,11 @@ namespace PresPio
                 }
             }
 
-        private void button133_Click(object sender, RibbonControlEventArgs e)
+        private void button133_Click(object sender, EventArgs e)
             {
             }
 
-        private void group3_DialogLauncherClick(object sender, RibbonControlEventArgs e)
+        private void group3_DialogLauncherClick(object sender, EventArgs e)
             {
             ////独立窗口
             //Wpf_Clipboard wpf_Clipboard = new Wpf_Clipboard();
@@ -4357,7 +4367,7 @@ namespace PresPio
                 }
             }
 
-        private void splitButton9_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton9_Click(object sender, EventArgs e)
             {
             //Form_Dialog form_Dialog = new Form_Dialog();
             //double value = Settings.Default.Pa_Spaced;
@@ -4376,32 +4386,32 @@ namespace PresPio
             //}
             }
 
-        private void button133_Click_1(object sender, RibbonControlEventArgs e)
+        private void button133_Click_1(object sender, EventArgs e)
             {
             Paragraph((float)1.2);
             }
 
-        private void button98_Click_3(object sender, RibbonControlEventArgs e)
+        private void button98_Click_3(object sender, EventArgs e)
             {
             Paragraph((float)1);
             }
 
-        private void button134_Click(object sender, RibbonControlEventArgs e)
+        private void button134_Click(object sender, EventArgs e)
             {
             Paragraph((float)1.3);
             }
 
-        private void button135_Click(object sender, RibbonControlEventArgs e)
+        private void button135_Click(object sender, EventArgs e)
             {
             Paragraph((float)1.5);
             }
 
-        private void button136_Click(object sender, RibbonControlEventArgs e)
+        private void button136_Click(object sender, EventArgs e)
             {
             Paragraph((float)2);
             }
 
-        private void button137_Click(object sender, RibbonControlEventArgs e)
+        private void button137_Click(object sender, EventArgs e)
             {
             //Form_Dialog form_Dialog = new Form_Dialog();
             //double value = Settings.Default.Pa_Spaced;
@@ -4413,11 +4423,11 @@ namespace PresPio
             //}
             }
 
-        private void button138_Click(object sender, RibbonControlEventArgs e)
+        private void button138_Click(object sender, EventArgs e)
             {
             }
 
-        private void splitButton10_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton10_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             if (checkBox2.Checked)
@@ -4492,7 +4502,7 @@ namespace PresPio
                 }
             }
 
-        private void splitButton11_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton11_Click(object sender, EventArgs e)
             {
             try
                 {
@@ -4526,7 +4536,7 @@ namespace PresPio
                 }
             }
 
-        private void button139_Click(object sender, RibbonControlEventArgs e)
+        private void button139_Click(object sender, EventArgs e)
             {
             // 自定义Clamp方法
             int Clamp(int value, int min, int max)
@@ -4601,7 +4611,7 @@ namespace PresPio
             shape1.TextFrame.TextRange.Text = "已定稿";
             }
 
-        private void button140_Click(object sender, RibbonControlEventArgs e)
+        private void button140_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -4622,7 +4632,7 @@ namespace PresPio
                 }
             }
 
-        private void button141_Click(object sender, RibbonControlEventArgs e)
+        private void button141_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -4643,7 +4653,7 @@ namespace PresPio
                 }
             }
 
-        private void button114_Click_1(object sender, RibbonControlEventArgs e)
+        private void button114_Click_1(object sender, EventArgs e)
             {
             try
                 {
@@ -4656,7 +4666,7 @@ namespace PresPio
                 }
             }
 
-        public void button142_Click(object sender, RibbonControlEventArgs e)
+        public void button142_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection selection = app.ActiveWindow.Selection;
             PowerPoint.Presentation presentation = app.ActivePresentation;
@@ -4685,7 +4695,7 @@ namespace PresPio
                 }
             }
 
-        private void button143_Click(object sender, RibbonControlEventArgs e)
+        private void button143_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection selection = app.ActiveWindow.Selection;
             PowerPoint.Presentation presentation = app.ActivePresentation;
@@ -4714,7 +4724,7 @@ namespace PresPio
                 }
             }
 
-        private void button146_Click(object sender, RibbonControlEventArgs e)
+        private void button146_Click(object sender, EventArgs e)
             {
             Selection selection = app.ActiveWindow.Selection;
             Presentation pre = app.ActivePresentation;
@@ -4739,7 +4749,7 @@ namespace PresPio
                 }
             }
 
-        private void button144_Click(object sender, RibbonControlEventArgs e)
+        private void button144_Click(object sender, EventArgs e)
             {
             }
 
@@ -4766,7 +4776,7 @@ namespace PresPio
             );
             }
 
-        private void button145_Click(object sender, RibbonControlEventArgs e)
+        private void button145_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection selection = app.ActiveWindow.Selection;
             PowerPoint.ShapeRange shapeRange = selection.ShapeRange;
@@ -4804,12 +4814,12 @@ namespace PresPio
             System.Windows.Clipboard.Clear();
             }
 
-        private void button147_Click(object sender, RibbonControlEventArgs e)
+        private void button147_Click(object sender, EventArgs e)
             {
             app.CommandBars.ExecuteMso("AutoShapeInsert");
             }
 
-        private void button66_Click(object sender, RibbonControlEventArgs e)
+        private void button66_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             PowerPoint.Selection selection = app.ActiveWindow.Selection;
@@ -4843,7 +4853,7 @@ namespace PresPio
                 }
             }
 
-        private void button67_Click(object sender, RibbonControlEventArgs e)
+        private void button67_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             Selection selection = app.ActiveWindow.Selection;
@@ -4877,7 +4887,7 @@ namespace PresPio
                 }
             }
 
-        private void button68_Click(object sender, RibbonControlEventArgs e)
+        private void button68_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             Selection selection = app.ActiveWindow.Selection;
@@ -4911,7 +4921,7 @@ namespace PresPio
                 }
             }
 
-        private void checkBox2_Click(object sender, RibbonControlEventArgs e)
+        private void checkBox2_Click(object sender, EventArgs e)
             {
             Settings.Default.TextBoxAuto = checkBox2.Checked;
             Settings.Default.Save();
@@ -4925,7 +4935,7 @@ namespace PresPio
                 }
             }
 
-        private void button148_Click(object sender, RibbonControlEventArgs e)
+        private void button148_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             Selection sel = app.ActiveWindow.Selection;
@@ -4955,7 +4965,7 @@ namespace PresPio
                 }
             }
 
-        private void button149_Click(object sender, RibbonControlEventArgs e)
+        private void button149_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             int count = slide.Shapes.Count;
@@ -4979,7 +4989,7 @@ namespace PresPio
                 }
             }
 
-        private void button150_Click(object sender, RibbonControlEventArgs e)
+        private void button150_Click(object sender, EventArgs e)
             {
             Slide slide = app.ActiveWindow.View.Slide;
             Presentation pre = app.ActivePresentation;
@@ -5006,13 +5016,13 @@ namespace PresPio
             Growl.WarningGlobal(Text);
             }
 
-        private void button107_Click_1(object sender, RibbonControlEventArgs e)
+        private void button107_Click_1(object sender, EventArgs e)
             {
             Wpf_UniPa wpf_UniPa = new Wpf_UniPa();
             wpf_UniPa.Show();
             }
 
-        private void button151_Click(object sender, RibbonControlEventArgs e)
+        private void button151_Click(object sender, EventArgs e)
             {
             string svgData = System.Windows.Forms.Clipboard.GetText();
             if (!svgData.Contains("<svg"))
@@ -5047,14 +5057,14 @@ namespace PresPio
                 }
             }
 
-        private void button152_Click(object sender, RibbonControlEventArgs e)
+        private void button152_Click(object sender, EventArgs e)
             {
             PowerPoint.Application app = Globals.ThisAddIn.Application;
             PowerPoint.Slide slide = app.ActiveWindow.Selection.SlideRange[1];
             PowerPoint.Shape selectedShape = app.ActiveWindow.Selection.ShapeRange[1];
             List<PowerPoint.Shape> surroundingShapes = new List<PowerPoint.Shape>();
 
-            // Get all shapes around the selected shape
+            // 获取选定形状周围的所有形状
             foreach (PowerPoint.Shape shape in slide.Shapes)
                 {
                 if (shape.Id != selectedShape.Id && IsShapeAroundSelected(selectedShape, shape))
@@ -5062,11 +5072,21 @@ namespace PresPio
                     surroundingShapes.Add(shape);
                     }
                 }
-            PowerPoint.Shape groupShape = slide.Shapes.Range(new Object[] { selectedShape.Name }.Concat(surroundingShapes.Select(x => x.Name)).ToArray()).Group();
-            groupShape.Select();
+
+            // 检查是否有任何周围形状
+            if (surroundingShapes.Count > 0)
+                {
+                // 将选定形状和周围形状组合成一个组
+                PowerPoint.Shape groupShape = slide.Shapes.Range(new Object[] { selectedShape.Name }.Concat(surroundingShapes.Select(x => x.Name)).ToArray()).Group();
+                groupShape.Select();
+                }
+            else
+                {
+                Growl.WarningGlobal("未找到任何周围形状。");
+                }
             }
 
-        private void button53_Click_1(object sender, RibbonControlEventArgs e)
+        private void button53_Click_1(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             if (sel.ShapeRange.Count == 1)
@@ -5096,7 +5116,7 @@ namespace PresPio
                 }
             }
 
-        private void button61_Click(object sender, RibbonControlEventArgs e)
+        private void button61_Click(object sender, EventArgs e)
             {
             Selection sel = app.ActiveWindow.Selection;
             Slide slide = app.ActiveWindow.View.Slide;
@@ -5129,11 +5149,11 @@ namespace PresPio
             slide.Shapes.Range(shps.ToArray()).Select(MsoTriState.msoTrue);
             }
 
-        private void splitButton12_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton12_Click(object sender, EventArgs e)
             {
             }
 
-        private void button147_Click_1(object sender, RibbonControlEventArgs e)
+        private void button147_Click_1(object sender, EventArgs e)
             {
             // 获取选择的形状
             var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
@@ -5158,7 +5178,7 @@ namespace PresPio
                 }
             }
 
-        private void button153_Click(object sender, RibbonControlEventArgs e)
+        private void button153_Click(object sender, EventArgs e)
             {
             // 获取选择的形状
             var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
@@ -5183,7 +5203,7 @@ namespace PresPio
                 }
             }
 
-        private void button154_Click(object sender, RibbonControlEventArgs e)
+        private void button154_Click(object sender, EventArgs e)
             {       // 获取选择的形状
             var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
 
@@ -5207,7 +5227,7 @@ namespace PresPio
                 }
             }
 
-        private void button156_Click(object sender, RibbonControlEventArgs e)
+        private void button156_Click(object sender, EventArgs e)
             {
             // 获取选择的形状
             var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
@@ -5232,7 +5252,7 @@ namespace PresPio
                 }
             }
 
-        private void button155_Click(object sender, RibbonControlEventArgs e)
+        private void button155_Click(object sender, EventArgs e)
             {
             // 获取选择的形状
             var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
@@ -5257,7 +5277,7 @@ namespace PresPio
                 }
             }
 
-        private void button157_Click(object sender, RibbonControlEventArgs e)
+        private void button157_Click(object sender, EventArgs e)
             {
             // 获取选定的形状
             var selectedShapes = Globals.ThisAddIn.Application.ActiveWindow.Selection.ShapeRange;
@@ -5321,7 +5341,7 @@ namespace PresPio
             return shapes;
             }
 
-        private void button127_Click(object sender, RibbonControlEventArgs e)
+        private void button127_Click(object sender, EventArgs e)
             {
             PowerPoint.Application pptApp = Globals.ThisAddIn.Application;
             PowerPoint.Selection sel = pptApp.ActiveWindow.Selection;
@@ -5349,7 +5369,7 @@ namespace PresPio
                 }
             }
 
-        private void button132_Click(object sender, RibbonControlEventArgs e)
+        private void button132_Click(object sender, EventArgs e)
             {
             // 获取选定的形状
             Selection selection = app.ActiveWindow.Selection;
@@ -5408,67 +5428,67 @@ namespace PresPio
             Growl.Warning("没有可用的网络连接");
             }
 
-        private void button56_Click(object sender, RibbonControlEventArgs e)
+        private void button56_Click(object sender, EventArgs e)
             {
             Gotoweb("https://unsplash.com/");
             }
 
-        private void button159_Click(object sender, RibbonControlEventArgs e)
+        private void button159_Click(object sender, EventArgs e)
             {
             Gotoweb("https://pixabay.com/zh/");
             }
 
-        private void button161_Click(object sender, RibbonControlEventArgs e)
+        private void button161_Click(object sender, EventArgs e)
             {
             Gotoweb("https://www.hippopx.com/zh");
             }
 
-        private void button162_Click(object sender, RibbonControlEventArgs e)
+        private void button162_Click(object sender, EventArgs e)
             {
             Gotoweb("https://toppng.com/");
             }
 
-        private void button163_Click(object sender, RibbonControlEventArgs e)
+        private void button163_Click(object sender, EventArgs e)
             {
             Gotoweb("http://www.51yuansu.com/");
             }
 
-        private void button164_Click(object sender, RibbonControlEventArgs e)
+        private void button164_Click(object sender, EventArgs e)
             {
             Gotoweb("http://pngimg.com/");
             }
 
-        private void button165_Click(object sender, RibbonControlEventArgs e)
+        private void button165_Click(object sender, EventArgs e)
             {
             Gotoweb("https://www.3dicons.com/");
             }
 
-        private void button166_Click(object sender, RibbonControlEventArgs e)
+        private void button166_Click(object sender, EventArgs e)
             {
             Gotoweb("https://picular.co/");
             }
 
-        private void button167_Click(object sender, RibbonControlEventArgs e)
+        private void button167_Click(object sender, EventArgs e)
             {
             Gotoweb("https://www.grabient.com/");
             }
 
-        private void button168_Click(object sender, RibbonControlEventArgs e)
+        private void button168_Click(object sender, EventArgs e)
             {
             Gotoweb("http://www.colorlisa.com/");
             }
 
-        private void button169_Click(object sender, RibbonControlEventArgs e)
+        private void button169_Click(object sender, EventArgs e)
             {
             Gotoweb("https://paletton.com/");
             }
 
-        private void button170_Click(object sender, RibbonControlEventArgs e)
+        private void button170_Click(object sender, EventArgs e)
             {
             Gotoweb("https://www.fonts.net.cn/");
             }
 
-        private void button171_Click(object sender, RibbonControlEventArgs e)
+        private void button171_Click(object sender, EventArgs e)
             {
             Growl.WarningGlobal("AI功能更新中");
             }
@@ -5496,7 +5516,7 @@ namespace PresPio
                 }
             }
 
-        private void button172_Click(object sender, RibbonControlEventArgs e)
+        private void button172_Click(object sender, EventArgs e)
             {
             var selection = Globals.ThisAddIn.Application.ActiveWindow.Selection;
             var slide = app.ActiveWindow.View.Slide;
@@ -5524,7 +5544,7 @@ namespace PresPio
                 }
             }
 
-        private void button158_Click(object sender, RibbonControlEventArgs e)
+        private void button158_Click(object sender, EventArgs e)
             {
             Presentation presentation = app.ActivePresentation;
             string WithoutExtension = System.IO.Path.GetFileNameWithoutExtension(presentation.Name);
@@ -5566,7 +5586,7 @@ namespace PresPio
                 }
             }
 
-        private void button173_Click(object sender, RibbonControlEventArgs e)
+        private void button173_Click(object sender, EventArgs e)
             {
             //OpenFileDialog openFileDialog = new OpenFileDialog();
             //openFileDialog.Filter = "PPT文件 (*.ppt*;*.ppa*;*.pps*)|*.ppt*;*.ppa*;*.pps*|所有文件 (*.*)|*.*";
@@ -5590,7 +5610,7 @@ namespace PresPio
             //    }
             }
 
-        private void button174_Click(object sender, RibbonControlEventArgs e)
+        private void button174_Click(object sender, EventArgs e)
             {
             var sel = app.ActiveWindow.Selection;
             var slide = app.ActiveWindow.View.Slide;
@@ -5662,11 +5682,11 @@ namespace PresPio
                 }
             }
 
-        private void button175_Click(object sender, RibbonControlEventArgs e)
+        private void button175_Click(object sender, EventArgs e)
             {
             }
 
-        private void splitButton13_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton13_Click(object sender, EventArgs e)
             {
             Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
             var app = Globals.ThisAddIn.Application;
@@ -5788,7 +5808,7 @@ namespace PresPio
                 }
             }
 
-        private void button91_Click(object sender, RibbonControlEventArgs e)
+        private void button91_Click(object sender, EventArgs e)
             {
             // 获取当前活动窗口的幻灯片
             Slide slide = Globals.ThisAddIn.Application.ActiveWindow.View.Slide;
@@ -5844,7 +5864,7 @@ namespace PresPio
                 }
             }
 
-        private void button176_Click(object sender, RibbonControlEventArgs e)
+        private void button176_Click(object sender, EventArgs e)
             {
             PowerPoint.CustomLayouts cLayouts = app.ActivePresentation.SlideMaster.CustomLayouts;
             int deletedCount = 0;
@@ -5868,7 +5888,7 @@ namespace PresPio
             Growl.Success($"已删除 {deletedCount} 张未使用版式", "温馨提示");
             }
 
-        private void button177_Click(object sender, RibbonControlEventArgs e)
+        private void button177_Click(object sender, EventArgs e)
             {
             PowerPoint.Presentation presentation = Globals.ThisAddIn.Application.ActivePresentation;
             PowerPoint.Slides slides = presentation.Slides;
@@ -5898,17 +5918,17 @@ namespace PresPio
             Growl.Success(message, "删除结果");
             }
 
-        private void button178_Click(object sender, RibbonControlEventArgs e)
+        private void button178_Click(object sender, EventArgs e)
             {
             }
 
-        private void button179_Click(object sender, RibbonControlEventArgs e)
+        private void button179_Click(object sender, EventArgs e)
             {
             Presentation pre = this.app.ActivePresentation;//定义幻灯片对象
             pre.RemoveDocumentInformation(PpRemoveDocInfoType.ppRDIAll);//删除演示文档信息
             }
 
-        private void button180_Click(object sender, RibbonControlEventArgs e)
+        private void button180_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -5943,52 +5963,52 @@ namespace PresPio
                 }
             }
 
-        private void button181_Click(object sender, RibbonControlEventArgs e)
+        private void button181_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoPicture, "图片");
             }
 
-        private void button182_Click(object sender, RibbonControlEventArgs e)
+        private void button182_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoTable, "表格");
             }
 
-        private void button183_Click(object sender, RibbonControlEventArgs e)
+        private void button183_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoChart, "图表");
             }
 
-        private void button184_Click(object sender, RibbonControlEventArgs e)
+        private void button184_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoDiagram, "图");
             }
 
-        private void button185_Click(object sender, RibbonControlEventArgs e)
+        private void button185_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoCallout, "标注");
             }
 
-        private void button186_Click(object sender, RibbonControlEventArgs e)
+        private void button186_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoSmartArt, "Smart");
             }
 
-        private void button187_Click(object sender, RibbonControlEventArgs e)
+        private void button187_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoInkComment, "墨迹批注");
             }
 
-        private void button188_Click(object sender, RibbonControlEventArgs e)
+        private void button188_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoComment, "评论");
             }
 
-        private void button189_Click(object sender, RibbonControlEventArgs e)
+        private void button189_Click(object sender, EventArgs e)
             {
             DeleteShapesByType(MsoShapeType.msoGroup, "组合");
             }
 
-        private void button190_Click(object sender, RibbonControlEventArgs e)
+        private void button190_Click(object sender, EventArgs e)
             {// 获取当前活动窗口的选中对象
             Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
             int count = 0; // 统计删除的文本框数目
@@ -6072,22 +6092,22 @@ namespace PresPio
                 }
             }
 
-        private void button192_Click(object sender, RibbonControlEventArgs e)
+        private void button192_Click(object sender, EventArgs e)
             {
             DeleteMediaByType(PpMediaType.ppMediaTypeSound, "音频");
             }
 
-        private void button191_Click(object sender, RibbonControlEventArgs e)
+        private void button191_Click(object sender, EventArgs e)
             {
             DeleteMediaByType(PpMediaType.ppMediaTypeMovie, "视频");
             }
 
-        private void button193_Click(object sender, RibbonControlEventArgs e)
+        private void button193_Click(object sender, EventArgs e)
             {
             DeleteMediaByType(PpMediaType.ppMediaTypeOther, "其他");
             }
 
-        private void button194_Click(object sender, RibbonControlEventArgs e)
+        private void button194_Click(object sender, EventArgs e)
             {
             DeleteMediaByType(PpMediaType.ppMediaTypeMixed, "混合媒体");
             }
@@ -6147,51 +6167,51 @@ namespace PresPio
                 }
             }
 
-        private void button195_Click(object sender, RibbonControlEventArgs e)
+        private void button195_Click(object sender, EventArgs e)
             {
             }
 
-        private void button197_Click(object sender, RibbonControlEventArgs e)
+        private void button197_Click(object sender, EventArgs e)
             {
             Gotoweb("https://www.pptx.cn/");
             }
 
-        private void button196_Click(object sender, RibbonControlEventArgs e)
+        private void button196_Click(object sender, EventArgs e)
             {
             Gotoweb("https://www.aboutppt.com/");
             }
 
-        private void button198_Click(object sender, RibbonControlEventArgs e)
+        private void button198_Click(object sender, EventArgs e)
             {
             Gotoweb("https://picwish.cn/remove-background");
             }
 
-        private void button199_Click(object sender, RibbonControlEventArgs e)
+        private void button199_Click(object sender, EventArgs e)
             {
             Gotoweb("https://photokit.com/tools/cutout/?lang=zh");
             }
 
-        private void button200_Click(object sender, RibbonControlEventArgs e)
+        private void button200_Click(object sender, EventArgs e)
             {
             Gotoweb("https://pixmiller.com/zh-hans/");
             }
 
-        private void button201_Click(object sender, RibbonControlEventArgs e)
+        private void button201_Click(object sender, EventArgs e)
             {
             Gotoweb("https://huaban.com/search?q=PPT");
             }
 
-        private void button82_Click(object sender, RibbonControlEventArgs e)
+        private void button82_Click(object sender, EventArgs e)
             {
             Wpf__Pagesize wpf__Pagesize = new Wpf__Pagesize();
             wpf__Pagesize.ShowDialog();
             }
 
-        private void button202_Click(object sender, RibbonControlEventArgs e)
+        private void button202_Click(object sender, EventArgs e)
             {
             }
 
-        private void button203_Click(object sender, RibbonControlEventArgs e)
+        private void button203_Click(object sender, EventArgs e)
             {
             // 获取当前选中的对象和活动幻灯片
             Selection selection = app.ActiveWindow.Selection;
@@ -6249,11 +6269,11 @@ namespace PresPio
                 }
             }
 
-        private void button55_Click_1(object sender, RibbonControlEventArgs e)
+        private void button55_Click_1(object sender, EventArgs e)
             {
             }
 
-        private void button204_Click(object sender, RibbonControlEventArgs e)
+        private void button204_Click(object sender, EventArgs e)
             {
             }
 
@@ -6261,30 +6281,30 @@ namespace PresPio
             {
             }
 
-        private void button204_Click_1(object sender, RibbonControlEventArgs e)
+        private void button204_Click_1(object sender, EventArgs e)
             {
             Gotoweb("https://www.zcool.com.cn/");
             }
 
-        private void button205_Click(object sender, RibbonControlEventArgs e)
+        private void button205_Click(object sender, EventArgs e)
             {
             Gotoweb("https://www.ui.cn/?ref=ppask.cn");
             }
 
-        private void button206_Click(object sender, RibbonControlEventArgs e)
+        private void button206_Click(object sender, EventArgs e)
             {
             Gotoweb("https://dribbble.com/?ref=ppask.cn");
             }
 
-        private void button138_Click_1(object sender, RibbonControlEventArgs e)
+        private void button138_Click_1(object sender, EventArgs e)
             {
             }
 
-        private void button55_Click_2(object sender, RibbonControlEventArgs e)
+        private void button55_Click_2(object sender, EventArgs e)
             {
             }
 
-        private void button7_Click_1(object sender, RibbonControlEventArgs e)
+        private void button7_Click_1(object sender, EventArgs e)
             {
             Wpf_shapeCopy wpf_ShapeCopy = new Wpf_shapeCopy();
             wpf_ShapeCopy.Show();
@@ -6294,7 +6314,7 @@ namespace PresPio
         //XWindow1 window = new XWindow1();
         //window.OpenWindow(@"https://www.yuque.com/hiubook/vba");
 
-        private void button138_Click_2(object sender, RibbonControlEventArgs e)
+        private void button138_Click_2(object sender, EventArgs e)
             {
             //Wpf_NameUnification wpf_NameUnification = new Wpf_NameUnification();
             //wpf_NameUnification.Show();
@@ -6328,13 +6348,13 @@ namespace PresPio
             slide.Shapes.AddPicture(svgFilePath, Office.MsoTriState.msoFalse, Office.MsoTriState.msoCTrue, 0, 0, -1, -1);
             }
 
-        private void button207_Click(object sender, RibbonControlEventArgs e)
+        private void button207_Click(object sender, EventArgs e)
             {
             PresPio.Public_Wpf.Wpf_VoiceAssistant wpf_VoiceAssistant = new PresPio.Public_Wpf.Wpf_VoiceAssistant();
             wpf_VoiceAssistant.Show();
             }
 
-        private void button208_Click(object sender, RibbonControlEventArgs e)
+        private void button208_Click(object sender, EventArgs e)
             {
             PowerPoint.Slide slide = null;
             PowerPoint.Shape shp = null;
@@ -6368,11 +6388,11 @@ namespace PresPio
                 }
             }
 
-        private void button209_Click(object sender, RibbonControlEventArgs e)
+        private void button209_Click(object sender, EventArgs e)
             {
             }
 
-        private void button210_Click(object sender, RibbonControlEventArgs e)
+        private void button210_Click(object sender, EventArgs e)
             {
             }
 
@@ -6431,7 +6451,7 @@ namespace PresPio
                 }
             }
 
-        private void button211_Click(object sender, RibbonControlEventArgs e)
+        private void button211_Click(object sender, EventArgs e)
             {
             try
                 {
@@ -6465,7 +6485,7 @@ namespace PresPio
                 }
             }
 
-        private void button213_Click(object sender, RibbonControlEventArgs e)
+        private void button213_Click(object sender, EventArgs e)
             {
             // 获取当前演示文稿
             Presentation presentation = app.ActivePresentation;
@@ -6513,7 +6533,7 @@ namespace PresPio
                 }
             }
 
-        private void button214_Click(object sender, RibbonControlEventArgs e)
+        private void button214_Click(object sender, EventArgs e)
             {
             // 获取当前演示文稿
             Presentation presentation = app.ActivePresentation;
@@ -6573,7 +6593,7 @@ namespace PresPio
                 }
             }
 
-        private void button55_Click_3(object sender, RibbonControlEventArgs e)
+        private void button55_Click_3(object sender, EventArgs e)
             {
             Selection selection = app.ActiveWindow.Selection;
 
@@ -6718,13 +6738,13 @@ namespace PresPio
             shape.Top += num4;
             }
 
-        private void button212_Click(object sender, RibbonControlEventArgs e)
+        private void button212_Click(object sender, EventArgs e)
             {
             PresPio.Public_Wpf.Wpf_MaterialExport wpf_MaterialExport = new Public_Wpf.Wpf_MaterialExport(app);
             wpf_MaterialExport.Show();
             }
 
-        private void button114_Click_2(object sender, RibbonControlEventArgs e)
+        private void button114_Click_2(object sender, EventArgs e)
             {
             PowerPoint.Application app = Globals.ThisAddIn.Application;
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
@@ -6783,11 +6803,11 @@ namespace PresPio
                 }
             }
 
-        private void button140_Click_1(object sender, RibbonControlEventArgs e)
+        private void button140_Click_1(object sender, EventArgs e)
             {
             }
 
-        private void button140_Click_2(object sender, RibbonControlEventArgs e)
+        private void button140_Click_2(object sender, EventArgs e)
             {
             align_shapes("left");
             }
@@ -7053,58 +7073,58 @@ namespace PresPio
 
         #endregion
 
-        private void button142_Click_1(object sender, RibbonControlEventArgs e)
+        private void button142_Click_1(object sender, EventArgs e)
             {
             align_shapes("right");
             }
 
-        private void button141_Click_1(object sender, RibbonControlEventArgs e)
+        private void button141_Click_1(object sender, EventArgs e)
             {
             align_shapes("horizontal");
             }
 
-        private void button143_Click_1(object sender, RibbonControlEventArgs e)
+        private void button143_Click_1(object sender, EventArgs e)
             {
             align_shapes("top");
             }
 
-        private void button144_Click_1(object sender, RibbonControlEventArgs e)
+        private void button144_Click_1(object sender, EventArgs e)
             {
             align_shapes("vertical");
             }
 
-        private void button145_Click_1(object sender, RibbonControlEventArgs e)
+        private void button145_Click_1(object sender, EventArgs e)
             {
             align_shapes("bottom");
             }
 
-        private void button146_Click_1(object sender, RibbonControlEventArgs e)
+        private void button146_Click_1(object sender, EventArgs e)
             {
             align_shapes("hori_dist");
             }
 
-        private void button147_Click_2(object sender, RibbonControlEventArgs e)
+        private void button147_Click_2(object sender, EventArgs e)
             {
             align_shapes("vert_dist");
             }
 
-        private void button153_Click_1(object sender, RibbonControlEventArgs e)
+        private void button153_Click_1(object sender, EventArgs e)
             {
             }
 
-        private void button155_Click_1(object sender, RibbonControlEventArgs e)
+        private void button155_Click_1(object sender, EventArgs e)
             {
             is_to_shape = false;
             update_enable();
             }
 
-        private void button156_Click_1(object sender, RibbonControlEventArgs e)
+        private void button156_Click_1(object sender, EventArgs e)
             {
             is_to_shape = true;
             update_enable();
             }
 
-        private void splitButton14_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton14_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection sel = app.ActiveWindow.Selection;
             PowerPoint.Slide slide = app.ActiveWindow.View.Slide;
@@ -7145,61 +7165,61 @@ namespace PresPio
             Growl.SuccessGlobal("数量+1");
             }
 
-        private void button14_Click_1(object sender, RibbonControlEventArgs e)
+        private void button14_Click_1(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("left");     // 将形状复制到左侧
             }
 
-        private void button153_Click_2(object sender, RibbonControlEventArgs e)
+        private void button153_Click_2(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("right");      // 将形状复制到右侧
             }
 
-        private void button154_Click_1(object sender, RibbonControlEventArgs e)
+        private void button154_Click_1(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("up");        // 将形状复制到上侧
             }
 
-        private void button157_Click_1(object sender, RibbonControlEventArgs e)
+        private void button157_Click_1(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("down");      // 将形状复制到下侧
             }
 
-        private void button215_Click(object sender, RibbonControlEventArgs e)
+        private void button215_Click(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("leftup");    // 将形状复制到左上侧
             }
 
-        private void button216_Click(object sender, RibbonControlEventArgs e)
+        private void button216_Click(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("leftdown");  // 将形状复制到左下侧
             }
 
-        private void button217_Click(object sender, RibbonControlEventArgs e)
+        private void button217_Click(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("rightup");   // 将形状复制到右上侧
             }
 
-        private void button218_Click(object sender, RibbonControlEventArgs e)
+        private void button218_Click(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.DuplicateShapes("rightdown"); // 将形状复制到右下侧
             }
 
-        private void button219_Click(object sender, RibbonControlEventArgs e)
+        private void button219_Click(object sender, EventArgs e)
             {
             ComHelper comHelper = new ComHelper();
             comHelper.ArrangeShapesInCircle(150f, false);
             }
 
-        private void splitButton15_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton15_Click(object sender, EventArgs e)
             {
             Wpf_Manuscript wpf_Manuscript = new Wpf_Manuscript();
             wpf_Manuscript.Show();
@@ -7207,13 +7227,13 @@ namespace PresPio
             RB.splitButton15.Enabled = false;
             }
 
-        private void button220_Click(object sender, RibbonControlEventArgs e)
+        private void button220_Click(object sender, EventArgs e)
             {
             Wpf_Qrcode wpf_Qrcode = new Wpf_Qrcode();
             wpf_Qrcode.Show();
             }
 
-        private void splitButton16_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton16_Click(object sender, EventArgs e)
             {
             Wpf_Colortheif wpf_Colortheif = new Wpf_Colortheif();
             wpf_Colortheif.Show();
@@ -7281,7 +7301,7 @@ namespace PresPio
                 }
             }
 
-        private void button2_Click_1(object sender, RibbonControlEventArgs e)
+        private void button2_Click_1(object sender, EventArgs e)
             {
             // 调用 FormatSelectedText，设置所有参数
             FormatSelectedText(app,
@@ -7295,7 +7315,7 @@ namespace PresPio
                 spaceAfter: 10);
             }
 
-        private void splitButton17_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton17_Click(object sender, EventArgs e)
             {
             PowerPoint.Selection selection = app.ActiveWindow.Selection;
             PowerPoint.ShapeRange selectedShapes = null;
@@ -7334,41 +7354,41 @@ namespace PresPio
                 }
             }
 
-        private void button222_Click(object sender, RibbonControlEventArgs e)
+        private void button222_Click(object sender, EventArgs e)
             {
             var commandBars = Globals.ThisAddIn.Application.CommandBars;
             commandBars.ExecuteMso("Distributed");
             }
 
-        private void button224_Click(object sender, RibbonControlEventArgs e)
+        private void button224_Click(object sender, EventArgs e)
             {
             var commandBars = Globals.ThisAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignJustify");
             }
 
-        private void button223_Click(object sender, RibbonControlEventArgs e)
+        private void button223_Click(object sender, EventArgs e)
             {
             }
 
-        private void button175_Click_1(object sender, RibbonControlEventArgs e)
+        private void button175_Click_1(object sender, EventArgs e)
             {
             var commandBars = Globals.ThisAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignLeft");
             }
 
-        private void button209_Click_1(object sender, RibbonControlEventArgs e)
+        private void button209_Click_1(object sender, EventArgs e)
             {
             var commandBars = Globals.ThisAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignCenter");
             }
 
-        private void button210_Click_1(object sender, RibbonControlEventArgs e)
+        private void button210_Click_1(object sender, EventArgs e)
             {
             var commandBars = Globals.ThisAddIn.Application.CommandBars;
             commandBars.ExecuteMso("AlignRight");
             }
 
-        private void button226_Click(object sender, RibbonControlEventArgs e)
+        private void button226_Click(object sender, EventArgs e)
             {
             Selection selection = app.ActiveWindow.Selection;
 
@@ -7399,7 +7419,7 @@ namespace PresPio
                 }
             }
 
-        private void toggleButton1_Click_1(object sender, RibbonControlEventArgs e)
+        private void toggleButton1_Click_1(object sender, EventArgs e)
             {
             //自适应窗格剪切板
             #region
@@ -7435,7 +7455,7 @@ namespace PresPio
 
         private void taskpane1_VisibleChanged(object sender, EventArgs e)//回调用户窗体事件
             {
-            MyRibbon ribbon = Globals.Ribbons.GetRibbon<MyRibbon>();//获得功能区
+            MyRibbon ribbon = Globals.Ribbons.Ribbon1;//获得功能区
             if (TaskPaneShared.taskPane.Visible)
                 {
                 ribbon.toggleButton1.Checked = true;
@@ -7446,29 +7466,29 @@ namespace PresPio
                 }
             }
 
-        private void button228_Click(object sender, RibbonControlEventArgs e)
+        private void button228_Click(object sender, EventArgs e)
             {
             Wpf_ColorAdjust wpf_ColorAdjust = new Wpf_ColorAdjust(app);
             wpf_ColorAdjust.Show();
             }
 
-        private void splitButton19_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton19_Click(object sender, EventArgs e)
             {
             Wpf_shapeCopy wpf_ShapeCopy = new Wpf_shapeCopy();
             wpf_ShapeCopy.Show();
             }
 
-        private void button15_Click_1(object sender, RibbonControlEventArgs e)
+        private void button15_Click_1(object sender, EventArgs e)
             {
             PresPio.Wpf_Form.Wpf_SplitPPT wpf_SplitPPT = new Wpf_Form.Wpf_SplitPPT();
             wpf_SplitPPT.Show();
             }
 
-        private void button227_Click(object sender, RibbonControlEventArgs e)
+        private void button227_Click(object sender, EventArgs e)
             {
             }
 
-        private void button124_Click_1(object sender, RibbonControlEventArgs e)
+        private void button124_Click_1(object sender, EventArgs e)
             {
             Page_NotePage page_NotePage = new Page_NotePage();
             page_NotePage.Show();
@@ -7476,27 +7496,27 @@ namespace PresPio
             RB.button124.Enabled = false;
             }
 
-        private void button227_Click_1(object sender, RibbonControlEventArgs e)
+        private void button227_Click_1(object sender, EventArgs e)
             {
             PresPio.Public_Wpf.Wpf_Polygon wpf_Polygon = new PresPio.Public_Wpf.Wpf_Polygon();
             wpf_Polygon.Show();
             }
 
-        private void button229_Click(object sender, RibbonControlEventArgs e)
+        private void button229_Click(object sender, EventArgs e)
             {
             PresPio.Public_Wpf.Wpf_MaterialExport wpf_MaterialExport = new Public_Wpf.Wpf_MaterialExport(app);
             wpf_MaterialExport.Show();
             }
 
-        private void splitButton18_Click(object sender, RibbonControlEventArgs e)
+        private void splitButton18_Click(object sender, EventArgs e)
             {
             Globals.ThisAddIn.ShowTaskPane(@"https://chat.deepseek.com/", "Deepseek", 480);
             }
 
-        private void button2_Click_2(object sender, RibbonControlEventArgs e)
+        private void button2_Click_2(object sender, EventArgs e)
             {
             // 将 sender 转换为 RibbonButton 或其他合适的控件类型
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7511,14 +7531,14 @@ namespace PresPio
                 }
             }
 
-        private void button221_Click(object sender, RibbonControlEventArgs e)
+        private void button221_Click(object sender, EventArgs e)
             {
             Globals.ThisAddIn.ShowTaskPane("https://aigc365.cc/", "aigc365", 480);
             }
 
-        private void button225_Click(object sender, RibbonControlEventArgs e)
+        private void button225_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7533,9 +7553,9 @@ namespace PresPio
                 }
             }
 
-        private void button230_Click(object sender, RibbonControlEventArgs e)
+        private void button230_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7550,9 +7570,9 @@ namespace PresPio
                 }
             }
 
-        private void button231_Click(object sender, RibbonControlEventArgs e)
+        private void button231_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7567,9 +7587,9 @@ namespace PresPio
                 }
             }
 
-        private void button232_Click(object sender, RibbonControlEventArgs e)
+        private void button232_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7584,9 +7604,9 @@ namespace PresPio
                 }
             }
 
-        private void button233_Click(object sender, RibbonControlEventArgs e)
+        private void button233_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7601,9 +7621,9 @@ namespace PresPio
                 }
             }
 
-        private void button234_Click(object sender, RibbonControlEventArgs e)
+        private void button234_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7618,9 +7638,9 @@ namespace PresPio
                 }
             }
 
-        private void button235_Click(object sender, RibbonControlEventArgs e)
+        private void button235_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7635,9 +7655,9 @@ namespace PresPio
                 }
             }
 
-        private void button236_Click(object sender, RibbonControlEventArgs e)
+        private void button236_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7652,9 +7672,9 @@ namespace PresPio
                 }
             }
 
-        private void button237_Click(object sender, RibbonControlEventArgs e)
+        private void button237_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7669,9 +7689,9 @@ namespace PresPio
                 }
             }
 
-        private void button238_Click(object sender, RibbonControlEventArgs e)
+        private void button238_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7686,9 +7706,9 @@ namespace PresPio
                 }
             }
 
-        private void button239_Click(object sender, RibbonControlEventArgs e)
+        private void button239_Click(object sender, EventArgs e)
             {
-            var button = sender as RibbonButton;
+            var button = sender as RibbonNode;
 
             if (button != null)
                 {
@@ -7703,7 +7723,7 @@ namespace PresPio
                 }
             }
 
-        private void button240_Click(object sender, RibbonControlEventArgs e)
+        private void button240_Click(object sender, EventArgs e)
             {
             var selection = app.ActiveWindow.Selection;
             if (selection.ShapeRange.Count > 1)
@@ -7766,7 +7786,7 @@ namespace PresPio
                 
             }
 
-        private void button243_Click(object sender, RibbonControlEventArgs e)
+        private void button243_Click(object sender, EventArgs e)
             {
 
             var selection = app.ActiveWindow.Selection;
@@ -7814,7 +7834,7 @@ namespace PresPio
 
             }
 
-        private void button241_Click(object sender, RibbonControlEventArgs e)
+        private void button241_Click(object sender, EventArgs e)
             {
                  var selection = app.ActiveWindow.Selection;
                  if (selection.ShapeRange.Count > 1)
@@ -7839,7 +7859,7 @@ namespace PresPio
                      }
             }
 
-        private void button242_Click(object sender, RibbonControlEventArgs e)
+        private void button242_Click(object sender, EventArgs e)
             {
             var selection = app.ActiveWindow.Selection;
             if (selection.ShapeRange.Count > 1)
@@ -7864,7 +7884,7 @@ namespace PresPio
             }
             }
 
-        private void button244_Click(object sender, RibbonControlEventArgs e)
+        private void button244_Click(object sender, EventArgs e)
             {
            
             var selection = app.ActiveWindow.Selection;
@@ -7893,7 +7913,7 @@ namespace PresPio
            
         }
 
-        private void button245_Click(object sender, RibbonControlEventArgs e)
+        private void button245_Click(object sender, EventArgs e)
             {
       
             var selection = app.ActiveWindow.Selection;
@@ -7922,7 +7942,7 @@ namespace PresPio
                 }
              }
 
-        private void button246_Click(object sender, RibbonControlEventArgs e)
+        private void button246_Click(object sender, EventArgs e)
             {
             var selection = app.ActiveWindow.Selection;
             if (selection.ShapeRange.Count > 1)
@@ -7939,7 +7959,7 @@ namespace PresPio
                 }
             }
 
-        private void button247_Click(object sender, RibbonControlEventArgs e)
+        private void button247_Click(object sender, EventArgs e)
             {
             var selection = app.ActiveWindow.Selection;
             if (selection.ShapeRange.Count > 1)
@@ -7977,7 +7997,7 @@ namespace PresPio
                 }
             }
 
-        private void button248_Click(object sender, RibbonControlEventArgs e)
+        private void button248_Click(object sender, EventArgs e)
             {
             var selection = app.ActiveWindow.Selection;
             if (selection.ShapeRange.Count > 1)
@@ -8022,5 +8042,486 @@ namespace PresPio
                     }
                 }
             }
+
+        private void button249_Click(object sender, EventArgs e)
+            {
+            var selection = app.ActiveWindow.Selection;
+    if (selection.ShapeRange.Count > 1)
+    {
+        // 第一个形状作为顶级元素
+        var rootShape = selection.ShapeRange[1];
+        float rootX = rootShape.Left + rootShape.Width / 2;
+        float rootBottom = rootShape.Top + rootShape.Height;
+
+        // 其他形状作为子元素，排列成树状结构
+        int childrenCount = selection.ShapeRange.Count - 1;
+        float totalChildrenWidth = 0;
+
+        // 计算所有子元素的总宽度
+        for (int i = 2; i <= selection.ShapeRange.Count; i++)
+        {
+            totalChildrenWidth += selection.ShapeRange[i].Width;
+        }
+
+        // 加上间距
+        float spacing = 20; // 子元素之间的间距
+        totalChildrenWidth += spacing * (childrenCount - 1);
+
+        // 计算起始位置，使子元素居中对齐
+        float startX = rootX - totalChildrenWidth / 2;
+        float childY = rootBottom + 50; // 子元素与根元素的垂直距离
+
+        // 排列子元素
+        for (int i = 2; i <= selection.ShapeRange.Count; i++)
+        {
+            var shape = selection.ShapeRange[i];
+            shape.Top = childY;
+            shape.Left = startX;
+            startX += shape.Width + spacing;
+
+            // 绘制连接线
+            var connector = app.ActiveWindow.View.Slide.Shapes.AddConnector(
+                MsoConnectorType.msoConnectorStraight,
+                rootX, rootBottom,
+                shape.Left + shape.Width / 2, shape.Top);
+            connector.Line.ForeColor.RGB = ColorTranslator.ToOle(Color.Gray);
+        }
+
+        // 选择所有元素然后分组
+        app.ActiveWindow.View.Slide.Shapes.SelectAll();
+        app.ActiveWindow.View.Slide.Shapes.Range().Group();
+
+       // Growl.SuccessGlobal("层次结构已创建");
+    }
+            }
+
+        private void button250_Click(object sender, EventArgs e)
+            {
+            var selection = app.ActiveWindow.Selection;
+            if (selection.ShapeRange.Count > 3)
+                {
+                // 计算适合的网格大小
+                int count = selection.ShapeRange.Count;
+                int rows = (int)Math.Ceiling(Math.Sqrt(count));
+                int cols = (int)Math.Ceiling((double)count / rows);
+
+                // 计算最大形状尺寸作为网格单元大小
+                float maxWidth = 0, maxHeight = 0;
+                for (int i = 1 ; i <= count ; i++)
+                    {
+                    var shape = selection.ShapeRange[i];
+                    maxWidth = Math.Max(maxWidth, shape.Width);
+                    maxHeight = Math.Max(maxHeight, shape.Height);
+                    }
+
+                // 添加间距
+                float spacing = 20;
+                float cellWidth = maxWidth + spacing;
+                float cellHeight = maxHeight + spacing;
+
+                // 确定起始位置
+                float startX = selection.ShapeRange[1].Left;
+                float startY = selection.ShapeRange[1].Top;
+
+                // 排列形状
+                for (int i = 0 ; i < count ; i++)
+                    {
+                    int row = i / cols;
+                    int col = i % cols;
+
+                    var shape = selection.ShapeRange[i + 1];
+                    shape.Left = startX + col * cellWidth;
+                    shape.Top = startY + row * cellHeight;
+                    }
+
+             //   Growl.SuccessGlobal("已排列成" + rows + "行" + cols + "列网格");
+                }
+            }
+
+        private void button251_Click(object sender, EventArgs e)
+            {
+            var selection = app.ActiveWindow.Selection;
+            if (selection.ShapeRange.Count == 1)
+                {
+                var shape = selection.ShapeRange[1];
+
+                // 创建一个新的透明形状作为轮廓
+                var outline = app.ActiveWindow.View.Slide.Shapes.AddShape(
+                    MsoAutoShapeType.msoShapeRectangle,
+                    shape.Left, shape.Top, shape.Width, shape.Height);
+
+                // 设置轮廓属性
+                outline.Fill.Visible = MsoTriState.msoFalse;
+                outline.Line.ForeColor.RGB = shape.Line.ForeColor.RGB;
+                outline.Line.Weight = shape.Line.Weight * 1; // 加粗轮廓
+                outline.Line.DashStyle = MsoLineDashStyle.msoLineDash; // 虚线
+
+                // 将轮廓放在原始形状后面
+                shape.ZOrder(MsoZOrderCmd.msoBringToFront);
+
+                // 选择两个形状并组合
+                app.ActiveWindow.View.Slide.Shapes.Range(
+                    new Object[] { shape.Name, outline.Name }).Select();
+                app.ActiveWindow.View.Slide.Shapes.Range().Group();
+
+              //  Growl.SuccessGlobal("已创建智能轮廓");
+                }
+            }
+
+        private void button252_Click(object sender, EventArgs e)
+            {
+            var selection = app.ActiveWindow.Selection;
+            if (selection.ShapeRange.Count > 1)
+                {
+                // 更精细的分类
+                var textBoxes = new List<PowerPoint.Shape>();
+                var pictures = new List<PowerPoint.Shape>();
+                var tables = new List<PowerPoint.Shape>();
+                var charts = new List<PowerPoint.Shape>();
+                var basicShapes = new List<PowerPoint.Shape>();
+                var lines = new List<PowerPoint.Shape>();
+                var diagrams = new List<PowerPoint.Shape>();
+
+                for (int i = 1 ; i <= selection.ShapeRange.Count ; i++)
+                    {
+                    var shape = selection.ShapeRange[i];
+
+                    // 详细分类逻辑
+                    if (shape.Type == MsoShapeType.msoPicture)
+                        {
+                        pictures.Add(shape);
+                        }
+                    else if (shape.Type == MsoShapeType.msoTable)
+                        {
+                        tables.Add(shape);
+                        }
+                    else if (shape.Type == MsoShapeType.msoChart)
+                        {
+                        charts.Add(shape);
+                        }
+                    else if (shape.Type == MsoShapeType.msoLine ||
+                             shape.Type == MsoShapeType.msoFreeform
+                             )
+                        {
+                        lines.Add(shape);
+                        }
+                    else if (shape.Type == MsoShapeType.msoDiagram)
+                        {
+                        diagrams.Add(shape);
+                        }
+                    else if (shape.HasTextFrame == MsoTriState.msoTrue &&
+                             shape.TextFrame.HasText == MsoTriState.msoTrue)
+                        {
+                        textBoxes.Add(shape);
+                        }
+                    else
+                        {
+                        basicShapes.Add(shape);
+                        }
+                    }
+
+                // 创建组
+                try
+                    {
+                    if (pictures.Count > 0)
+                        {
+                        app.ActiveWindow.View.Slide.Shapes.Range(
+                            pictures.Select(s => s.Name).ToArray()).Select();
+                        app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = "图片组";
+                        Growl.InfoGlobal($"已创建图片组，包含{pictures.Count}个元素");
+                        }
+
+                    if (textBoxes.Count > 0)
+                        {
+                        app.ActiveWindow.View.Slide.Shapes.Range(
+                            textBoxes.Select(s => s.Name).ToArray()).Select();
+                        app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = "文本组";
+                        Growl.InfoGlobal($"已创建文本组，包含{textBoxes.Count}个元素");
+                        }
+
+                    if (basicShapes.Count > 0)
+                        {
+                        app.ActiveWindow.View.Slide.Shapes.Range(
+                            basicShapes.Select(s => s.Name).ToArray()).Select();
+                        app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = "基本形状组";
+                        Growl.InfoGlobal($"已创建基本形状组，包含{basicShapes.Count}个元素");
+                        }
+
+                    if (lines.Count > 0)
+                        {
+                        app.ActiveWindow.View.Slide.Shapes.Range(
+                            lines.Select(s => s.Name).ToArray()).Select();
+                        app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = "线条组";
+                        Growl.InfoGlobal($"已创建线条组，包含{lines.Count}个元素");
+                        }
+
+                    if (tables.Count > 0)
+                        {
+                        app.ActiveWindow.View.Slide.Shapes.Range(
+                            tables.Select(s => s.Name).ToArray()).Select();
+                        app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = "表格组";
+                        Growl.InfoGlobal($"已创建表格组，包含{tables.Count}个元素");
+                        }
+
+                    if (charts.Count > 0)
+                        {
+                        app.ActiveWindow.View.Slide.Shapes.Range(
+                            charts.Select(s => s.Name).ToArray()).Select();
+                        app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = "图表组";
+                        Growl.InfoGlobal($"已创建图表组，包含{charts.Count}个元素");
+                        }
+
+                    if (diagrams.Count > 0)
+                        {
+                        app.ActiveWindow.View.Slide.Shapes.Range(
+                            diagrams.Select(s => s.Name).ToArray()).Select();
+                        app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = "图解组";
+                        Growl.InfoGlobal($"已创建图解组，包含{diagrams.Count}个元素");
+                        }
+
+                    Growl.SuccessGlobal("智能分组完成");
+                    }
+                catch (Exception ex)
+                    {
+                    Growl.ErrorGlobal("分组过程中发生错误: " + ex.Message);
+                    }
+                }
+            else
+                {
+                Growl.WarningGlobal("请选择至少两个对象进行分组");
+                }
+            }
+
+
+        #region 组合分类
+        private void PropertyBasedGrouping(object sender, EventArgs e)
+            {
+            var selection = app.ActiveWindow.Selection;
+            if (selection.ShapeRange.Count > 1)
+                {
+                // 按颜色分组
+                var colorGroups = new Dictionary<int, List<PowerPoint.Shape>>();
+
+                // 按大小分组（小、中、大）
+                var smallShapes = new List<PowerPoint.Shape>();
+                var mediumShapes = new List<PowerPoint.Shape>();
+                var largeShapes = new List<PowerPoint.Shape>();
+
+                // 确定大小阈值（可以根据所有形状的平均大小来确定）
+                float totalArea = 0;
+                for (int i = 1 ; i <= selection.ShapeRange.Count ; i++)
+                    {
+                    var shape = selection.ShapeRange[i];
+                    totalArea += shape.Width * shape.Height;
+                    }
+                float averageArea = totalArea / selection.ShapeRange.Count;
+
+                // 开始分类
+                for (int i = 1 ; i <= selection.ShapeRange.Count ; i++)
+                    {
+                    var shape = selection.ShapeRange[i];
+
+                    // 按颜色分组
+                    int fillColor = 0;
+                    try
+                        {
+                        if (shape.Fill.Visible == MsoTriState.msoTrue)
+                            {
+                            fillColor = shape.Fill.ForeColor.RGB;
+                            }
+                        else if (shape.Line.Visible == MsoTriState.msoTrue)
+                            {
+                            fillColor = shape.Line.ForeColor.RGB;
+                            }
+
+                        if (!colorGroups.ContainsKey(fillColor))
+                            {
+                            colorGroups[fillColor] = new List<PowerPoint.Shape>();
+                            }
+                        colorGroups[fillColor].Add(shape);
+                        }
+                    catch { } // 某些形状可能没有填充或线条颜色
+
+                    // 按大小分组
+                    float area = shape.Width * shape.Height;
+                    if (area < averageArea * 0.5)
+                        {
+                        smallShapes.Add(shape);
+                        }
+                    else if (area > averageArea * 1.5)
+                        {
+                        largeShapes.Add(shape);
+                        }
+                    else
+                        {
+                        mediumShapes.Add(shape);
+                        }
+                    }
+
+                // 选择按哪种方式分组（这里演示按颜色分组）
+                int groupNumber = 1;
+                foreach (var group in colorGroups)
+                    {
+                    if (group.Value.Count > 1) // 只对含有多个形状的组进行分组
+                        {
+                        try
+                            {
+                            app.ActiveWindow.View.Slide.Shapes.Range(
+                                group.Value.Select(s => s.Name).ToArray()).Select();
+                            app.ActiveWindow.View.Slide.Shapes.Range().Group().Name = $"颜色组{groupNumber}";
+                            groupNumber++;
+                            }
+                        catch { } // 忽略可能的错误
+                        }
+                    }
+
+                Growl.SuccessGlobal($"已创建{groupNumber - 1}个基于颜色的分组");
+                }
+            }
+
+
+        #endregion
+
+
+
+        private void button253_Click(object sender, EventArgs e)
+            {
+            // 获取当前选中的文本作为搜索条件
+            string searchText = GetSelectedText();
+
+            if (string.IsNullOrEmpty(searchText))
+                {
+                // 如果没有选中文本，则提示用户输入
+                using (var form = new System.Windows.Forms.Form())
+                    {
+                    form.Width = 300;
+                    form.Height = 150;
+                    form.Text = "输入搜索内容";
+
+                    var textBox = new System.Windows.Forms.TextBox();
+                    textBox.Left = 50;
+                    textBox.Top = 20;
+                    textBox.Width = 200;
+
+                    var button = new System.Windows.Forms.Button();
+                    button.Text = "确定";
+                    button.Left = 100;
+                    button.Top = 70;
+                    button.DialogResult = System.Windows.Forms.DialogResult.OK;
+
+                    form.Controls.Add(textBox);
+                    form.Controls.Add(button);
+                    form.AcceptButton = button;
+
+                    if (form.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                        {
+                        searchText = textBox.Text;
+                        }
+                    }
+                }
+
+            if (!string.IsNullOrEmpty(searchText))
+                {
+                SearchAndFormatText(searchText, MsoTriState.msoTrue, null, null);
+                }
+            }
+
+        #region 文稿加粗
+        // 获取当前选中的文本
+        private string GetSelectedText()
+            {
+            PowerPoint.Selection sel = Globals.ThisAddIn.Application.ActiveWindow.Selection;
+            if (sel.Type == PowerPoint.PpSelectionType.ppSelectionText)
+                {
+                return sel.TextRange.Text;
+                }
+            return string.Empty;
+            }
+
+        // 搜索并格式化文本的高级函数
+        private void SearchAndFormatText(string searchText, MsoTriState? bold = null, MsoTriState? italic = null, int? color = null)
+            {
+            foreach (PowerPoint.Slide sld in Globals.ThisAddIn.Application.ActivePresentation.Slides)
+                {
+                foreach (PowerPoint.Shape shp in sld.Shapes)
+                    {
+                    if (shp.HasTextFrame == MsoTriState.msoTrue)
+                        {
+                        PowerPoint.TextRange txtRng = shp.TextFrame.TextRange;
+                        PowerPoint.TextRange foundText = txtRng.Find(searchText, 0, MsoTriState.msoFalse, MsoTriState.msoFalse);
+                        while (foundText != null)
+                            {
+                            // 应用格式
+                            if (bold.HasValue) foundText.Font.Bold = bold.Value;
+                            if (italic.HasValue) foundText.Font.Italic = italic.Value;
+                            if (color.HasValue) foundText.Font.Color.RGB = color.Value;
+
+                            foundText = txtRng.Find(searchText, foundText.Start + foundText.Length - 1, MsoTriState.msoFalse, MsoTriState.msoFalse);
+                            }
+                        }
+                    }
+                }
+
+            }
+
+        #endregion
+        private void button254_Click(object sender, EventArgs e)
+            {
+            try
+    {
+        PowerPoint.Selection selection = app.ActiveWindow.Selection;
+        int processedCount = 0;
+
+        if (selection.Type == PpSelectionType.ppSelectionShapes)
+        {
+            foreach (PowerPoint.Shape shape in selection.ShapeRange)
+            {
+                // 只处理线段类型
+                if (shape.Type == MsoShapeType.msoLine)
+                {
+                    // 设置起点圆点
+                    shape.Line.BeginArrowheadStyle = MsoArrowheadStyle.msoArrowheadOval;
+                    shape.Line.BeginArrowheadLength = MsoArrowheadLength.msoArrowheadLengthMedium;
+                    shape.Line.BeginArrowheadWidth = MsoArrowheadWidth.msoArrowheadWidthMedium;
+
+                    // 设置终点圆点
+                    shape.Line.EndArrowheadStyle = MsoArrowheadStyle.msoArrowheadOval;
+                    shape.Line.EndArrowheadLength = MsoArrowheadLength.msoArrowheadLengthMedium;
+                    shape.Line.EndArrowheadWidth = MsoArrowheadWidth.msoArrowheadWidthMedium;
+
+                    processedCount++;
+                }
+            }
+
+            if (processedCount > 0)
+            {
+              //  Growl.Success($"已为 {processedCount} 条线段添加圆点端点");
+            }
+            else
+            {
+               // Growl.Warning("请选择至少一条线段");
+            }
+        }
+        else
+        {
+           // Growl.Warning("请选择要添加圆点的线段");
+        }
+    }
+    catch (Exception ex)
+    {
+       // Growl.Error("操作失败：" + ex.Message);
+    }
+            }
+
+        private void button255_Click(object sender, EventArgs e)
+            {
+
+            }
+
+
+
+
+
+
         }
     }

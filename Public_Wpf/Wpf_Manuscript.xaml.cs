@@ -114,7 +114,7 @@ namespace PresPio
             try
                 {
                 CleanupPPT();
-                pptApplication = Marshal.GetActiveObject("PowerPoint.Application") as PowerPoint.Application;
+                pptApplication = Globals.ThisAddIn.Application;
                 if (pptApplication != null && pptApplication.Presentations.Count > 0)
                     {
                     currentPresentation = pptApplication.ActivePresentation;

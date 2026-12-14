@@ -78,7 +78,7 @@ namespace PresPio
                 Selection sel = app.ActiveWindow.Selection;
                 if (sel == null || sel.Type != PpSelectionType.ppSelectionShapes || sel.ShapeRange.Count != 1)
                     {
-                    imageBox.Source = new BitmapImage(new Uri("/PresPio;component/Images/Icons/Lucency.png", UriKind.Relative));
+                    imageBox.Source = new BitmapImage(new Uri("/iDesk%20plus;component/Images/Icons/Lucency.png", UriKind.Relative));
                     NoSelectionText.Visibility = Visibility.Visible;
                     return;
                     }
@@ -117,7 +117,7 @@ namespace PresPio
             catch (Exception ex)
                 {
                 System.Diagnostics.Debug.WriteLine($"LoadImg error: {ex.Message}");
-                imageBox.Source = new BitmapImage(new Uri("/PresPio;component/Images/Icons/Lucency.png", UriKind.Relative));
+                imageBox.Source = new BitmapImage(new Uri("/iDesk%20plus;component/Images/Icons/Lucency.png", UriKind.Relative));
                 NoSelectionText.Visibility = Visibility.Visible;
                 }
             }

@@ -122,7 +122,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="2">
-                            <Image Source="/PresPio;component/Images/Icons/图层-最上层.png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/图层-最上层.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="6">
@@ -131,7 +131,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="2">
-                            <Image Source="/PresPio;component/Images/Icons/图层-移到后面.png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/图层-移到后面.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="6">
@@ -140,7 +140,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="2">
-                            <Image Source="/PresPio;component/Images/Icons/图层-最下层.png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/图层-最下层.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="6">
@@ -149,7 +149,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="2">
-                            <Image Source="/PresPio;component/Images/Icons/图层-移到前面.png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/图层-移到前面.png" />
                         </Button>
                     </hc:Col>
                 </hc:Row>
@@ -162,7 +162,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-1.png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-1.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="8">
@@ -171,7 +171,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-2.png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-2.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="8">
@@ -180,68 +180,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-3.png" />
-                        </Button>
-                    </hc:Col>
-                </hc:Row>
-
-                <hc:Row Margin="0,5,0,0">
-
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-4.png" />
-                        </Button>
-                    </hc:Col>
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-5.png" />
-                        </Button>
-                    </hc:Col>
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-6.png" />
-                        </Button>
-                    </hc:Col>
-                </hc:Row>
-                <hc:Row Margin="0,5,0,0">
-
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-7.png" />
-                        </Button>
-                    </hc:Col>
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-8.png" />
-                        </Button>
-                    </hc:Col>
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/对齐-9.png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-3.png" />
                         </Button>
                     </hc:Col>
                 </hc:Row>
@@ -254,7 +193,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (1).png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-4.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="8">
@@ -263,7 +202,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (8).png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-5.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="8">
@@ -272,37 +211,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (2).png" />
-                        </Button>
-                    </hc:Col>
-                </hc:Row>
-                <hc:Row Margin="0,5,0,0">
-
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (6).png" />
-                        </Button>
-                    </hc:Col>
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (3).png" />
-                        </Button>
-                    </hc:Col>
-                    <hc:Col Span="8">
-                        <Button
-                            Width="45"
-                            Height="32"
-                            Padding="5"
-                            hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (7).png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-6.png" />
                         </Button>
                     </hc:Col>
                 </hc:Row>
@@ -314,7 +223,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (4).png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-7.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="8">
@@ -323,7 +232,7 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (9).png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-8.png" />
                         </Button>
                     </hc:Col>
                     <hc:Col Span="8">
@@ -332,7 +241,98 @@
                             Height="32"
                             Padding="5"
                             hc:BorderElement.CornerRadius="5">
-                            <Image Source="/PresPio;component/Images/Icons/原位复制 (5).png" />
+                            <Image Source="/iDesk%20plus;component/Images/Icons/对齐-9.png" />
+                        </Button>
+                    </hc:Col>
+                </hc:Row>
+
+                <hc:Row Margin="0,5,0,0">
+
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (1).png" />
+                        </Button>
+                    </hc:Col>
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (8).png" />
+                        </Button>
+                    </hc:Col>
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (2).png" />
+                        </Button>
+                    </hc:Col>
+                </hc:Row>
+                <hc:Row Margin="0,5,0,0">
+
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (6).png" />
+                        </Button>
+                    </hc:Col>
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (3).png" />
+                        </Button>
+                    </hc:Col>
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (7).png" />
+                        </Button>
+                    </hc:Col>
+                </hc:Row>
+                <hc:Row Margin="0,5,0,0">
+
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (4).png" />
+                        </Button>
+                    </hc:Col>
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (9).png" />
+                        </Button>
+                    </hc:Col>
+                    <hc:Col Span="8">
+                        <Button
+                            Width="45"
+                            Height="32"
+                            Padding="5"
+                            hc:BorderElement.CornerRadius="5">
+                            <Image Source="/iDesk%20plus;component/Images/Icons/原位复制 (5).png" />
                         </Button>
                     </hc:Col>
                 </hc:Row>

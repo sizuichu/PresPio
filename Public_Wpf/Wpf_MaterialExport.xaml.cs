@@ -312,8 +312,8 @@ namespace PresPio.Public_Wpf
 
                                             // 设置默认缩略图
                                             item.ThumbnailPath = mediaType == "视频" ?
-                                                "pack://application:,,,/PresPio;component/Resources/video_thumbnail.png" :
-                                                "pack://application:,,,/PresPio;component/Resources/audio_thumbnail.png";
+                                                "pack://application:,,,/iDesk%20plus;component/Resources/video_thumbnail.png" :
+                                                "pack://application:,,,/iDesk%20plus;component/Resources/audio_thumbnail.png";
 
                                             Materials.Add(item);
                                             await UpdateFileInfo(item);
@@ -364,7 +364,7 @@ namespace PresPio.Public_Wpf
             {
             if (string.IsNullOrEmpty(item.FilePath) || !File.Exists(item.FilePath))
                 {
-                item.ThumbnailPath = "pack://application:,,,/PresPio;component/Resources/image_thumbnail.png";
+                item.ThumbnailPath = "pack://application:,,,/iDesk%20plus;component/Resources/image_thumbnail.png";
                 return;
                 }
 
@@ -412,11 +412,11 @@ namespace PresPio.Public_Wpf
                     }
                 else if (item.Type == "视频")
                     {
-                    item.ThumbnailPath = "pack://application:,,,/PresPio;component/Resources/video_thumbnail.png";
+                    item.ThumbnailPath = "pack://application:,,,/iDesk%20plus;component/Resources/video_thumbnail.png";
                     }
                 else if (item.Type == "音频")
                     {
-                    item.ThumbnailPath = "pack://application:,,,/PresPio;component/Resources/audio_thumbnail.png";
+                    item.ThumbnailPath = "pack://application:,,,/iDesk%20plus;component/Resources/audio_thumbnail.png";
                     }
                 }
             catch (Exception ex)
@@ -425,15 +425,15 @@ namespace PresPio.Public_Wpf
                 // 设置默认缩略图
                 if (item.Type.StartsWith("图片"))
                     {
-                    item.ThumbnailPath = "pack://application:,,,/PresPio;component/Resources/image_thumbnail.png";
+                    item.ThumbnailPath = "pack://application:,,,/iDesk%20plus;component/Resources/image_thumbnail.png";
                     }
                 else if (item.Type == "视频")
                     {
-                    item.ThumbnailPath = "pack://application:,,,/PresPio;component/Resources/video_thumbnail.png";
+                    item.ThumbnailPath = "pack://application:,,,/iDesk%20plus;component/Resources/video_thumbnail.png";
                     }
                 else if (item.Type == "音频")
                     {
-                    item.ThumbnailPath = "pack://application:,,,/PresPio;component/Resources/audio_thumbnail.png";
+                    item.ThumbnailPath = "pack://application:,,,/iDesk%20plus;component/Resources/audio_thumbnail.png";
                     }
                 }
             }
@@ -800,13 +800,13 @@ namespace PresPio.Public_Wpf
                                 }
                             else
                                 {
-                                imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/PresPio;component/Resources/image_thumbnail.png", UriKind.Absolute));
+                                imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/iDesk%20plus;component/Resources/image_thumbnail.png", UriKind.Absolute));
                                 }
                             }
                         catch (Exception ex)
                             {
                             System.Diagnostics.Debug.WriteLine($"加载图片预览失败: {ex.Message}");
-                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/PresPio;component/Resources/image_thumbnail.png", UriKind.Absolute));
+                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/iDesk%20plus;component/Resources/image_thumbnail.png", UriKind.Absolute));
                             }
                         imgPreview.Visibility = Visibility.Visible;
                         mediaPreview.Visibility = Visibility.Collapsed;
@@ -825,7 +825,7 @@ namespace PresPio.Public_Wpf
                                 }
                             else
                                 {
-                                imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/PresPio;component/Resources/video_thumbnail.png", UriKind.Absolute));
+                                imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/iDesk%20plus;component/Resources/video_thumbnail.png", UriKind.Absolute));
                                 imgPreview.Visibility = Visibility.Visible;
                                 mediaPreview.Visibility = Visibility.Collapsed;
                                 mediaControls.Visibility = Visibility.Collapsed;
@@ -834,7 +834,7 @@ namespace PresPio.Public_Wpf
                         catch (Exception ex)
                             {
                             System.Diagnostics.Debug.WriteLine($"加载视频预览失败: {ex.Message}");
-                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/PresPio;component/Resources/video_thumbnail.png", UriKind.Absolute));
+                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/iDesk%20plus;component/Resources/video_thumbnail.png", UriKind.Absolute));
                             imgPreview.Visibility = Visibility.Visible;
                             mediaPreview.Visibility = Visibility.Collapsed;
                             mediaControls.Visibility = Visibility.Collapsed;
@@ -854,13 +854,13 @@ namespace PresPio.Public_Wpf
                                 {
                                 mediaControls.Visibility = Visibility.Collapsed;
                                 }
-                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/PresPio;component/Resources/audio_thumbnail.png", UriKind.Absolute));
+                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/iDesk%20plus;component/Resources/audio_thumbnail.png", UriKind.Absolute));
                             imgPreview.Visibility = Visibility.Visible;
                             }
                         catch (Exception ex)
                             {
                             System.Diagnostics.Debug.WriteLine($"加载音频预览失败: {ex.Message}");
-                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/PresPio;component/Resources/audio_thumbnail.png", UriKind.Absolute));
+                            imgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/iDesk%20plus;component/Resources/audio_thumbnail.png", UriKind.Absolute));
                             imgPreview.Visibility = Visibility.Visible;
                             mediaPreview.Visibility = Visibility.Collapsed;
                             mediaControls.Visibility = Visibility.Collapsed;
@@ -872,11 +872,11 @@ namespace PresPio.Public_Wpf
                 {
                 System.Diagnostics.Debug.WriteLine($"更新预览失败: {ex.Message}");
                 // 显示默认图标
-                string defaultIcon = "pack://application:,,,/PresPio;component/Resources/image_thumbnail.png";
+                string defaultIcon = "pack://application:,,,/iDesk%20plus;component/Resources/image_thumbnail.png";
                 if (item.Type == "视频")
-                    defaultIcon = "pack://application:,,,/PresPio;component/Resources/video_thumbnail.png";
+                    defaultIcon = "pack://application:,,,/iDesk%20plus;component/Resources/video_thumbnail.png";
                 else if (item.Type == "音频")
-                    defaultIcon = "pack://application:,,,/PresPio;component/Resources/audio_thumbnail.png";
+                    defaultIcon = "pack://application:,,,/iDesk%20plus;component/Resources/audio_thumbnail.png";
 
                 imgPreview.Source = new BitmapImage(new Uri(defaultIcon, UriKind.Absolute));
                 imgPreview.Visibility = Visibility.Visible;

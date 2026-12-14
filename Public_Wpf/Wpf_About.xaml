@@ -1,4 +1,4 @@
-﻿<Window
+<Window
     x:Class="PresPio.Wpf_About"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -6,7 +6,7 @@
     xmlns:hc="https://handyorg.github.io/handycontrol"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     x:Name="About_Windown"
-    Title="PresPio 设置"
+    Title="iDesk plus 设置"
     Width="680"
     Height="480"
     Background="#f7f7f7"
@@ -64,10 +64,10 @@
                                     VerticalAlignment="Top"
                                     Style="{StaticResource GravatarCircleImg}">
                             <Image x:Name="GraImages"
-                                   Source="/PresPio;component/Images/Icons/logo.png" />
+                                   Source="/iDesk%20plus;component/Images/Icons/logo.png" />
                         </hc:Gravatar>
                         <StackPanel Margin="75,15,15,15">
-                            <TextBlock Text="PresPio"
+                            <TextBlock Text="iDesk plus"
                                      FontSize="16"
                                      FontWeight="Bold" />
                             <hc:Shield Margin="0,5,0,0"
