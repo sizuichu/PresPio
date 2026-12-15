@@ -181,6 +181,30 @@ internal static class ShapeToolsTests
         Near(CountHighlights(slide), 0);
         if (textbox.TextFrame.TextRange.Text != "第一段\r第二段") throw new Exception("移除强调改变了文字");
         Console.WriteLine("文字强调通过");
+
+        // 替换选中对象：剪贴板内容等比适配原包围盒并居中。
+        dynamic victim = slide.Shapes.AddShape(1, 420f, 60f, 120f, 60f);
+        victim.Copy();
+        object victimSelection = slide.Shapes.Range(new object[] { victim.Name });
+        dynamic replaced = Run("ReplaceWithClipboard", application, victimSelection, slide);
+        Near(replaced.Left + replaced.Width / 2, 480);
+        Near(replaced.Top + replaced.Height / 2, 90);
+        if (replaced.Width > 120.5 || replaced.Height > 60.5) throw new Exception("替换内容超出原包围盒");
+        Console.WriteLine("替换选中对象通过");
+
+        // 粘贴进组合：并入后组合成员数正确，原成员位置不变。
+        dynamic member1 = slide.Shapes.AddShape(1, 500f, 300f, 40f, 40f);
+        dynamic member2 = slide.Shapes.AddShape(1, 560f, 300f, 40f, 40f);
+        dynamic grp = slide.Shapes.Range(new object[] { member1.Name, member2.Name }).Group();
+        double member1Left = member1.Left, member1Top = member1.Top;
+        dynamic extra = slide.Shapes.AddShape(1, 600f, 360f, 40f, 40f);
+        extra.Copy();
+        dynamic pasted = slide.Shapes.Paste();
+        dynamic merged = Run("MergeIntoGroup", grp, pasted);
+        if (merged.Type != 6 || merged.GroupItems.Count != 3) throw new Exception("粘贴进组合后成员数不符");
+        Near(member1.Left, member1Left);
+        Near(member1.Top, member1Top);
+        Console.WriteLine("粘贴进组合通过");
     }
 
     private static bool HasHighlightTag(dynamic shape)

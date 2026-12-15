@@ -90,7 +90,9 @@ namespace PresPio
         private RibbonNode CreatePasteMenu() => ToolMenu<PasteAction>("paste", "增强粘贴", "Paste", PasteOnSlide,
             (PasteAction.Fit, "完整适配粘贴", "保留对象格式，等比缩放并居中。多个对象会组合。"),
             (PasteAction.Fill, "铺满粘贴为图片", "将剪贴板内容以 PNG 粘贴，等比铺满并居中裁剪。"),
-            (PasteAction.InPlace, "原位粘贴", "将剪贴板内容粘贴到鼠标光标所在位置，保持原始尺寸。光标在页面外时粘贴到最近的页内位置。"));
+            (PasteAction.InPlace, "原位粘贴", "将剪贴板内容粘贴到鼠标光标所在位置，保持原始尺寸。光标在页面外时粘贴到最近的页内位置。"),
+            (PasteAction.Replace, "替换选中对象", "将所选对象替换为剪贴板内容，等比适配原选区包围盒并居中。剪贴板不含形状时原对象保留。"),
+            (PasteAction.IntoGroup, "粘贴进组合", "先整体选中一个组合，再把剪贴板内容并入该组合，保持组合可编辑。"));
 
         private RibbonNode CreateSyncMenu() => ToolMenu<SyncAction>("sync", "格式同步", "FormatPainter", mode =>
             Synchronize(app, SelectedObjects(), mode),

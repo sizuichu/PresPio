@@ -107,23 +107,122 @@ namespace PresPio
         {
             if (app.ActiveWindow.View.Slide is not PPT.Slide slide)
                 throw new ArgumentException("请切换到普通幻灯片视图。");
+            switch (mode)
+            {
+                case PasteAction.InPlace:
+                {
+                    // 组合被选中时普通粘贴会并入组合，先取消选区保证粘贴落在页面上。
+                    var window = app.ActiveWindow;
+                    if (window.Selection.Type == PPT.PpSelectionType.ppSelectionShapes)
+                        window.Selection.Unselect();
+                    app.StartNewUndoEntry();
+                    PlaceAtPoint(slide.Shapes.Paste(), CursorPoint(window, PageSize())).Select();
+                    return;
+                }
+                case PasteAction.Replace:
+                    ReplaceWithClipboard(app, SelectedObjects(), slide).Select();
+                    return;
+                case PasteAction.IntoGroup:
+                {
+                    var selection = app.ActiveWindow.Selection;
+                    if (selection.Type != PPT.PpSelectionType.ppSelectionShapes || selection.HasChildShapeRange ||
+                        selection.ShapeRange.Count != 1 || selection.ShapeRange[1].Type != MsoShapeType.msoGroup)
+                        throw new ArgumentException("请先在幻灯片上整体选中一个组合，再执行粘贴进组合。");
+                    app.StartNewUndoEntry();
+                    MergeIntoGroup(selection.ShapeRange[1], slide.Shapes.Paste()).Select();
+                    return;
+                }
+            }
             var page = PageSize();
             app.StartNewUndoEntry();
-            if (mode == PasteAction.InPlace)
-            {
-                // 组合被选中时普通粘贴会并入组合，先取消选区保证粘贴落在页面上。
-                var window = app.ActiveWindow;
-                if (window.Selection.Type == PPT.PpSelectionType.ppSelectionShapes)
-                    window.Selection.Unselect();
-                var pasted = slide.Shapes.Paste();
-                var shape = PlaceAtPoint(pasted, CursorPoint(window, page));
-                shape.Select();
-                return;
-            }
-            var range = mode == PasteAction.Fit ? slide.Shapes.Paste() :
+            var pasted = mode == PasteAction.Fit ? slide.Shapes.Paste() :
                 slide.Shapes.PasteSpecial(PPT.PpPasteDataType.ppPastePNG);
-            var placed = PlacePasted(range, page, mode);
-            placed.Select();
+            PlacePasted(pasted, page, mode).Select();
+        }
+
+        internal static PPT.Shape ReplaceWithClipboard(PPT.Application application, PPT.ShapeRange range, PPT.Slide slide)
+        {
+            // 目标区域取全部所选对象旋转后外框的包围盒。
+            double left = double.MaxValue, top = double.MaxValue, right = double.MinValue, bottom = double.MinValue;
+            for (int i = 1; i <= range.Count; i++)
+            {
+                var pose = ReadPose(range[i]);
+                left = Math.Min(left, pose.Center.X - pose.HalfSpan(true));
+                right = Math.Max(right, pose.Center.X + pose.HalfSpan(true));
+                top = Math.Min(top, pose.Center.Y - pose.HalfSpan(false));
+                bottom = Math.Max(bottom, pose.Center.Y + pose.HalfSpan(false));
+            }
+            if (right <= left || bottom <= top) throw new ArgumentException("选区没有可替换的范围。");
+            try
+            {
+                // 组合被选中时普通粘贴会并入组合，先取消选区；无窗口宿主下跳过。
+                var selection = application.ActiveWindow.Selection;
+                if (selection.Type == PPT.PpSelectionType.ppSelectionShapes) selection.Unselect();
+            }
+            catch { }
+            application.StartNewUndoEntry();
+            // 剪贴板不含形状时 Paste 在此抛出，原对象尚未删除。
+            var pasted = slide.Shapes.Paste();
+            var shape = FitInto(pasted, new Rect(left, top, right - left, bottom - top));
+            for (int i = range.Count; i >= 1; i--) range[i].Delete();
+            return shape;
+        }
+
+        internal static PPT.Shape FitInto(PPT.ShapeRange pasted, Rect target)
+        {
+            PPT.Shape shape = null;
+            try
+            {
+                shape = pasted.Count == 1 ? pasted[1] : pasted.Group();
+                var pose = ReadPose(shape);
+                double scale = Math.Min(target.Width / (pose.HalfSpan(true) * 2),
+                    target.Height / (pose.HalfSpan(false) * 2));
+                if (!double.IsFinite(scale) || scale <= 0) throw new ArgumentException("替换内容尺寸无效。");
+                SetPose(shape, pose with
+                {
+                    Width = pose.Width * scale,
+                    Height = pose.Height * scale,
+                    Center = new Point(target.X + target.Width / 2, target.Y + target.Height / 2)
+                });
+                return shape;
+            }
+            catch
+            {
+                if (shape != null) shape.Delete();
+                else pasted.Delete();
+                throw;
+            }
+        }
+
+        internal static PPT.Shape MergeIntoGroup(PPT.Shape group, PPT.ShapeRange pasted)
+        {
+            dynamic parent = null;
+            try { parent = pasted[1].ParentGroup; }
+            catch { }
+            // 新版 PowerPoint 会把粘贴内容直接并入选中的组合。
+            if (parent != null && parent.Id == group.Id) return group;
+
+            // 其余版本：解散原组合，把原成员与粘贴内容重新编组，保持组合可编辑。
+            dynamic slide = group.Parent;
+            try
+            {
+                var members = group.Ungroup();
+                var indices = new List<object>();
+                for (int i = 1; i <= members.Count; i++) indices.Add(IndexById(slide, members[i].Id));
+                for (int i = 1; i <= pasted.Count; i++) indices.Add(IndexById(slide, pasted[i].Id));
+                return slide.Shapes.Range(indices.ToArray()).Group();
+            }
+            catch (Exception error)
+            {
+                throw new InvalidOperationException("重新编组失败，请在 PowerPoint 中撤销本次操作。", error);
+            }
+        }
+
+        private static int IndexById(dynamic slide, int id)
+        {
+            for (int i = 1; i <= slide.Shapes.Count; i++)
+                if (slide.Shapes[i].Id == id) return i;
+            throw new InvalidOperationException("形状在重新编组时丢失。");
         }
 
         private static Point CursorPoint(PPT.DocumentWindow window, Size page)

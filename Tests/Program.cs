@@ -37,13 +37,13 @@ class Program
         var distinct = nodes.Values.Cast<RibbonNode>().Distinct().ToList();
         if (root.Descendants(ns + "tab").Count() != 2 ||
             root.Descendants(ns + "group").Count() != 7 ||
-            root.Descendants(ns + "button").Count() != 329 ||
+            root.Descendants(ns + "button").Count() != 331 ||
             root.Descendants(ns + "splitButton").Count() != 20)
             throw new Exception("功能区控件数量不符");
         var bound = distinct.Count(n => typeof(RibbonNode).GetField("Click", flags).GetValue(n) != null);
-        // 新增 24 个功能按钮、两个菜单各 9 个联动锚点；等距 2 项、原位粘贴 1 项、
+        // 新增 26 个功能按钮、两个菜单各 9 个联动锚点；等距 2 项、粘贴增强 4 项、
         // 朝向圆心开关 1 项、上下文菜单 9 项、文字强调 2 项。
-        if (bound != 347) throw new Exception($"点击绑定数量不符 {bound}");
+        if (bound != 349) throw new Exception($"点击绑定数量不符 {bound}");
         foreach (string id in Enum.GetNames<PositionCommand>().Select(name => "position" + name).Append("saveSelectedSlides"))
             if (!ribbon.Nodes.ContainsKey(id) || !root.Descendants(ns + "button").Any(b => (string)b.Attribute("id") == id))
                 throw new Exception($"缺少功能区入口 {id}");
