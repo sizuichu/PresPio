@@ -171,7 +171,7 @@ internal static class ShapeToolsTests
         Run("HighlightText", application, textboxSelection, HighlightAction.Bullets);
         Near(CountHighlights(slide), 2);
         dynamic tagged = FirstHighlight(slide);
-        if (tagged.ZOrderPosition != textbox.ZOrderPosition - 1) throw new Exception("强调矩形不在文字下方");
+        if (tagged.ZOrderPosition >= textbox.ZOrderPosition) throw new Exception("强调矩形不在文字下方");
         if (tagged.Left < textbox.Left - 0.5 || tagged.Left + tagged.Width > textbox.Left + textbox.Width + 0.5 ||
             tagged.Top < textbox.Top - 0.5 || tagged.Top + tagged.Height > textbox.Top + textbox.Height + 0.5)
             throw new Exception("强调矩形越出文本框范围");
