@@ -2,14 +2,16 @@
 
 参考 [sizuichu/PowerPointLabs 的 79e6be4 快照](https://github.com/sizuichu/PowerPointLabs/tree/79e6be4882b736a0cb4828e06a96286de9b3aed6)，提交时间为 2020-05-16。此清单针对这个分支快照。源工程是 .NET Framework 4.5 VSTO，目标是 iDesk plus 的 .NET 10 COM 加载项。原仓库附有 [GPL v2](https://github.com/sizuichu/PowerPointLabs/blob/79e6be4882b736a0cb4828e06a96286de9b3aed6/LICENSE)。本批根据操作行为独立实现，代码、界面和图标使用主项目自己的实现。
 
-## 本批可以直接使用的 10 个命令
+## 本批可以直接使用的命令
 
-在「iDesk plus → 图形组 → 位置工具」中使用前 9 项。先单击基准对象，再按住 Ctrl 依次选择其余对象。以 PowerPoint 返回的选区顺序为准。若选中的是组合，请选择整个组合。
+在「iDesk plus → 图形组 → 位置工具」中使用前 11 项。先单击基准对象，再按住 Ctrl 依次选择其余对象。以 PowerPoint 返回的选区顺序为准。若选中的是组合，请选择整个组合。
 
 | 命令 | 最少选择 | 操作结果 |
 |---|---:|---|
 | 横向贴靠 | 2 | 固定首选对象，按左边界顺序向左右两侧消除间隙，各对象保留原高度位置。 |
 | 纵向贴靠 | 2 | 固定首选对象，按上边界顺序向上下两侧贴靠，各对象保留原水平位置。 |
+| 横向等距 | 2 | 固定首选对象，按左边界顺序使相邻对象的外框间距等于原间距平均值；有重叠时退化为贴靠。 |
+| 纵向等距 | 2 | 固定首选对象，按上边界顺序使相邻对象的外框间距相等，规则同横向等距。 |
 | 横向贴靠并居中 | 2 | 贴靠后各对象中心落在首选对象的水平中线上。 |
 | 纵向贴靠并居中 | 2 | 贴靠后各对象中心落在首选对象的垂直中线上。 |
 | 径向对齐 | 3 | 第一个对象为圆心，第二个确定半径，其余对象沿各自方向移到同一圆周。 |
@@ -17,7 +19,10 @@
 | 圆弧等角分布 | 4 | 前三个对象分别确定圆心、起点、终点，其余对象等分从起点到终点的顺时针弧。 |
 | 长边转水平 | 1 | 按对象宽高与当前旋转角选取最近的横向姿态。 |
 | 长边转垂直 | 1 | 按对象宽高与当前旋转角选取最近的纵向姿态。 |
-| 选中页另存为 PPTX | 1 页 | 在缩略图栏或幻灯片浏览视图选页，通过「工具组 → 定稿」的下拉菜单保存为单份 PPTX，沿用源文稿页序。 |
+
+「位置工具」菜单末尾有「朝向圆心」开关：开启后，径向对齐与两种角分布在移动对象的同时，把对象旋转到前向指向圆心（普通形状以右向为前向，箭头等竖直符号以上向为前向）。
+
+「编辑组 → 增强粘贴」另有完整适配粘贴、铺满粘贴为图片和原位粘贴（粘贴到鼠标光标所在位置、保持原始尺寸，光标在页面外时收敛到页内）；「工具组 → 定稿」的「选中页另存为 PPTX」会记忆上次保存目录作为下次对话框的默认位置。
 
 **示例**　把 6 个图标排成正六边形时，先选中心参考对象，再选第一个图标和其他 5 个图标。先执行「径向对齐」统一半径，接着执行「整圆等角分布」。相邻图标的中心夹角为 60°。若对象与圆心重合，请先将它移开。
 
@@ -29,15 +34,15 @@
 
 | 模块及状态 | 参考代码与功能 | 对接位置、剩余工作及验收 |
 |---|---|---|
-| PositionsLab · 部分迁移 | PositionsLabMain.cs、PositionsLabSettings.cs。贴靠、径向对齐、角分布、方向校正、交换、网格、旋转复制。 | 已接入位置工具 9 项。后续补边界等距与动态朝向；用宽度不同的图标检查间隙和朝向。 |
-| SaveLab · 部分迁移 | SaveLabMain.cs、SaveLabSettings.cs。按幻灯片 ID 保留选中页，设置保存位置。 | 已接入定稿菜单。独立默认目录设置待补。验证非连续选页、隐藏页、备注与目标冲突。 |
-| ResizeLab · 可复用 | ResizeLabMain.Equalize.cs、Match、FitToSlide、ShrinkStretch、AdjustProportionally 等分部。区分实际尺寸与旋转后的可见尺寸。 | 接「图形组」高度、宽度统一。优先补同宽高、视觉尺寸和锚点；旋转 90° 后以可见宽度对齐，检查锚点。 |
-| CropLab · 可复用 | CropToShape.cs、CropToSlide.cs、CropToSame.cs、CropToAspectRatio.cs、CropOutPadding.cs。形状裁切、越界裁剪、同尺寸、比例和去透明边。 | 接现有形状裁图。先测带透明边 PNG、全透明图及已裁剪图；不能因重复执行继续裁掉内容。 |
-| PasteLab · 可复用 | PasteToFitSlide.cs、PasteToFillSlide.cs、ReplaceWithClipboard.cs、PasteIntoGroup.cs、PasteAtCursorPosition.cs。另含原位粘贴。 | 复用剪贴板保护和图片替换入口。先做完整适配与铺满裁切，再验证替换后动画及组内层次。 |
-| ShortcutsLab · 可复用 | ActionFramework/ShortcutsLab/ContextMenuContentHandler.cs。按选区提供重命名、隐藏、转图片、入组、铺满、收藏、导图与粘贴。 | 在 Com/Ribbon.cs 增加上下文菜单，复用现有命令。分别检查缩略图、文本编辑、形状和图片右键菜单。 |
+| PositionsLab · 已迁移 | PositionsLabMain.cs、PositionsLabSettings.cs。贴靠、径向对齐、角分布、方向校正、交换、网格、旋转复制。 | 已接入位置工具 11 项：原 9 项加横向/纵向等距，另加「朝向圆心」动态朝向开关。用宽度不同的图标检查等距间隙和朝向。 |
+| SaveLab · 已迁移 | SaveLabMain.cs、SaveLabSettings.cs。按幻灯片 ID 保留选中页，设置保存位置。 | 已接入定稿菜单，成功保存后记忆目录作为下次默认位置。验证非连续选页、隐藏页、备注与目标冲突。 |
+| ResizeLab · 已迁移 | ResizeLabMain.Equalize.cs、Match、FitToSlide、ShrinkStretch、AdjustProportionally 等分部。区分实际尺寸与旋转后的可见尺寸。 | 「尺寸增强」8 项已接入：同宽/同高/同宽高、视觉宽高匹配、页宽页高适配与完整适配，配合 9 宫格锚点；旋转 90° 后以可见宽度对齐已实测。 |
+| CropLab · 已迁移 | CropToShape.cs、CropToSlide.cs、CropToSame.cs、CropToAspectRatio.cs、CropOutPadding.cs。形状裁切、越界裁剪、同尺寸、比例和去透明边。 | 「智能裁剪」7 项已接入：四种比例、裁成首张尺寸、裁掉画布外部分与去除透明边，重复执行不再继续裁内容（实测）。 |
+| PasteLab · 部分迁移 | PasteToFitSlide.cs、PasteToFillSlide.cs、ReplaceWithClipboard.cs、PasteIntoGroup.cs、PasteAtCursorPosition.cs。另含原位粘贴。 | 完整适配粘贴、铺满粘贴为图片、原位粘贴已接入并实测。剩余：替换选中对象（ReplaceWithClipboard）、粘贴进组合（PasteIntoGroup），验证替换后动画及组内层次。 |
+| ShortcutsLab · 部分迁移 | ActionFramework/ShortcutsLab/ContextMenuContentHandler.cs。按选区提供重命名、隐藏、转图片、入组、铺满、收藏、导图与粘贴。 | 已在 Com/Ribbon.cs 输出 contextMenus：形状右键（同宽/同高/同宽高/同步填充/同步描边）、图片右键（去除透明边/裁掉画布外/正方形/宽屏）。剩余重命名、隐藏、转图片、入组、收藏等专属命令。 |
 | ColorsLab · 可复用 | ColorsLabPaneWPF.xaml.cs、ColorHelper.cs、Magnifier.xaml.cs。主色、选色放大镜、派生色和收藏色板。 | 接配色助手与颜色窗格。保存一组配色后重开文稿，核对 RGB 和收藏顺序。 |
 | ShapesLab · 可复用 | CustomShapePane.cs、ShapesLabUtils.cs。自定义形状收藏、管理与插入。 | 对接 Services/MaterialLibrary。验证带图片的组合跨稿插入后仍可编辑，并检查缩略图。 |
-| SyncLab · 可复用 | SyncFormatUtil.cs、SyncLabShapeStorage.cs。保存并选择性同步填充、线条、文字、效果和位置。 | 扩展已有样式收藏，提供属性勾选；仅同步描边时，目标文字、字体、填充与位置应保留。 |
+| SyncLab · 已迁移 | SyncFormatUtil.cs、SyncLabShapeStorage.cs。保存并选择性同步填充、线条、文字、效果和位置。 | 「格式同步」5 项已接入：纯色填充、描边、字体、阴影、角度。2026-12-15 修复阴影同步：新版 PowerPoint 写入预设 Shadow.Type 会吞掉后续属性写入，改为按属性逐项同步。属性勾选面板（仅同步描边时保留目标文字/字体/填充/位置）仍待开发。 |
 | HighlightLab · 待开发 | HighlightBulletsText.cs、HighlightBulletsBackground.cs、HighlightTextFragments.cs、RemoveHighlighting.cs。强调项目符号或局部文字。 | 接编辑组。选择部分中文和英文混排文字，验证清除后原字体及手工标色。 |
 | AgendaLab · 待开发 | AgendaLabMain.cs、AgendaLabTemplateSyncLogic.cs。按节生成文字、视觉、侧边栏目录，支持更新和移除。 | 复用文档分节入口。重命名与移动节后更新目录，检查跳转目标，删除时仅清理生成内容。 |
 | TimerLab · 待开发 | TimerLabPaneWPF.xaml.cs。正计时、倒计时、刻度、进度条、滑块动画。 | 工具组参数窗体。放映 60 秒与 90 秒样例，核对结束时间和二次放映。 |
@@ -55,7 +60,7 @@
 1. 从 [Ribbon1.xml](https://github.com/sizuichu/PowerPointLabs/blob/79e6be4882b736a0cb4828e06a96286de9b3aed6/PowerPointLabs/PowerPointLabs/Ribbon1.xml) 核对真实入口。主选项卡有 7 组、60 个带 onAction 的控件和 6 个动态菜单。60 个控件包含设置、帮助和开关。XML 中可解析出 13 个右键上下文，其中 10 个动态加载。被注释的表格、SmartArt 等入口未计入。
 2. 从 Ribbon1.cs 的 OnAction、GetEnabled、GetContent 进入 ActionFramework/Common/Factory/ActionHandlerFactory.cs 等工厂，按 id 或 tag 找到处理程序。以另存为例，SavePresentations 对应 ActionFramework/SaveLab/SaveLabButton/SaveLabButtonActionHandler.cs，再进入 SaveLab/SaveLabMain.cs。另见[设计说明](https://github.com/sizuichu/PowerPointLabs/blob/79e6be4882b736a0cb4828e06a96286de9b3aed6/doc/SoftwareDesign.md)。
 3. iDesk plus 的注册入口在 [MyRibbon.Designer.cs](../Ribbon/MyRibbon.Designer.cs)，命令在 [PositionTools.cs](../Ribbon/PositionTools.cs) 和 [SaveSelectedSlides.cs](../Ribbon/SaveSelectedSlides.cs)。[位置计算](../Services/PositionLayout.cs)先生成完整目标结果，再统一写入 PowerPoint。若某个对象写入失败，尝试还原已改动的对象。另存命令只在临时副本上删页，校验后交付目标文件。
-4. 建议下一批先补 ResizeLab 的视觉尺寸与锚点，再补 CropLab 的透明边裁剪和 PasteLab 的完整适配、铺满。这些功能可共享图形边界与图片比例测试。独立的帮助、教程、反馈、关于、保持选项卡焦点和自动压缩开关属于宿主配套，另行评估。
+4. 2026-12-15 批次已落地：位置工具补齐横向/纵向等距与「朝向圆心」动态朝向，选中页另存记忆默认目录，增强粘贴补原位粘贴，并接入形状/图片右键上下文菜单；ResizeLab、CropLab、SyncLab 的对应能力此前已就绪并随本批回归确认。建议下一批按清单顺序做 HighlightLab（待开发首位：强调项目符号/片段背景与移除强调），再补 PasteLab 剩余的替换选中对象与粘贴进组合，两者可共享选区与剪贴板保护代码。独立的帮助、教程、反馈、关于、保持选项卡焦点和自动压缩开关属于宿主配套，另行评估。
 
 ## 如何复验
 
@@ -66,4 +71,4 @@ dotnet run --project Tests -p:AutoRegisterDebug=false
 dotnet run --project Tests -p:AutoRegisterDebug=false -- --labs-office
 ```
 
-[测试代码](../Tests/PowerPointLabsTests.cs)覆盖空选区、同心对象、旋转后外框、整圆和跨零角度的顺时针弧。64 位 PowerPoint 实测覆盖 9 个位置操作和选中页另存。另存用例反向传入第 3、1 页 ID，检查输出为第 1、3 页，第三页隐藏属性和备注仍在，原稿仍有 3 页。测试直接调用宿主操作，另存文件选择对话框和手动选区顺序需要在界面核验。
+[测试代码](../Tests/PowerPointLabsTests.cs)覆盖空选区、同心对象、旋转后外框、整圆和跨零角度的顺时针弧，本批新增横向/纵向等距与朝向圆心的布局断言。[Tests/ShapeToolsTests.cs](../Tests/ShapeToolsTests.cs)覆盖尺寸 8 项、格式同步 5 项（含阴影同步修复）、裁剪 7 项、适配/铺满/原位粘贴。[Tests/Program.cs](../Tests/Program.cs)校验功能区 XML 结构（含 contextMenus 两个内置菜单共 9 个复用命令）并经 OpenXmlValidator 验证。64 位 PowerPoint 实测覆盖 11 个位置操作、选中页另存、智能裁剪与三种粘贴。另存用例反向传入第 3、1 页 ID，检查输出为第 1、3 页，第三页隐藏属性和备注仍在，原稿仍有 3 页。测试直接调用宿主操作，另存文件选择对话框和手动选区顺序需要在界面核验。

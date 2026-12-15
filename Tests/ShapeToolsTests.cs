@@ -85,13 +85,14 @@ internal static class ShapeToolsTests
         Run("Synchronize", application, range, SyncAction.Font);
         Near(target.TextFrame.TextRange.Font.Size, 24);
         if (target.TextFrame.TextRange.Text != "原文") throw new Exception("同步字体改变了文字");
-        source.Shadow.Type = 1;
+        source.Shadow.ForeColor.RGB = 255;
+        source.Shadow.Blur = 7f;
+        source.Shadow.Transparency = 0f;
         source.Shadow.Visible = -1;
         source.Shadow.OffsetX = 4f;
-        source.Shadow.Blur = 7f;
+        source.Shadow.OffsetY = -6f;
         Near(source.Shadow.Visible, -1);
         Run("Synchronize", application, range, SyncAction.Shadow);
-        Console.WriteLine($"预设 {source.Shadow.Type} / {target.Shadow.Type}，偏移 {source.Shadow.OffsetX},{source.Shadow.OffsetY} / {target.Shadow.OffsetX},{target.Shadow.OffsetY}");
         Near(target.Shadow.Visible, -1);
         Near(target.Shadow.Blur, source.Shadow.Blur);
         Near(target.Shadow.OffsetX, source.Shadow.OffsetX);
@@ -142,7 +143,7 @@ internal static class ShapeToolsTests
                 }
             }
             Console.WriteLine("智能裁剪 7 项通过");
-            foreach (var mode in Enum.GetValues<PasteAction>())
+            foreach (var mode in new[] { PasteAction.Fit, PasteAction.Fill })
             {
                 dynamic picture = Picture();
                 Run("PlacePasted", RangeOf(picture), page, mode);
@@ -153,7 +154,62 @@ internal static class ShapeToolsTests
                 if (mode == PasteAction.Fill) Near(picture.PictureFormat.Crop.PictureWidth, 1200);
             }
             Console.WriteLine("适配和铺满布局通过");
+            dynamic inplace = Picture();
+            Run("PlaceAtPoint", RangeOf(inplace), new Point(300, 200));
+            Near(inplace.Left + inplace.Width / 2, 300);
+            Near(inplace.Top + inplace.Height / 2, 200);
+            Near(inplace.Width, 200);
+            Near(inplace.Height, 100);
+            Console.WriteLine("原位粘贴通过");
         }
         finally { File.Delete(png); }
+
+        // 文字强调：每段一个背景矩形，置于文字下方；重复执行不叠加；移除不伤原文。
+        dynamic textbox = slide.Shapes.AddTextbox(1, 30f, 330f, 300f, 90f);
+        textbox.TextFrame.TextRange.Text = "第一段\r第二段";
+        object textboxSelection = slide.Shapes.Range(new object[] { textbox.Name });
+        Run("HighlightText", application, textboxSelection, HighlightAction.Bullets);
+        for (int i = 1; i <= slide.Shapes.Count; i++)
+        {
+            dynamic shape = slide.Shapes[i];
+            Console.WriteLine($"HL {shape.Name} type={shape.Type} tags={shape.Tags.Count}");
+            for (int t = 1; t <= shape.Tags.Count; t++)
+                Console.WriteLine($"   tag{t}={shape.Tags.Name(t)}");
+        }
+        Near(CountHighlights(slide), 2);
+        dynamic tagged = FirstHighlight(slide);
+        if (tagged.ZOrderPosition != textbox.ZOrderPosition - 1) throw new Exception("强调矩形不在文字下方");
+        if (tagged.Left < textbox.Left - 0.5 || tagged.Left + tagged.Width > textbox.Left + textbox.Width + 0.5 ||
+            tagged.Top < textbox.Top - 0.5 || tagged.Top + tagged.Height > textbox.Top + textbox.Height + 0.5)
+            throw new Exception("强调矩形越出文本框范围");
+        Run("HighlightText", application, textboxSelection, HighlightAction.Bullets);
+        Near(CountHighlights(slide), 2);
+        Run("HighlightText", application, textboxSelection, HighlightAction.Remove);
+        Near(CountHighlights(slide), 0);
+        if (textbox.TextFrame.TextRange.Text != "第一段\r第二段") throw new Exception("移除强调改变了文字");
+        Console.WriteLine("文字强调通过");
+    }
+
+    private static int CountHighlights(dynamic slide)
+    {
+        int count = 0;
+        for (int i = 1; i <= slide.Shapes.Count; i++)
+        {
+            dynamic shape = slide.Shapes[i];
+            for (int t = 1; t <= shape.Tags.Count; t++)
+                if (shape.Tags.Name(t) == "PresPioHighlight") { count++; break; }
+        }
+        return count;
+    }
+
+    private static dynamic FirstHighlight(dynamic slide)
+    {
+        for (int i = 1; i <= slide.Shapes.Count; i++)
+        {
+            dynamic shape = slide.Shapes[i];
+            for (int t = 1; t <= shape.Tags.Count; t++)
+                if (shape.Tags.Name(t) == "PresPioHighlight") return shape;
+        }
+        throw new Exception("未找到强调矩形");
     }
 }

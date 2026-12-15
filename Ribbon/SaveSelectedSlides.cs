@@ -33,13 +33,21 @@ namespace PresPio
                 var source = app.ActivePresentation;
                 var slides = selection.SlideRange;
                 int[] ids = Enumerable.Range(1, slides.Count).Select(i => slides[i].SlideID).ToArray();
+                // 独立默认目录：首次为空，成功保存后记忆所在目录供下次使用。
+                var settings = Properties.Settings.Default;
+                string folder = settings.SaveSlidesFolder;
+                if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) folder = null;
                 var dialog = new SaveFileDialog
                 {
                     Title = $"另存选中的 {ids.Length} 页", Filter = "PowerPoint 演示文稿 (*.pptx)|*.pptx",
                     DefaultExt = ".pptx", AddExtension = true, OverwritePrompt = true,
+                    InitialDirectory = folder,
                     FileName = Path.GetFileNameWithoutExtension(source.Name) + "-选中页.pptx"
                 };
-                if (dialog.ShowDialog() == true) ExportSelectedSlides(source, ids, dialog.FileName);
+                if (dialog.ShowDialog() != true) return;
+                ExportSelectedSlides(source, ids, dialog.FileName);
+                settings.SaveSlidesFolder = Path.GetDirectoryName(dialog.FileName);
+                settings.Save();
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "选中页另存为 PPTX"); }
         }

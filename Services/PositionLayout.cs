@@ -7,6 +7,7 @@ namespace PresPio
     internal enum PositionCommand
     {
         JoinRows, JoinColumns, JoinRowsCentered, JoinColumnsCentered,
+        DistributeRows, DistributeColumns,
         EqualRadius, Circle, Arc, SnapHorizontal, SnapVertical
     }
 
@@ -24,7 +25,7 @@ namespace PresPio
 
     internal static class PositionLayout
     {
-        internal static ShapePose[] Calculate(ShapePose[] source, PositionCommand command)
+        internal static ShapePose[] Calculate(ShapePose[] source, PositionCommand command, bool faceCenter = false)
         {
             int minimum = command switch
             {
@@ -54,7 +55,11 @@ namespace PresPio
                 case PositionCommand.EqualRadius:
                 case PositionCommand.Circle:
                 case PositionCommand.Arc:
-                    ArrangeAroundCenter(result, command);
+                    ArrangeAroundCenter(result, command, faceCenter);
+                    break;
+                case PositionCommand.DistributeRows:
+                case PositionCommand.DistributeColumns:
+                    Distribute(result, command == PositionCommand.DistributeRows);
                     break;
                 default:
                     Join(result, command is PositionCommand.JoinRows or PositionCommand.JoinRowsCentered,
@@ -64,11 +69,11 @@ namespace PresPio
             return result;
         }
 
-        private static void Join(ShapePose[] items, bool horizontal, bool align)
+        private static void Join(ShapePose[] items, bool horizontal, bool align, double gap = 0, int[] order = null)
         {
             var anchor = items[0].Center;
             double Axis(Point p) => horizontal ? p.X : p.Y;
-            var order = Enumerable.Range(0, items.Length)
+            order ??= Enumerable.Range(0, items.Length)
                 .OrderBy(i => Axis(items[i].Center) - items[i].HalfSpan(horizontal)).ToArray();
             int pivot = Array.IndexOf(order, 0);
             // 从固定的首选对象向两端排布，原来位于两侧的对象保持各自的次序。
@@ -79,7 +84,7 @@ namespace PresPio
                 {
                     int i = order[j];
                     double radius = items[i].HalfSpan(horizontal);
-                    double next = edge + direction * radius;
+                    double next = edge + direction * (gap + radius);
                     var baseline = align ? anchor : items[i].Center;
                     items[i] = items[i] with { Center = horizontal ? new Point(next, baseline.Y) : new Point(baseline.X, next) };
                     edge = next + direction * radius;
@@ -87,7 +92,30 @@ namespace PresPio
             }
         }
 
-        private static void ArrangeAroundCenter(ShapePose[] items, PositionCommand command)
+        private static void Distribute(ShapePose[] items, bool horizontal)
+        {
+            double Axis(Point p) => horizontal ? p.X : p.Y;
+            var order = Enumerable.Range(0, items.Length)
+                .OrderBy(i => Axis(items[i].Center) - items[i].HalfSpan(horizontal)).ToArray();
+            // 目标间距取全部相邻外框间距的平均值；有重叠时退化为贴靠，避免对象交叉。
+            double total = 0;
+            for (int j = 1; j < order.Length; j++)
+            {
+                var previous = items[order[j - 1]];
+                total += Axis(items[order[j]].Center) - items[order[j]].HalfSpan(horizontal)
+                    - (Axis(previous.Center) + previous.HalfSpan(horizontal));
+            }
+            Join(items, horizontal, false, Math.Max(total, 0) / (order.Length - 1), order);
+        }
+
+        // PowerPoint 坐标 Y 向下，Rotation 顺时针为正。非符号形状的前向是 +X，竖直符号的前向是 -Y。
+        internal static double Facing(Point from, Point center, bool verticalSymbol)
+        {
+            double degrees = Math.Atan2(center.Y - from.Y, center.X - from.X) * 180 / Math.PI;
+            return ((degrees + (verticalSymbol ? 90 : 0)) % 360 + 360) % 360;
+        }
+
+        private static void ArrangeAroundCenter(ShapePose[] items, PositionCommand command, bool faceCenter)
         {
             Point center = items[0].Center;
             var vectors = items.Select(item => item.Center - center).ToArray();
@@ -97,6 +125,7 @@ namespace PresPio
             {
                 for (int i = 2; i < items.Length; i++)
                     items[i] = items[i] with { Center = center + vectors[i] * (vectors[1].Length / vectors[i].Length) };
+                if (faceCenter) Orient(items, 2, center);
                 return;
             }
 
@@ -115,6 +144,13 @@ namespace PresPio
                 var radial = new Vector(Math.Cos(radians), Math.Sin(radians));
                 items[i] = items[i] with { Center = center + radial * vectors[i].Length };
             }
+            if (faceCenter) Orient(items, first, center);
+        }
+
+        private static void Orient(ShapePose[] items, int first, Point center)
+        {
+            for (int i = first; i < items.Length; i++)
+                items[i] = items[i] with { Angle = Facing(items[i].Center, center, items[i].VerticalSymbol) };
         }
     }
 }

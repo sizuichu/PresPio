@@ -41,6 +41,33 @@ internal static class PowerPointLabsTests
         Near(arc[3].Center.Y, 100 - 70 / Math.Sqrt(2));
         Near(PositionLayout.Calculate([left], PositionCommand.SnapVertical)[0].Angle, 180);
         Near(PositionLayout.Calculate([anchor with { Angle = 340 }], PositionCommand.SnapHorizontal)[0].Angle, 0);
+
+        // 边界等距：目标间距取原间距平均值，首选对象固定。
+        var spread = PositionLayout.Calculate(
+            [anchor, anchor with { Center = new Point(150, 90) }, anchor with { Center = new Point(40, 110) }],
+            PositionCommand.DistributeRows);
+        if (spread[0] != anchor) throw new Exception("等距移动了首选对象");
+        Near(spread[1].Center.X, 155);
+        Near(spread[2].Center.X, 45);
+        Near(spread[2].Center.Y, 110);
+        var column = PositionLayout.Calculate(
+            [anchor, anchor with { Center = new Point(90, 220), Width = 20, Height = 60 },
+             anchor with { Center = new Point(110, 50) }],
+            PositionCommand.DistributeColumns);
+        Near(column[1].Center.Y, 195);
+        Near(column[1].Center.X, 90);
+        Near(column[2].Center.Y, 25);
+
+        // 动态朝向：普通形状前向（+X）指向圆心，竖直符号前向（-Y）指向圆心。
+        var spin = PositionLayout.Calculate([anchor, east, south with { Angle = 30 }],
+            PositionCommand.Circle, true);
+        Near(spin[2].Center.X, 30);
+        Near(spin[2].Angle, 0);
+        var spinSymbol = PositionLayout.Calculate([anchor, east, south with { Angle = 10, VerticalSymbol = true }],
+            PositionCommand.Circle, true);
+        Near(spinSymbol[2].Angle, 90);
+        if (spin[1].Angle != 0 || spin[1].Center != east.Center) throw new Exception("起点对象被改变");
+
         foreach (var command in Enum.GetValues<PositionCommand>())
         {
             try { PositionLayout.Calculate([], command); throw new Exception("未拒绝空选区"); }
@@ -75,7 +102,7 @@ internal static class PowerPointLabsTests
             dynamic fourth = first.Shapes.AddShape(1, 160f, 180f, 30f, 20f);
             var apply = typeof(MyRibbon).GetMethod("ApplyPositionCommand", BindingFlags.Static | BindingFlags.NonPublic);
             var range = first.Shapes.Range(new object[] { 1, 2, 3, 4 });
-            void Run(PositionCommand command) => apply.Invoke(null, new object[] { app, range, command });
+            void Run(PositionCommand command) => apply.Invoke(null, new object[] { app, range, command, false });
             Run(PositionCommand.JoinRowsCentered);
             Near(second.Left, 60);
             Near(second.Top, 85);
@@ -101,6 +128,19 @@ internal static class PowerPointLabsTests
             Near(fourth.Left, 105);
             Near(anchor.Left, 80);
             Console.WriteLine("PowerPoint 九项位置命令通过");
+
+            // 边界等距：目标间距取原间距平均值，首选对象保持不动。
+            anchor.Left = 150f; anchor.Top = 100f;
+            second.Rotation = 180f;
+            second.Left = 250f; second.Top = 150f;
+            third.Left = 100f; third.Top = 180f;
+            fourth.Left = 350f; fourth.Top = 120f;
+            Run(PositionCommand.DistributeRows);
+            Near(third.Left, 70);
+            Near(second.Left, 250);
+            Near(fourth.Left, 320);
+            Near(anchor.Left, 150);
+            Console.WriteLine("横向等距通过");
             var export = typeof(MyRibbon).GetMethod("ExportSelectedSlides", BindingFlags.Static | BindingFlags.NonPublic);
             export.Invoke(null, new object[] { doc, new int[] { last.SlideID, first.SlideID }, path });
             saved = app.Presentations.Open(path, -1, 0, 0);

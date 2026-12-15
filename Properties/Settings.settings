@@ -159,7 +159,7 @@
       <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="Group6" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
+      <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="Group7" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
@@ -263,6 +263,9 @@
     <Setting Name="ImageGalleryPaths" Type="System.Collections.Specialized.StringCollection" Scope="User">
       <Value Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;ArrayOfString xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" /&gt;</Value>
+    </Setting>
+    <Setting Name="SaveSlidesFolder" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile> 

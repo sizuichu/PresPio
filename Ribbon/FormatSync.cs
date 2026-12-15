@@ -84,17 +84,16 @@ namespace PresPio
                 case SyncAction.Shadow:
                     var shadow = sample.Shadow;
                     if (shadow.Visible == MsoTriState.msoFalse) return () => target.Shadow.Visible = MsoTriState.msoFalse;
-                    var type = shadow.Type;
                     int shade = shadow.ForeColor.RGB;
                     float x = shadow.OffsetX, y = shadow.OffsetY, blur = shadow.Blur, opacity = shadow.Transparency;
                     return () =>
                     {
-                        if (type != MsoShadowType.msoShadowMixed) target.Shadow.Type = type;
-                        target.Shadow.Visible = MsoTriState.msoTrue;
+                        // 新版 PowerPoint 的 ShadowFormat 对写入顺序敏感：预设 Type 的写入会
+                        // 吞掉后续属性写入；先写颜色/模糊/透明度「激活」阴影，再写显隐与偏移。
                         target.Shadow.ForeColor.RGB = shade;
                         target.Shadow.Blur = blur;
                         target.Shadow.Transparency = opacity;
-                        // 每次写入后重新读取 PowerPoint 当前的阴影对象。
+                        target.Shadow.Visible = MsoTriState.msoTrue;
                         target.Shadow.OffsetX = x;
                         target.Shadow.OffsetY = y;
                     };

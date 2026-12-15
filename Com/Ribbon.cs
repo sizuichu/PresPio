@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Xml.Linq;
 using Microsoft.Office.Core;
 
@@ -41,6 +42,7 @@ namespace PresPio
     {
         private static readonly XNamespace Ns = "http://schemas.microsoft.com/office/2009/07/customui";
         private readonly List<RibbonNode> Tabs = new List<RibbonNode>();
+        internal readonly List<RibbonNode> ContextMenus = new List<RibbonNode>();
         internal readonly Dictionary<string, RibbonNode> Nodes = new Dictionary<string, RibbonNode>();
         internal void Load(IRibbonUI ui)
         {
@@ -55,21 +57,25 @@ namespace PresPio
             Nodes.Clear();
             var tabs = new XElement(Ns + "tabs");
             foreach (var tab in Tabs) tabs.Add(Render(tab, "tabs"));
+            var contextMenus = ContextMenus.Count == 0 ? null
+                : new XElement(Ns + "contextMenus", ContextMenus.Select(menu => Render(menu, "contextMenus")));
             return new XElement(Ns + "customUI", new XAttribute("onLoad", "RibbonLoaded"),
-                new XElement(Ns + "ribbon", tabs)).ToString(SaveOptions.DisableFormatting);
+                new XElement(Ns + "ribbon", tabs), contextMenus).ToString(SaveOptions.DisableFormatting);
         }
 
         private XElement Render(RibbonNode node, string parent)
         {
             var kind = node.Kind;
             var id = node.Name;
-            Nodes.Add(id, node);
+            // contextMenu 是内置菜单（idMso），不进入 Nodes 回调字典。
+            bool standard = kind != "contextMenu";
+            if (standard) Nodes.Add(id, node);
             bool menu = parent == "menu";
             if (kind == "separator" && menu) kind = "menuSeparator";
-            var element = new XElement(Ns + kind, new XAttribute("id", id));
+            var element = new XElement(Ns + kind, standard ? new XAttribute("id", id) : new XAttribute("idMso", id));
             if (kind == "menuSeparator") element.SetAttributeValue("title", node.Title);
             if (kind == "separator" || kind == "menuSeparator") return element;
-            element.SetAttributeValue("getVisible", "IsVisible");
+            if (standard) element.SetAttributeValue("getVisible", "IsVisible");
             if (kind == "splitButton")
             {
                 element.SetAttributeValue("getEnabled", "IsEnabled");
@@ -85,7 +91,8 @@ namespace PresPio
             else
             {
                 if (kind == "tab" || kind == "group") element.SetAttributeValue("label", node.Label);
-                else if (kind != "buttonGroup")
+                // contextMenu 自身只接受 idMso 与 getVisible，装饰属性只用于其中的子控件。
+                else if (kind != "buttonGroup" && kind != "contextMenu")
                 {
                     Decorate(element, node);
                     element.SetAttributeValue("getEnabled", "IsEnabled");

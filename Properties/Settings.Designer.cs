@@ -649,7 +649,7 @@ namespace PresPio.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool Group6 {
             get {
                 return ((bool)(this["Group6"]));
@@ -1064,6 +1064,18 @@ namespace PresPio.Properties {
             }
             set {
                 this["ImageGalleryPaths"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SaveSlidesFolder {
+            get {
+                return ((string)(this["SaveSlidesFolder"]));
+            }
+            set {
+                this["SaveSlidesFolder"] = value;
             }
         }
     }

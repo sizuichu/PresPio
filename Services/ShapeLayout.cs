@@ -8,7 +8,7 @@ namespace PresPio
     internal enum SizeAction { Width, Height, Both, VisualWidth, VisualHeight, PageWidth, PageHeight, Fit }
     internal enum CropAction { Square, Wide, Classic, Portrait, Same, Slide, Transparent }
     internal enum SyncAction { Fill, Line, Font, Shadow, Rotation }
-    internal enum PasteAction { Fit, Fill }
+    internal enum PasteAction { Fit, Fill, InPlace }
     internal enum ShapeAnchor { TopLeft, Top, TopRight, Left, Center, Right, BottomLeft, Bottom, BottomRight }
 
     internal static class ShapeLayout

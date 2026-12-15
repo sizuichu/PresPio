@@ -394,7 +394,6 @@ namespace PresPio
             this.tab1.Groups.Add(this.group2);
             this.tab1.Groups.Add(this.group3);
             this.tab1.Groups.Add(this.group4);
-            this.tab1.Groups.Add(this.group5);
             this.tab1.Label = "iDesk plus";
             this.tab1.Name = "tab1";
             // 
@@ -550,6 +549,7 @@ namespace PresPio
             this.group3.Items.Add(this.buttonGroup3);
             this.group3.Items.Add(this.buttonGroup2);
             this.group3.Items.Add(CreatePasteMenu());
+            this.group3.Items.Add(CreateHighlightMenu());
             this.group3.Label = "编辑组";
             this.group3.Name = "group3";
             this.group3.DialogLauncherClick += group3_DialogLauncherClick;
@@ -1296,6 +1296,7 @@ namespace PresPio
             this.group4.Items.Add(CreateSizeMenu());
             this.group4.Items.Add(CreateCropMenu());
             this.group4.Items.Add(CreateSyncMenu());
+            CreateContextMenus();
             this.group4.Items.Add(this.button212);
             this.group4.Items.Add(this.button207);
             this.group4.Items.Add(this.button138);
@@ -3390,8 +3391,9 @@ namespace PresPio
             // 
             // tab2
             // 
+            this.tab2.Groups.Add(this.group5);
             this.tab2.Groups.Add(this.group6);
-            this.tab2.Label = "实验室";
+            this.tab2.Label = "工具箱";
             this.tab2.Name = "tab2";
             // 
             // group6

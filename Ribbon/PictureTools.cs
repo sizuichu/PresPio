@@ -109,10 +109,48 @@ namespace PresPio
                 throw new ArgumentException("请切换到普通幻灯片视图。");
             var page = PageSize();
             app.StartNewUndoEntry();
-            var pasted = mode == PasteAction.Fit ? slide.Shapes.Paste() :
+            if (mode == PasteAction.InPlace)
+            {
+                // 组合被选中时普通粘贴会并入组合，先取消选区保证粘贴落在页面上。
+                var window = app.ActiveWindow;
+                if (window.Selection.Type == PPT.PpSelectionType.ppSelectionShapes)
+                    window.Selection.Unselect();
+                var pasted = slide.Shapes.Paste();
+                var shape = PlaceAtPoint(pasted, CursorPoint(window, page));
+                shape.Select();
+                return;
+            }
+            var range = mode == PasteAction.Fit ? slide.Shapes.Paste() :
                 slide.Shapes.PasteSpecial(PPT.PpPasteDataType.ppPastePNG);
-            var shape = PlacePasted(pasted, page, mode);
-            shape.Select();
+            var placed = PlacePasted(range, page, mode);
+            placed.Select();
+        }
+
+        private static Point CursorPoint(PPT.DocumentWindow window, Size page)
+        {
+            // 用 100pt 对应的屏幕像素差求缩放比，避免依赖系统 DPI；光标在页面外时收敛到页内。
+            double scale = (window.PointsToScreenPixelsX(100) - window.PointsToScreenPixelsX(0)) / 100d;
+            double x = (System.Windows.Forms.Cursor.Position.X - window.PointsToScreenPixelsX(0)) / scale;
+            double y = (System.Windows.Forms.Cursor.Position.Y - window.PointsToScreenPixelsY(0)) / scale;
+            return new Point(Math.Min(Math.Max(x, 0), page.Width), Math.Min(Math.Max(y, 0), page.Height));
+        }
+
+        internal static PPT.Shape PlaceAtPoint(PPT.ShapeRange pasted, Point point)
+        {
+            PPT.Shape shape = null;
+            try
+            {
+                shape = pasted.Count == 1 ? pasted[1] : pasted.Group();
+                var pose = ReadPose(shape);
+                SetPose(shape, pose with { Center = point });
+                return shape;
+            }
+            catch
+            {
+                if (shape != null) shape.Delete();
+                else pasted.Delete();
+                throw;
+            }
         }
 
         internal static PPT.Shape PlacePasted(PPT.ShapeRange pasted, Size page, PasteAction mode)
@@ -121,10 +159,17 @@ namespace PresPio
             try
             {
                 shape = pasted.Count == 1 ? pasted[1] : pasted.Group();
-                if (mode == PasteAction.Fill)
-                    PictureFrame.Read(shape).Cover(new Rect(page), ShapeAnchor.Center).Write(shape);
-                else
-                    SetPose(shape, ShapeLayout.Resize(ReadPose(shape), default, page, SizeAction.Fit, ShapeAnchor.Center));
+                switch (mode)
+                {
+                    case PasteAction.Fill:
+                        PictureFrame.Read(shape).Cover(new Rect(page), ShapeAnchor.Center).Write(shape);
+                        break;
+                    case PasteAction.Fit:
+                        SetPose(shape, ShapeLayout.Resize(ReadPose(shape), default, page, SizeAction.Fit, ShapeAnchor.Center));
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(mode));
+                }
                 return shape;
             }
             catch

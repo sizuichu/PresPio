@@ -25,6 +25,8 @@
     <Compile Include="Ribbon\ShapeTools.cs" />
     <Compile Include="Ribbon\PictureTools.cs" />
     <Compile Include="Ribbon\FormatSync.cs" />
+    <Compile Include="Ribbon\ShortcutsMenu.cs" />
+    <Compile Include="Ribbon\HighlightTools.cs" />
     <Page Include="Views\Windows\Media\ScaleBarWindow.xaml" />
     <Compile Include="Views\Windows\Media\ScaleBarWindow.xaml.cs"><DependentUpon>ScaleBarWindow.xaml</DependentUpon></Compile>
     <Compile Include="Tests\PaneSmoke.cs" Condition="'$(Configuration)' == 'Debug'" />

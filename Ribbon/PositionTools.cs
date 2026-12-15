@@ -9,6 +9,8 @@ namespace PresPio
 {
     public partial class MyRibbon
     {
+        private bool faceCenter;
+
         private RibbonNode CreatePositionMenu()
         {
             var menu = new RibbonNode("Menu")
@@ -26,6 +28,8 @@ namespace PresPio
             }
             Add(PositionCommand.JoinRows, "横向贴靠", "首选对象固定，按左右顺序消除间隙，保留各自的高度位置。");
             Add(PositionCommand.JoinColumns, "纵向贴靠", "首选对象固定，按上下顺序消除间隙，保留各自的水平位置。");
+            Add(PositionCommand.DistributeRows, "横向等距", "首选对象固定，按左边界顺序使相邻对象的外框间距相等。");
+            Add(PositionCommand.DistributeColumns, "纵向等距", "首选对象固定，按上边界顺序使相邻对象的外框间距相等。");
             Add(PositionCommand.JoinRowsCentered, "横向贴靠并居中", "贴靠后，各对象中心与首选对象处于同一水平线。");
             Add(PositionCommand.JoinColumnsCentered, "纵向贴靠并居中", "贴靠后，各对象中心与首选对象处于同一竖直线。");
             Add(PositionCommand.EqualRadius, "径向对齐", "先选圆心，再选半径参照，将其他对象沿原方向移到同一圆周。");
@@ -33,6 +37,14 @@ namespace PresPio
             Add(PositionCommand.Arc, "圆弧等角分布", "依次选择圆心、起点、终点和待排对象。沿顺时针圆弧等分，保留各自半径。");
             Add(PositionCommand.SnapHorizontal, "长边转水平", "将所选对象按长边转到最近的水平方向。");
             Add(PositionCommand.SnapVertical, "长边转垂直", "将所选对象按长边转到最近的垂直方向。");
+            var orient = new RibbonNode("CheckBox")
+            {
+                Name = "positionFaceCenter", Label = "朝向圆心",
+                ScreenTip = "朝向圆心", SuperTip = "开启后，径向对齐与角分布会把对象旋转到前向指向圆心：普通形状以右向为前向，箭头等竖直符号以上向为前向。",
+                Checked = faceCenter
+            };
+            orient.Click += (sender, _) => faceCenter = ((RibbonNode)sender).Checked;
+            menu.Items.Add(orient);
             return menu;
         }
 
@@ -44,7 +56,7 @@ namespace PresPio
                 if (selection == null || selection.Type != PPT.PpSelectionType.ppSelectionShapes ||
                     selection.HasChildShapeRange)
                     throw new ArgumentException("请先在幻灯片上选择对象。组合请整体选中。");
-                ApplyPositionCommand(app, selection.ShapeRange, command);
+                ApplyPositionCommand(app, selection.ShapeRange, command, faceCenter);
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "位置工具"); }
         }
@@ -63,11 +75,12 @@ namespace PresPio
             return new ShapePose(center, width, height, shape.Rotation, verticalSymbol);
         }
 
-        internal static void ApplyPositionCommand(PPT.Application application, PPT.ShapeRange range, PositionCommand command)
+        internal static void ApplyPositionCommand(PPT.Application application, PPT.ShapeRange range,
+            PositionCommand command, bool faceCenter = false)
         {
             var shapes = Enumerable.Range(1, range.Count).Select(i => range[i]).ToArray();
             var before = shapes.Select(ReadPose).ToArray();
-            var after = PositionLayout.Calculate(before, command);
+            var after = PositionLayout.Calculate(before, command, faceCenter);
             var modified = new Stack<int>();
             try
             {

@@ -33,19 +33,31 @@ class Program
         foreach (var group in root.Descendants().GroupBy(e => e.Name.LocalName))
             Console.WriteLine($"{group.Key} {group.Count()}");
         var ns = root.Name.Namespace;
-        if (root.Descendants(ns + "tab").Count() != 2 ||
-            root.Descendants(ns + "group").Count() != 7 ||
-            root.Descendants(ns + "button").Count() != 315 ||
-            root.Descendants(ns + "splitButton").Count() != 20)
-            throw new Exception("功能区控件数量不符");
         var nodes = (System.Collections.IDictionary)typeof(MyRibbon).GetField("Nodes", flags).GetValue(ribbon);
         var distinct = nodes.Values.Cast<RibbonNode>().Distinct().ToList();
+        if (root.Descendants(ns + "tab").Count() != 2 ||
+            root.Descendants(ns + "group").Count() != 7 ||
+            root.Descendants(ns + "button").Count() != 329 ||
+            root.Descendants(ns + "splitButton").Count() != 20)
+            throw new Exception("功能区控件数量不符");
         var bound = distinct.Count(n => typeof(RibbonNode).GetField("Click", flags).GetValue(n) != null);
-        // 新增 22 个功能按钮和两个菜单各 9 个联动锚点。
-        if (bound != 332) throw new Exception($"点击绑定数量不符 {bound}");
+        // 新增 24 个功能按钮、两个菜单各 9 个联动锚点；等距 2 项、原位粘贴 1 项、
+        // 朝向圆心开关 1 项、上下文菜单 9 项、文字强调 2 项。
+        if (bound != 347) throw new Exception($"点击绑定数量不符 {bound}");
         foreach (string id in Enum.GetNames<PositionCommand>().Select(name => "position" + name).Append("saveSelectedSlides"))
             if (!ribbon.Nodes.ContainsKey(id) || !root.Descendants(ns + "button").Any(b => (string)b.Attribute("id") == id))
                 throw new Exception($"缺少功能区入口 {id}");
+        // ShortcutsLab：形状与图片右键菜单复用现有命令。
+        var contextMenus = root.Descendants(ns + "contextMenus").ToList();
+        var contextEntries = contextMenus.SelectMany(m => m.Elements(ns + "contextMenu")).ToList();
+        if (contextMenus.Count != 1 || contextEntries.Count != 2 ||
+            contextEntries.Any(menu => menu.Attribute("idMso") == null) ||
+            contextEntries.SelectMany(menu => menu.Elements(ns + "button")).Count() != 9)
+            throw new Exception("上下文菜单结构不符");
+        foreach (string id in new[] { "ctxShapeWidth", "ctxPictureTransparent" })
+            if (!ribbon.Nodes.ContainsKey(id) ||
+                !contextEntries.SelectMany(menu => menu.Elements(ns + "button")).Any(b => (string)b.Attribute("id") == id))
+                throw new Exception($"缺少上下文菜单入口 {id}");
         ShapeToolsTests.Layout(ribbon);
         foreach (var attribute in root.DescendantsAndSelf().Attributes()
                      .Where(a => a.Name.LocalName.StartsWith("get") || a.Name.LocalName.StartsWith("on")))
