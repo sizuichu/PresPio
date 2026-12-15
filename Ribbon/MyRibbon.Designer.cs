@@ -1296,6 +1296,7 @@ namespace PresPio
             this.group4.Items.Add(CreateSizeMenu());
             this.group4.Items.Add(CreateCropMenu());
             this.group4.Items.Add(CreateSyncMenu());
+            this.group4.Items.Add(CreateEffectMenu());
             CreateContextMenus();
             this.group4.Items.Add(this.button212);
             this.group4.Items.Add(this.button207);

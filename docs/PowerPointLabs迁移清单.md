@@ -39,15 +39,15 @@
 | ResizeLab · 已迁移 | ResizeLabMain.Equalize.cs、Match、FitToSlide、ShrinkStretch、AdjustProportionally 等分部。区分实际尺寸与旋转后的可见尺寸。 | 「尺寸增强」8 项已接入：同宽/同高/同宽高、视觉宽高匹配、页宽页高适配与完整适配，配合 9 宫格锚点；旋转 90° 后以可见宽度对齐已实测。 |
 | CropLab · 已迁移 | CropToShape.cs、CropToSlide.cs、CropToSame.cs、CropToAspectRatio.cs、CropOutPadding.cs。形状裁切、越界裁剪、同尺寸、比例和去透明边。 | 「智能裁剪」7 项已接入：四种比例、裁成首张尺寸、裁掉画布外部分与去除透明边，重复执行不再继续裁内容（实测）。 |
 | PasteLab · 已迁移 | PasteToFitSlide.cs、PasteToFillSlide.cs、ReplaceWithClipboard.cs、PasteIntoGroup.cs、PasteAtCursorPosition.cs。另含原位粘贴。 | 「增强粘贴」5 项已接入并实测：完整适配粘贴、铺满粘贴为图片、原位粘贴（光标坐标反算）、替换选中对象（等比适配原选区旋转外框包围盒，剪贴板无形状时原对象保留）、粘贴进组合（COM 不自动并入时解散重编组兜底）。 |
-| ShortcutsLab · 部分迁移 | ActionFramework/ShortcutsLab/ContextMenuContentHandler.cs。按选区提供重命名、隐藏、转图片、入组、铺满、收藏、导图与粘贴。 | 已在 Com/Ribbon.cs 输出 contextMenus：形状右键（同宽/同高/同宽高/同步填充/同步描边）、图片右键（去除透明边/裁掉画布外/正方形/宽屏）。剩余重命名、隐藏、转图片、入组、收藏等专属命令。 |
-| ColorsLab · 可复用 | ColorsLabPaneWPF.xaml.cs、ColorHelper.cs、Magnifier.xaml.cs。主色、选色放大镜、派生色和收藏色板。 | 接配色助手与颜色窗格。保存一组配色后重开文稿，核对 RGB 和收藏顺序。 |
+| ShortcutsLab · 已迁移 | ActionFramework/ShortcutsLab/ContextMenuContentHandler.cs。按选区提供重命名、隐藏、转图片、入组、铺满、收藏、导图与粘贴。 | 形状右键 9 项（同宽/同高/同宽同高/同步填充/同步描边/转为图片/组合对象/收藏到素材库/重命名）、图片右键 6 项（去除透明边/裁掉画布外/正方形/宽屏/转为图片/铺满页面）。重命名复用现成的形状改名窗口，收藏走素材库 CollectSelection（含 Application 提供器幂等注入），转图片用 Shape.Export 导出 PNG 后按原旋转外框重建、不占用剪贴板，铺满页面复用 PictureFrame 铺满裁剪。「隐藏」因 PowerPoint 对象模型无形状级显隐暂缓，可后续以放映期隐藏或移出画布另行评估。 |
+| ColorsLab · 已迁移 | ColorsLabPaneWPF.xaml.cs、ColorHelper.cs、Magnifier.xaml.cs。主色、选色放大镜、派生色和收藏色板。 | 复用现有配色体系：主色（Wpf_ColorThief/ColorAnalyzer）、调色与渐变（Wpf_ColorAdjust/Wpf_Gradient）、主题色（Wpf_ColorTheme）、收藏与最近色板（Page_ColorPane + RecentColors 设置）、派生色（GenerateSubColors）。2026-12-15 补齐屏幕取色放大镜（Views/Windows/Color/Wpf_Magnifier）：跟随光标放大显示屏幕区域，左键拾取中心像素，走配色窗格统一流程（当前色/最近颜色/派生色/应用）。保存一组配色后重开文稿，核对 RGB 和收藏顺序。 |
 | ShapesLab · 可复用 | CustomShapePane.cs、ShapesLabUtils.cs。自定义形状收藏、管理与插入。 | 对接 Services/MaterialLibrary。验证带图片的组合跨稿插入后仍可编辑，并检查缩略图。 |
 | SyncLab · 已迁移 | SyncFormatUtil.cs、SyncLabShapeStorage.cs。保存并选择性同步填充、线条、文字、效果和位置。 | 「格式同步」5 项已接入：纯色填充、描边、字体、阴影、角度。2026-12-15 修复阴影同步：新版 PowerPoint 写入预设 Shadow.Type 会吞掉后续属性写入，改为按属性逐项同步。属性勾选面板（仅同步描边时保留目标文字/字体/填充/位置）仍待开发。 |
 | HighlightLab · 部分迁移 | HighlightBulletsText.cs、HighlightBulletsBackground.cs、HighlightTextFragments.cs、RemoveHighlighting.cs。强调项目符号或局部文字。 | 「编辑组 → 文字强调」已接入：强调项目符号（每段生成黄色背景矩形，置于文字下方，重复执行不叠加）与移除强调（按 Tag 只删本插件生成的矩形，原文字、字体与手工标色不受影响）。剩余：局部文字片段强调（需要片段级边界与输入界面）。选中文英文混排文字验证清除后原字体及手工标色。 |
 | AgendaLab · 待开发 | AgendaLabMain.cs、AgendaLabTemplateSyncLogic.cs。按节生成文字、视觉、侧边栏目录，支持更新和移除。 | 复用文档分节入口。重命名与移动节后更新目录，检查跳转目标，删除时仅清理生成内容。 |
 | TimerLab · 待开发 | TimerLabPaneWPF.xaml.cs。正计时、倒计时、刻度、进度条、滑块动画。 | 工具组参数窗体。放映 60 秒与 90 秒样例，核对结束时间和二次放映。 |
 | TooltipsLab · 待开发 | CreateTooltip.cs、ConvertToTooltip.cs。创建触发器、标注及关联动画，支持已有形状转换。 | 在图形组接入，放映时点击不同触发器，检查标注与对象对应关系。 |
-| EffectsLab · 可复用 | Spotlight.cs、EffectsLabBlur.cs、EffectsLabRecolor.cs。聚光、放大、透明、选区或背景模糊及重着色。 | 接图形效果入口。先测聚光与背景模糊对原对象、透明区域和层级的影响。 |
+| EffectsLab · 部分迁移 | Spotlight.cs、EffectsLabBlur.cs、EffectsLabRecolor.cs。聚光、放大、透明、选区或背景模糊及重着色。 | 「图形组 → 图形效果」5 项已接入并实测：聚光（全页 40% 黑幕+所选对象明亮副本置顶，任意形状适用）、背景模糊（图片副本放大铺页+SoftEdge 30 置底，原图清晰）、放大副本（1.5 倍同中心）、半透明填充（50%）、移除效果（按 Tag 清理副本，不动原始对象）。副本统一用 Copy/Paste 克隆——Shape.Duplicate() 在无窗口宿主下不落页。剩余：重着色（COM 无图片重着色接口，需像素级处理）、选区局部模糊细化。 |
 | ZoomLab · 待开发 | AutoZoom.cs、ZoomToArea.cs。下钻、返回和区域放大。 | 对接已有图片工具。检查放映中的缩放起止位置、裁剪边界和回退。与 SlideSCI 静态局部放大图分别验收。 |
 | AnimationLab · 待开发 | AnimateInSlide.cs、AutoAnimate.cs、FrameMotionAnimation.cs。按多选顺序生成路径，或在相邻页间生成过渡动画页。 | 先做页内路径，再做跨页匹配。测试重复名称、原有动画与撤销后页数。 |
 | PictureSlidesLab · 可复用 | PictureSlidesLab.cs、Service/StylesDesigner.cs、Service/EffectsDesigner 系列。图片版式、预览变体、遮罩、文本与来源页。 | 接图片仓库。先实现一种图文样式，验证预览与生成页一致、文字可编辑、来源信息完整。 |
@@ -60,7 +60,7 @@
 1. 从 [Ribbon1.xml](https://github.com/sizuichu/PowerPointLabs/blob/79e6be4882b736a0cb4828e06a96286de9b3aed6/PowerPointLabs/PowerPointLabs/Ribbon1.xml) 核对真实入口。主选项卡有 7 组、60 个带 onAction 的控件和 6 个动态菜单。60 个控件包含设置、帮助和开关。XML 中可解析出 13 个右键上下文，其中 10 个动态加载。被注释的表格、SmartArt 等入口未计入。
 2. 从 Ribbon1.cs 的 OnAction、GetEnabled、GetContent 进入 ActionFramework/Common/Factory/ActionHandlerFactory.cs 等工厂，按 id 或 tag 找到处理程序。以另存为例，SavePresentations 对应 ActionFramework/SaveLab/SaveLabButton/SaveLabButtonActionHandler.cs，再进入 SaveLab/SaveLabMain.cs。另见[设计说明](https://github.com/sizuichu/PowerPointLabs/blob/79e6be4882b736a0cb4828e06a96286de9b3aed6/doc/SoftwareDesign.md)。
 3. iDesk plus 的注册入口在 [MyRibbon.Designer.cs](../Ribbon/MyRibbon.Designer.cs)，命令在 [PositionTools.cs](../Ribbon/PositionTools.cs) 和 [SaveSelectedSlides.cs](../Ribbon/SaveSelectedSlides.cs)。[位置计算](../Services/PositionLayout.cs)先生成完整目标结果，再统一写入 PowerPoint。若某个对象写入失败，尝试还原已改动的对象。另存命令只在临时副本上删页，校验后交付目标文件。
-4. 2026-12-15 批次已落地：位置工具补齐横向/纵向等距与「朝向圆心」动态朝向，选中页另存记忆默认目录，「增强粘贴」5 项全部接入（含原位粘贴、替换选中对象、粘贴进组合），接入形状/图片右键上下文菜单与「编辑组 → 文字强调」（HighlightLab 部分迁移）；ResizeLab、CropLab、SyncLab 的对应能力此前已就绪并随本批回归确认。功能区原生不支持横向滑动，窗口变窄时组自动折叠（点击折叠组展开全部内容，属 Office 内置机制）；已把工具组与 AI 助手移到第二页签「工具箱」并默认显示以缓解主页签折叠，其余组保持不动。建议下一批做 ShortcutsLab 专属命令（重命名、隐藏、转图片、入组、收藏）与 ColorsLab 配色窗格，两者可复用现有选区与素材库代码。独立的帮助、教程、反馈、关于、保持选项卡焦点和自动压缩开关属于宿主配套，另行评估。
+4. 2026-12-15 批次已落地：位置工具补齐横向/纵向等距与「朝向圆心」动态朝向，选中页另存记忆默认目录，「增强粘贴」5 项全部接入（含原位粘贴、替换选中对象、粘贴进组合），形状/图片右键上下文菜单 15 项（含转图片、铺满页面、组合对象、收藏到素材库、重命名形状），「编辑组 → 文字强调」（HighlightLab 部分迁移），配色窗格补齐屏幕取色放大镜（ColorsLab 已迁移）；ResizeLab、CropLab、SyncLab 的对应能力此前已就绪并随本批回归确认。功能区原生不支持横向滑动，窗口变窄时组自动折叠（点击折叠组展开全部内容，属 Office 内置机制）；已把工具组与 AI 助手移到第二页签「工具箱」并默认显示以缓解主页签折叠，其余组保持不动。建议下一批做 HighlightLab 局部片段强调与 ZoomLab 区域放大，两者可复用现有文字边界与图片克隆代码。独立的帮助、教程、反馈、关于、保持选项卡焦点和自动压缩开关属于宿主配套，另行评估。
 
 ## 如何复验
 
@@ -71,4 +71,4 @@ dotnet run --project Tests -p:AutoRegisterDebug=false
 dotnet run --project Tests -p:AutoRegisterDebug=false -- --labs-office
 ```
 
-[测试代码](../Tests/PowerPointLabsTests.cs)覆盖空选区、同心对象、旋转后外框、整圆和跨零角度的顺时针弧，本批新增横向/纵向等距与朝向圆心的布局断言。[Tests/ShapeToolsTests.cs](../Tests/ShapeToolsTests.cs)覆盖尺寸 8 项、格式同步 5 项（含阴影同步修复）、裁剪 7 项、五种粘贴（适配/铺满/原位/替换/进组合）、文字强调（生成、叠加去重、移除）。[Tests/Program.cs](../Tests/Program.cs)校验功能区 XML 结构（含 contextMenus 两个内置菜单共 9 个复用命令）并经 OpenXmlValidator 验证。64 位 PowerPoint 实测覆盖 11 个位置操作、选中页另存、智能裁剪与三种粘贴。另存用例反向传入第 3、1 页 ID，检查输出为第 1、3 页，第三页隐藏属性和备注仍在，原稿仍有 3 页。测试直接调用宿主操作，另存文件选择对话框和手动选区顺序需要在界面核验。
+[测试代码](../Tests/PowerPointLabsTests.cs)覆盖空选区、同心对象、旋转后外框、整圆和跨零角度的顺时针弧，本批新增横向/纵向等距与朝向圆心的布局断言。[Tests/ShapeToolsTests.cs](../Tests/ShapeToolsTests.cs)覆盖尺寸 8 项、格式同步 5 项（含阴影同步修复）、裁剪 7 项、五种粘贴（适配/铺满/原位/替换/进组合）、文字强调（生成、叠加去重、移除）。[Tests/Program.cs](../Tests/Program.cs)校验功能区 XML 结构（含 contextMenus 两个内置菜单共 15 个命令）并经 OpenXmlValidator 验证。64 位 PowerPoint 实测覆盖 11 个位置操作、选中页另存、智能裁剪与三种粘贴。另存用例反向传入第 3、1 页 ID，检查输出为第 1、3 页，第三页隐藏属性和备注仍在，原稿仍有 3 页。测试直接调用宿主操作，另存文件选择对话框和手动选区顺序需要在界面核验。

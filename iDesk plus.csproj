@@ -27,6 +27,7 @@
     <Compile Include="Ribbon\FormatSync.cs" />
     <Compile Include="Ribbon\ShortcutsMenu.cs" />
     <Compile Include="Ribbon\HighlightTools.cs" />
+    <Compile Include="Ribbon\EffectTools.cs" />
     <Page Include="Views\Windows\Media\ScaleBarWindow.xaml" />
     <Compile Include="Views\Windows\Media\ScaleBarWindow.xaml.cs"><DependentUpon>ScaleBarWindow.xaml</DependentUpon></Compile>
     <Compile Include="Tests\PaneSmoke.cs" Condition="'$(Configuration)' == 'Debug'" />
@@ -109,6 +110,9 @@
     </Compile>
     <Compile Include="Views\Windows\Color\Wpf_ColorThief.xaml.cs">
       <DependentUpon>Wpf_ColorThief.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Windows\Color\Wpf_Magnifier.xaml.cs">
+      <DependentUpon>Wpf_Magnifier.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Windows\System\Wpf_About.xaml.cs">
       <DependentUpon>Wpf_About.xaml</DependentUpon>
@@ -522,6 +526,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Windows\Color\Wpf_ColorThief.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Windows\Color\Wpf_Magnifier.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

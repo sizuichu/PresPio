@@ -205,28 +205,109 @@ internal static class ShapeToolsTests
         Near(member1.Left, member1Left);
         Near(member1.Top, member1Top);
         Console.WriteLine("粘贴进组合通过");
+
+        // 转为图片：原旋转外框位置与尺寸重建，类型变为图片。
+        dynamic original = slide.Shapes.AddShape(1, 620f, 60f, 100f, 50f);
+        object convertSelection = slide.Shapes.Range(new object[] { original.Name });
+        Run("ConvertToPicture", application, convertSelection, slide);
+        dynamic converted = null;
+        for (int i = 1; i <= slide.Shapes.Count; i++)
+        {
+            dynamic shape = slide.Shapes[i];
+            if (shape.Type == 13 && Math.Abs(shape.Left - 620) < 0.05 && Math.Abs(shape.Top - 60) < 0.05)
+                converted = shape;
+        }
+        if (converted == null) throw new Exception("转图片后位置未保留");
+        Near(converted.Width, 100);
+        Near(converted.Height, 50);
+
+        // 铺满页面：形状铺满整页，按 PictureWidth 裁剪露出中心。
+        Run("FillSlideWithPicture", slide.Shapes.Range(new object[] { converted.Name }), page);
+        Near(converted.Left, 0);
+        Near(converted.Top, 0);
+        Near(converted.Width, 800);
+        Near(converted.Height, 600);
+        Near(converted.PictureFormat.Crop.PictureWidth, 1200);
+        Near(converted.PictureFormat.Crop.PictureHeight, 600);
+        Console.WriteLine("转图片与铺满页面通过");
+
+        // 组合对象。
+        dynamic s1 = slide.Shapes.AddShape(1, 660f, 360f, 30f, 30f);
+        dynamic s2 = slide.Shapes.AddShape(1, 700f, 360f, 30f, 30f);
+        dynamic grouped = Run("GroupSelected", application,
+            slide.Shapes.Range(new object[] { s1.Name, s2.Name }));
+        if (grouped.Type != 6 || grouped.GroupItems.Count != 2) throw new Exception("组合对象结果不符");
+        Console.WriteLine("组合对象通过");
+
+        // 图形效果：聚光、放大副本、半透明填充、移除效果。
+        dynamic subject = slide.Shapes.AddShape(1, 40f, 480f, 80f, 40f);
+        object subjectSelection = slide.Shapes.Range(new object[] { subject.Name });
+        Run("ApplyEffect", application, subjectSelection, EffectAction.Spotlight, page);
+        Near(CountTagged(slide, "PresPioEffect"), 2);
+        dynamic veil = FirstTagged(slide, "PresPioEffect");
+        Near(veil.Left, 0);
+        Near(veil.Width, 800);
+        Near(veil.Height, 600);
+        Run("ApplyEffect", application, subjectSelection, EffectAction.Magnify, page);
+        Near(CountTagged(slide, "PresPioEffect"), 3);
+        if (!AnyTagged((object)slide, "PresPioEffect", shape => shape.Width > 80.5 && shape.Height > 40.5))
+            throw new Exception("放大副本尺寸不符");
+        Run("ApplyEffect", application, subjectSelection, EffectAction.Translucent, page);
+        Near(subject.Fill.Transparency, 0.5);
+        Run("ApplyEffect", application, subjectSelection, EffectAction.Remove, page);
+        Near(CountTagged(slide, "PresPioEffect"), 0);
+        Console.WriteLine("聚光、放大、透明与移除通过");
+
+        // 背景模糊：图片副本铺满整页、柔化边缘并置底。
+        string blurPng = Path.Combine(folder, "blur.png");
+        using (var bitmap = new System.Drawing.Bitmap(200, 100))
+            bitmap.Save(blurPng, System.Drawing.Imaging.ImageFormat.Png);
+        dynamic blurPic = slide.Shapes.AddPicture(blurPng, 0, -1, 100f, 400f, 200f, 100f);
+        Run("ApplyEffect", application, slide.Shapes.Range(new object[] { blurPic.Name }),
+            EffectAction.BackdropBlur, page);
+        Near(CountTagged(slide, "PresPioEffect"), 1);
+        dynamic backdrop = FirstTagged(slide, "PresPioEffect");
+        Near(backdrop.Width, 1200);
+        Near(backdrop.Height, 600);
+        Near(backdrop.SoftEdge.Radius, 30);
+        Run("ApplyEffect", application, slide.Shapes.Range(new object[] { blurPic.Name }),
+            EffectAction.Remove, page);
+        Near(CountTagged(slide, "PresPioEffect"), 0);
+        File.Delete(blurPng);
+        Console.WriteLine("背景模糊通过");
     }
 
-    private static bool HasHighlightTag(dynamic shape)
+    private static bool HasTag(dynamic shape, string tag)
     {
         for (int t = 1; t <= shape.Tags.Count; t++)
-            if (string.Equals((string)shape.Tags.Name(t), "PresPioHighlight", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals((string)shape.Tags.Name(t), tag, StringComparison.OrdinalIgnoreCase))
                 return true;
         return false;
     }
 
-    private static int CountHighlights(dynamic slide)
+    private static int CountTagged(dynamic slide, string tag)
     {
         int count = 0;
         for (int i = 1; i <= slide.Shapes.Count; i++)
-            if (HasHighlightTag(slide.Shapes[i])) count++;
+            if (HasTag(slide.Shapes[i], tag)) count++;
         return count;
     }
 
-    private static dynamic FirstHighlight(dynamic slide)
+    private static dynamic FirstTagged(dynamic slide, string tag)
     {
         for (int i = 1; i <= slide.Shapes.Count; i++)
-            if (HasHighlightTag(slide.Shapes[i])) return slide.Shapes[i];
-        throw new Exception("未找到强调矩形");
+            if (HasTag(slide.Shapes[i], tag)) return slide.Shapes[i];
+        throw new Exception("未找到标记形状");
     }
+
+    private static bool AnyTagged(dynamic slide, string tag, Func<dynamic, bool> predicate)
+    {
+        for (int i = 1; i <= slide.Shapes.Count; i++)
+            if (HasTag(slide.Shapes[i], tag) && predicate(slide.Shapes[i])) return true;
+        return false;
+    }
+
+    private static int CountHighlights(dynamic slide) => CountTagged(slide, "PresPioHighlight");
+
+    private static dynamic FirstHighlight(dynamic slide) => FirstTagged(slide, "PresPioHighlight");
 }

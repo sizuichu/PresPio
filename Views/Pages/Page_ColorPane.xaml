@@ -31,6 +31,15 @@
                         CornerRadius="5"
                         Margin="0,0,5,0" />
 
+                <!-- 屏幕取色放大镜 -->
+                <Button x:Name="PickColorButton"
+                        DockPanel.Dock="Right"
+                        Width="46"
+                        Margin="5,0,0,0"
+                        VerticalAlignment="Center"
+                        Content="取色"
+                        Click="PickColorButton_Click" />
+
                 <!-- 颜色值输入框 -->
                 <TextBox x:Name="HexInput"
                          Text="{Binding CurrentColorHex, UpdateSourceTrigger=PropertyChanged}"

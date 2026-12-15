@@ -37,13 +37,13 @@ class Program
         var distinct = nodes.Values.Cast<RibbonNode>().Distinct().ToList();
         if (root.Descendants(ns + "tab").Count() != 2 ||
             root.Descendants(ns + "group").Count() != 7 ||
-            root.Descendants(ns + "button").Count() != 331 ||
+            root.Descendants(ns + "button").Count() != 342 ||
             root.Descendants(ns + "splitButton").Count() != 20)
             throw new Exception("功能区控件数量不符");
         var bound = distinct.Count(n => typeof(RibbonNode).GetField("Click", flags).GetValue(n) != null);
-        // 新增 26 个功能按钮、两个菜单各 9 个联动锚点；等距 2 项、粘贴增强 4 项、
-        // 朝向圆心开关 1 项、上下文菜单 9 项、文字强调 2 项。
-        if (bound != 349) throw new Exception($"点击绑定数量不符 {bound}");
+        // 新增 37 个功能按钮、两个菜单各 9 个联动锚点；等距 2 项、粘贴增强 4 项、
+        // 朝向圆心开关 1 项、上下文菜单 15 项、文字强调 2 项、图形效果 5 项。
+        if (bound != 360) throw new Exception($"点击绑定数量不符 {bound}");
         foreach (string id in Enum.GetNames<PositionCommand>().Select(name => "position" + name).Append("saveSelectedSlides"))
             if (!ribbon.Nodes.ContainsKey(id) || !root.Descendants(ns + "button").Any(b => (string)b.Attribute("id") == id))
                 throw new Exception($"缺少功能区入口 {id}");
@@ -52,9 +52,9 @@ class Program
         var contextEntries = contextMenus.SelectMany(m => m.Elements(ns + "contextMenu")).ToList();
         if (contextMenus.Count != 1 || contextEntries.Count != 2 ||
             contextEntries.Any(menu => menu.Attribute("idMso") == null) ||
-            contextEntries.SelectMany(menu => menu.Elements(ns + "button")).Count() != 9)
+            contextEntries.SelectMany(menu => menu.Elements(ns + "button")).Count() != 15)
             throw new Exception("上下文菜单结构不符");
-        foreach (string id in new[] { "ctxShapeWidth", "ctxPictureTransparent" })
+        foreach (string id in new[] { "ctxShapeWidth", "ctxPictureTransparent", "ctxShapeToPicture", "ctxShapeFavorite" })
             if (!ribbon.Nodes.ContainsKey(id) ||
                 !contextEntries.SelectMany(menu => menu.Elements(ns + "button")).Any(b => (string)b.Attribute("id") == id))
                 throw new Exception($"缺少上下文菜单入口 {id}");
@@ -100,6 +100,9 @@ class Program
         about1.Close();
         var about2 = new Wpf_About();
         about2.Close();
+        // 取色放大镜：创建与关闭不启动采样计时器，生命周期安全。
+        var magnifier = new Wpf_Magnifier(_ => { });
+        magnifier.Close();
         using var host = new PaneHost();
         // Office 通过 IDispatch 获取任务窗格的 ContentControl。
         var dispatch = System.Runtime.InteropServices.Marshal.GetIDispatchForObject(host);

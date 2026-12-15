@@ -386,6 +386,18 @@ namespace PresPio
                 }
             }
 
+        private void PickColorButton_Click(object sender, RoutedEventArgs e)
+            {
+            new Wpf_Magnifier(color =>
+                {
+                _viewModel.CurrentColor = new SolidColorBrush(color);
+                _viewModel.CurrentColorHex = $"#{color.R:X2}{color.G:X2}{color.B:X2}";
+                AddToRecentColors(color);
+                GenerateSubColors(color);
+                ApplyColor(color);
+                }).Show();
+            }
+
         private void OnColorRightClick(object sender, MouseButtonEventArgs e)
             {
             var border = sender as Border;
