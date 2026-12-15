@@ -23,6 +23,7 @@ try {
     Start-Sleep -Seconds 2
     $app.Visible = -1
     $app.ActiveWindow.Activate()
+    $app.WindowState = 3
     $process.Refresh()
     $root = [System.Windows.Automation.AutomationElement]::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Children, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty,$process.Id)))
     $root.Current.ClassName
@@ -38,6 +39,10 @@ try {
         $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$filter)
     }
     Start-Sleep -Seconds 1
+    foreach ($menu in '位置工具','尺寸增强','智能裁剪','增强粘贴','格式同步') {
+        if (!(Find-OfficeControl $menu)) { throw "找不到菜单 $menu" }
+        "$menu OK"
+    }
     if (!(Find-OfficeControl '颜色助手')) {
         Get-Content "$env:TEMP\idesk-pane-test.log" -Encoding UTF8 -ErrorAction SilentlyContinue
         throw 'Color pane not found'

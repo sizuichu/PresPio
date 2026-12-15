@@ -16,7 +16,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_QrCode.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_QrCode
+    public partial class Wpf_QrCode : System.Windows.Window
         {
         private System.Windows.Media.Color foregroundColor = Colors.Black;
         private System.Windows.Media.Color backgroundColor = Colors.White;

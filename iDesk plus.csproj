@@ -17,6 +17,16 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Com\*.cs" />
+    <Compile Include="Ribbon\ScaleBar.cs" />
+    <Compile Include="Ribbon\PositionTools.cs" />
+    <Compile Include="Ribbon\SaveSelectedSlides.cs" />
+    <Compile Include="Services\PositionLayout.cs" />
+    <Compile Include="Services\ShapeLayout.cs" />
+    <Compile Include="Ribbon\ShapeTools.cs" />
+    <Compile Include="Ribbon\PictureTools.cs" />
+    <Compile Include="Ribbon\FormatSync.cs" />
+    <Page Include="Views\Windows\Media\ScaleBarWindow.xaml" />
+    <Compile Include="Views\Windows\Media\ScaleBarWindow.xaml.cs"><DependentUpon>ScaleBarWindow.xaml</DependentUpon></Compile>
     <Compile Include="Tests\PaneSmoke.cs" Condition="'$(Configuration)' == 'Debug'" />
     <RuntimeHostConfigurationOption Include="System.Runtime.InteropServices.COM.LoadComponentInDefaultContext" Value="true" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
@@ -47,6 +57,7 @@
     </Compile>
     <Compile Include="Helpers\ImageHelper.cs" />
     <Compile Include="TaskPane\MyCustomTaskPane.cs" />
+    <Compile Include="TaskPane\MaterialPaneHost.cs" />
     <Compile Include="TaskPane\TaskPaneManager.cs" />
     <Compile Include="Helpers\RotationHelper.cs" />
     <Compile Include="Views\Pages\Page_ColorPane.xaml.cs">
@@ -203,6 +214,9 @@
       <DependentUpon>MyRibbon.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Ribbon\Icons\*.svg">
+      <LogicalName>RibbonIcons.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="TaskPane\TaskPanelController.resx">
       <LogicalName>PresPio.TaskPanelController.resources</LogicalName>
       <DependentUpon>TaskPanelController.cs</DependentUpon>
@@ -225,6 +239,7 @@
     <Compile Include="Ribbon\MyRibbon.Designer.cs">
       <DependentUpon>MyRibbon.cs</DependentUpon>
     </Compile>
+    <Compile Include="Ribbon\RibbonIcons.cs" />
     <Compile Include="TaskPane\TaskPanelController.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -620,6 +635,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <!-- 素材库窗口 -->
+    <Page Include="Views\Windows\Material\Wpf_MaterialLibrary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Windows\Material\InputDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="DocumentFormat.OpenXml">
@@ -648,6 +672,9 @@
     <PackageReference Include="QRCoder">
       <Version>1.9.0</Version>
     </PackageReference>
+    <PackageReference Include="SharpVectors">
+      <Version>1.8.6</Version>
+    </PackageReference>
     <PackageReference Include="ksemenenko.ColorThief" Version="1.1.1.4" />
   </ItemGroup>
   <ItemGroup>
@@ -655,6 +682,20 @@
     <Compile Include="Services\ColorAnalyzer.cs" />
     <Compile Include="Services\DatabaseService.cs" />
     <Compile Include="Models\SettingInfo.cs" />
+    <!-- 素材库模块（移植自 PPTShapeLibrary 的素材管理功能） -->
+    <Compile Include="Models\MaterialLibrary\LibModels.cs" />
+    <Compile Include="Services\MaterialLibrary\MaterialLibraryService.cs" />
+    <Compile Include="Services\MaterialLibrary\MaterialCaptureService.cs" />
+    <Compile Include="Services\MaterialLibrary\ClipboardGuard.cs" />
+    <Compile Include="Services\MaterialLibrary\ShapeStyleExtractor.cs" />
+    <Compile Include="Services\MaterialLibrary\PackService.cs" />
+    <Compile Include="Models\MaterialLibrary\StylePreset.cs" />
+    <Compile Include="Views\Windows\Material\Wpf_MaterialLibrary.xaml.cs">
+      <DependentUpon>Wpf_MaterialLibrary.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Windows\Material\InputDialog.xaml.cs">
+      <DependentUpon>InputDialog.xaml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <!-- VS 调试支持：Debug 构建后自动把加载项注册到 HKCU 并指向本次输出目录，
        使 F5 启动 PowerPoint 时加载刚构建的 DLL。设 AutoRegisterDebug=false 可关闭。 -->

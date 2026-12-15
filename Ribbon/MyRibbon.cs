@@ -8518,6 +8518,19 @@ namespace PresPio
 
             }
 
+        /// <summary>素材库入口：切换素材库自定义任务窗格（移植自 PPTShapeLibrary 的素材管理）。</summary>
+        private void button256_Click(object sender, EventArgs e)
+            {
+            try
+                {
+                PresPio.MaterialLibrary.MaterialPaneManager.Toggle();
+                }
+            catch (Exception ex)
+                {
+                System.Windows.MessageBox.Show("打开素材库失败：" + ex.Message, "素材库");
+                }
+            }
+
 
 
 

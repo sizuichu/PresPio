@@ -7,7 +7,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_ShapeStyle.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_ShapeStyle
+    public partial class Wpf_ShapeStyle : HandyControl.Controls.Window
         {
         public Wpf_ShapeStyle()
             {

@@ -17,7 +17,7 @@ namespace PresPio
     /// <summary>
     /// Page_NotePage.xaml 的交互逻辑
     /// </summary>
-    public partial class Page_NotePage
+    public partial class Page_NotePage : System.Windows.Window
         {
         public Microsoft.Office.Interop.PowerPoint.Application app;
         public Microsoft.Office.Interop.PowerPoint.Application pptApp;

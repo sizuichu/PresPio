@@ -6,7 +6,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_Gradient.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_Gradient
+    public partial class Wpf_Gradient : HandyControl.Controls.Window
         {
         public Wpf_Gradient()
             {

@@ -96,6 +96,11 @@ dotnet run --project Tests -c Release
 - 动画效果预设
 - 动画时间线管理
 
+## 功能迁移
+
+- [PowerPointLabs 迁移清单](docs/PowerPointLabs迁移清单.md)列出 20 个模块和首批 10 项操作。选中对象后打开「图形组 → 位置工具」。多选幻灯片后使用「工具组 → 定稿 → 选中页另存为 PPTX」。
+- [PPTShapeLibrary 与 SlideSCI 学习清单](docs/功能学习与迁移清单.md)包含素材库、比例尺等功能的源码入口和验收样例。
+
 ## 更新日志
 详见[CHANGELOG.md](CHANGELOG.md)
 

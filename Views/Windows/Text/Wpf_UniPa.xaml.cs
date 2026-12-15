@@ -10,7 +10,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_UniPa.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_UniPa
+    public partial class Wpf_UniPa : HandyControl.Controls.Window
         {
         private PowerPoint.Application app; //加载PPT项目
 

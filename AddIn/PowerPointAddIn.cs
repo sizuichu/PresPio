@@ -52,8 +52,8 @@ namespace PresPio
 
         private void PowerPointAddIn_Startup(object sender, EventArgs e)
             {
-            var classGetIcons = new RibbonIcoHelper();
-            classGetIcons.GetIcons("PPT"); // 加载图片
+            // Ribbon 自定义图标改由 RibbonIcons 在生成 Ribbon XML（Xml()）时统一加载，
+            // 换色入口见 Wpf_About 颜色选择器 → RibbonIcons.SetPrimaryColor。
 
             // 订阅选中幻灯片事件
             Application.WindowSelectionChange += Application_WindowSelectionChange;
@@ -64,6 +64,7 @@ namespace PresPio
         private void PowerPointAddIn_Shutdown(object sender, EventArgs e)
             {
             Public_Function.TaskPaneManager.Instance.CloseAllTaskPanes();
+            PresPio.MaterialLibrary.MaterialPaneManager.CloseAll();
             // 取消订阅选中幻灯片事件
             Application.WindowSelectionChange -= Application_WindowSelectionChange;
             // 取消订阅形状大小改变事件

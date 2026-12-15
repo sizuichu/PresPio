@@ -1,0 +1,19 @@
+<Window x:Class="PresPio.ScaleBarWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="科研比例尺" Width="380" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20">
+        <TextBlock Text="按图片当前可见区域标定，裁剪后请使用裁剪后的视野。" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <TextBlock Text="方向"/><ComboBox x:Name="Direction" SelectedIndex="0" Margin="0,4,0,10">
+            <ComboBoxItem>横向（按可见宽度）</ComboBoxItem><ComboBoxItem>纵向（按可见高度）</ComboBoxItem>
+        </ComboBox>
+        <TextBlock Text="该方向的可见视野（μm）"/><TextBox x:Name="Field" Margin="0,4,0,10"/>
+        <TextBlock Text="比例尺长度（μm）"/><TextBox x:Name="LengthInput" Text="10" Margin="0,4,0,10"/>
+        <CheckBox x:Name="Dark" Content="使用黑色（适合浅色图片）"/>
+        <TextBlock x:Name="Status" Margin="0,10" Foreground="DarkRed" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="取消" IsCancel="True" Padding="12,4" Margin="0,0,8,0"/>
+            <Button Content="插入比例尺" IsDefault="True" Click="Confirm" Padding="12,4"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

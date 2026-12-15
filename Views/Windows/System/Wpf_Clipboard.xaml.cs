@@ -6,7 +6,7 @@ using System.Windows.Media.Imaging;
 
 namespace PresPio
     {
-    public partial class Wpf_Clipboard
+    public partial class Wpf_Clipboard : System.Windows.Window
         {
         public ObservableCollection<TabData> Items { get; set; }
         public object SelectedItemContent { get; set; } // 用于绑定到显示内容

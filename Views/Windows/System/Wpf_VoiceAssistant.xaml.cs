@@ -13,7 +13,7 @@ using TextBox = System.Windows.Controls.TextBox;
 
 namespace PresPio.Public_Wpf
     {
-    public partial class Wpf_VoiceAssistant : INotifyPropertyChanged
+    public partial class Wpf_VoiceAssistant : HandyControl.Controls.Window, INotifyPropertyChanged
         {
         private SpeechSynthesizer synthesizer;
         private ObservableCollection<InstalledVoice> windowsVoices;

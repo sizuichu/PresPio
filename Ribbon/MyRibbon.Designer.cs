@@ -18,6 +18,8 @@ namespace PresPio
             RibbonNode ribbonDialogLauncherImpl4 = new RibbonNode("DialogLauncher");
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MyRibbon));
             this.tab1 = new RibbonNode("Tab");
+            this.group7 = new RibbonNode("Group");
+            this.button256 = new RibbonNode("Button");
             this.group1 = new RibbonNode("Group");
             this.menu1 = new RibbonNode("Menu");
             this.button1 = new RibbonNode("Button");
@@ -547,6 +549,7 @@ namespace PresPio
             this.group3.Items.Add(this.buttonGroup1);
             this.group3.Items.Add(this.buttonGroup3);
             this.group3.Items.Add(this.buttonGroup2);
+            this.group3.Items.Add(CreatePasteMenu());
             this.group3.Label = "编辑组";
             this.group3.Name = "group3";
             this.group3.DialogLauncherClick += group3_DialogLauncherClick;
@@ -1289,6 +1292,10 @@ namespace PresPio
             this.group4.Items.Add(this.button96);
             this.group4.Items.Add(this.button13);
             this.group4.Items.Add(this.splitButton12);
+            this.group4.Items.Add(CreatePositionMenu());
+            this.group4.Items.Add(CreateSizeMenu());
+            this.group4.Items.Add(CreateCropMenu());
+            this.group4.Items.Add(CreateSyncMenu());
             this.group4.Items.Add(this.button212);
             this.group4.Items.Add(this.button207);
             this.group4.Items.Add(this.button138);
@@ -2466,6 +2473,9 @@ namespace PresPio
             this.group5.Items.Add(this.menu19);
             this.group5.Items.Add(this.menu11);
             this.group5.Items.Add(this.button92);
+            var scaleBar = new RibbonNode("Button") { Name = "insertScaleBar", Label = "科研比例尺" };
+            scaleBar.Click += InsertScaleBar;
+            this.group5.Items.Add(scaleBar);
             this.group5.Label = "工具组";
             this.group5.Name = "group5";
             this.group5.DialogLauncherClick += group5_DialogLauncherClick;
@@ -2480,6 +2490,7 @@ namespace PresPio
             this.splitButton1.Items.Add(this.separator34);
             this.splitButton1.Items.Add(this.button15);
             this.splitButton1.Items.Add(this.button158);
+            this.splitButton1.Items.Add(CreateSaveSelectedSlidesButton());
             this.splitButton1.Items.Add(this.button173);
             this.splitButton1.Items.Add(this.separator7);
             this.splitButton1.Items.Add(this.button28);
@@ -3395,8 +3406,26 @@ namespace PresPio
             this.button171.Name = "button171";
             this.button171.Click += button171_Click;
             // 
+            // group7 (素材库)
+            // 
+            this.group7.Items.Add(this.button256);
+            this.group7.Label = "素材库";
+            this.group7.Name = "group7";
+            // 
+            // button256
+            // 
+            this.button256.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.button256.Label = "素材库";
+            this.button256.Name = "button256";
+            this.button256.ScreenTip = "素材库";
+            this.button256.SuperTip = "收藏形状/整页，分类管理，单击插入";
+            this.button256.OfficeImageId = "Library";
+            this.button256.ShowImage = true;
+            this.button256.Click += button256_Click;
+            // 
             // MyRibbon
             // 
+            this.tab1.Groups.Add(this.group7);
             this.Tabs.Add(this.tab1);
             this.Tabs.Add(this.tab2);
 
@@ -3623,6 +3652,9 @@ namespace PresPio
         internal RibbonNode button169;
         internal RibbonNode button170;
         public RibbonNode tab2;
+        // 素材库
+        internal RibbonNode group7;
+        internal RibbonNode button256;
         internal RibbonNode group6;
         internal RibbonNode button171;
         internal RibbonNode button172;

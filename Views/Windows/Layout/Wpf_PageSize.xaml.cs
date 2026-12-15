@@ -14,7 +14,7 @@ using PowerPoint = Microsoft.Office.Interop.PowerPoint;
 
 namespace PresPio
     {
-    public partial class Wpf_PageSize
+    public partial class Wpf_PageSize : System.Windows.Window
         {
         private readonly Dictionary<PpSlideSizeType, string> pageDictionary = new Dictionary<PpSlideSizeType, string>
         {

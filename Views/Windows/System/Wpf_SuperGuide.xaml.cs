@@ -18,7 +18,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_SuperGuide.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_SuperGuide
+    public partial class Wpf_SuperGuide : System.Windows.Window
         {
         public Wpf_SuperGuide()
             {

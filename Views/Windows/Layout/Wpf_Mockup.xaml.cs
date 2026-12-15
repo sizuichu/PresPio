@@ -23,7 +23,7 @@ namespace PresPio
         public bool IsDefault { get; set; }
         }
 
-    public partial class Wpf_Mockup
+    public partial class Wpf_Mockup : HandyControl.Controls.Window
         {
         public PowerPoint.Application app;
         private readonly string mockupFolderPath;

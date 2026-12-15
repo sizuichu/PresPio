@@ -12,7 +12,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_InfoDelete.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_InfoDelete
+    public partial class Wpf_InfoDelete : HandyControl.Controls.Window
         {
         public Powerpoint.Application app;
 

@@ -3,7 +3,7 @@ using HandyControl.Controls;
 
 namespace PresPio
     {
-    public partial class Wpf_MasterSet
+    public partial class Wpf_MasterSet : HandyControl.Controls.Window
         {
         public Wpf_MasterSet()
             {

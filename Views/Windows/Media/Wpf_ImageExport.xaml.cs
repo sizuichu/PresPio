@@ -109,7 +109,7 @@ namespace PresPio
         public int SlideCount { get; set; }
         }
 
-    public partial class Wpf_ImageExport
+    public partial class Wpf_ImageExport : HandyControl.Controls.Window
         {
         public PowerPoint.Application app { get; set; }
         public ExportSettings Settings { get; set; }

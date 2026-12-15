@@ -14,7 +14,7 @@ using Shape = Microsoft.Office.Interop.PowerPoint.Shape;
 
 namespace PresPio
     {
-    public partial class Wpf_CrossPage
+    public partial class Wpf_CrossPage : HandyControl.Controls.Window
         {
         public PowerPoint.Application app { get; set; }
         private const float POSITION_TOLERANCE = 1.0f;

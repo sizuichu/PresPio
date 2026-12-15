@@ -30,7 +30,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_ColorThief.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_ColorThief
+    public partial class Wpf_ColorThief : System.Windows.Window
         {
         public PowerPoint.Application app; //加载PPT项目
 

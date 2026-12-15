@@ -9,7 +9,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_ShapeShadow.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_ShapeShadow
+    public partial class Wpf_ShapeShadow : HandyControl.Controls.Window
         {
         public Wpf_ShapeShadow()
             {

@@ -9,8 +9,21 @@ using DocumentFormat.OpenXml.Office2010.CustomUI;
 class Program
 {
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
+        PowerPointLabsTests.Layout();
+        if (args.Contains("--labs-office")) PowerPointLabsTests.Office();
+        if (args.Contains("--scale-bar-office")) ScaleBarOfficeTest.Run();
+        var geometry = typeof(MyRibbon).Assembly.GetType("PresPio.ScaleBarGeometry", true)
+            .GetMethod("Calculate", BindingFlags.Static | BindingFlags.NonPublic);
+        if ((float)geometry.Invoke(null, new object[] { 200d, 100d, 10d }) != 20f)
+            throw new Exception("比例尺尺寸换算错误");
+        try
+        {
+            geometry.Invoke(null, new object[] { 200d, 100d, 101d });
+            throw new Exception("未拒绝超出视野的比例尺");
+        }
+        catch (TargetInvocationException ex) when (ex.InnerException is ArgumentOutOfRangeException) { }
         var ribbon = new MyRibbon();
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
         typeof(MyRibbon).Assembly.GetType("PresPio.AddinState+Ribbons").GetField("Ribbon1", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, ribbon);
@@ -21,15 +34,19 @@ class Program
             Console.WriteLine($"{group.Key} {group.Count()}");
         var ns = root.Name.Namespace;
         if (root.Descendants(ns + "tab").Count() != 2 ||
-            root.Descendants(ns + "group").Count() != 6 ||
-            root.Descendants(ns + "button").Count() != 281 ||
+            root.Descendants(ns + "group").Count() != 7 ||
+            root.Descendants(ns + "button").Count() != 315 ||
             root.Descendants(ns + "splitButton").Count() != 20)
             throw new Exception("功能区控件数量不符");
         var nodes = (System.Collections.IDictionary)typeof(MyRibbon).GetField("Nodes", flags).GetValue(ribbon);
         var distinct = nodes.Values.Cast<RibbonNode>().Distinct().ToList();
         var bound = distinct.Count(n => typeof(RibbonNode).GetField("Click", flags).GetValue(n) != null);
-        // 276 个原点击绑定，加上 4 个对话框启动器的转发。
-        if (bound != 280) throw new Exception($"点击绑定数量不符 {bound}");
+        // 新增 22 个功能按钮和两个菜单各 9 个联动锚点。
+        if (bound != 332) throw new Exception($"点击绑定数量不符 {bound}");
+        foreach (string id in Enum.GetNames<PositionCommand>().Select(name => "position" + name).Append("saveSelectedSlides"))
+            if (!ribbon.Nodes.ContainsKey(id) || !root.Descendants(ns + "button").Any(b => (string)b.Attribute("id") == id))
+                throw new Exception($"缺少功能区入口 {id}");
+        ShapeToolsTests.Layout(ribbon);
         foreach (var attribute in root.DescendantsAndSelf().Attributes()
                      .Where(a => a.Name.LocalName.StartsWith("get") || a.Name.LocalName.StartsWith("on")))
             if (typeof(IRibbonCallbacks).GetMethod(attribute.Value) == null)
@@ -59,8 +76,8 @@ class Program
             System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
         var handle = (IntPtr)handleProp.GetValue(null);
 
-        var app = new App();
-        app.InitializeComponent();
+        hostType.GetMethod("EnsureApplication", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+        var app = System.Windows.Application.Current;
         // COM 加载项必须由显式关闭控制生命周期；默认的 OnLastWindowClose 会在
         // 首个窗体关闭后 Shutdown Application，导致之后所有窗体创建失败。
         if (app.ShutdownMode != System.Windows.ShutdownMode.OnExplicitShutdown)

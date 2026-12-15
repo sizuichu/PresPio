@@ -8,7 +8,7 @@ using MediaColor = System.Windows.Media.Color;
 
 namespace PresPio
     {
-    public partial class Wpf_About
+    public partial class Wpf_About : System.Windows.Window
         {
         private Color currentIconColor;
 
@@ -167,8 +167,9 @@ namespace PresPio
             currentIconColor = iconColor;
             UpdateColorPreview(currentIconColor);
 
-            RibbonIcoHelper class_GetIcons = new RibbonIcoHelper();
-            class_GetIcons.GetIcons("PPT");
+            // 用所选颜色重新渲染 Ribbon 图标（SVG 按亮度映射到该颜色的深浅梯度）
+            RibbonIcons.SetPrimaryColor(MediaColor.FromArgb(iconColor.A, iconColor.R, iconColor.G, iconColor.B));
+            RibbonIcons.Apply(AddinState.Ribbons.Ribbon1);
 
             MenuColorPickerPopup.IsOpen = false;
             Growl.Success("菜单颜色已更新");

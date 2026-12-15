@@ -13,7 +13,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_Tools.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_Tools
+    public partial class Wpf_Tools : Itp.WpfAppBar.AppBarWindow
         {
         private Powerpoint.Application app;
 

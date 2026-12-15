@@ -51,6 +51,7 @@ namespace PresPio
 
         internal string Xml()
         {
+            RibbonIcons.Apply(this); // 生成 XML 前先写入自定义 SVG 图标（决定 getImage/imageMso 分支）
             Nodes.Clear();
             var tabs = new XElement(Ns + "tabs");
             foreach (var tab in Tabs) tabs.Add(Render(tab, "tabs"));

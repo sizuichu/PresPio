@@ -12,7 +12,7 @@ using Application = Microsoft.Office.Interop.PowerPoint.Application;
 
 namespace PresPio
     {
-    public partial class Wpf_ColorAdjust : INotifyPropertyChanged
+    public partial class Wpf_ColorAdjust : HandyControl.Controls.Window, INotifyPropertyChanged
         {
         public event PropertyChangedEventHandler PropertyChanged;
 

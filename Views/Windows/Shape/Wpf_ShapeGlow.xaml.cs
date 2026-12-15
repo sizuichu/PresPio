@@ -8,7 +8,7 @@ namespace PresPio
     /// <summary>
     /// Wpf_ShapeGlow.xaml 的交互逻辑
     /// </summary>
-    public partial class Wpf_ShapeGlow
+    public partial class Wpf_ShapeGlow : HandyControl.Controls.Window
         {
         public Wpf_ShapeGlow()
             {

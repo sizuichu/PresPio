@@ -1,0 +1,289 @@
+<UserControl x:Class="PresPio.MaterialLibrary.Wpf_MaterialLibrary"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        d:DesignHeight="640" d:DesignWidth="400"
+        Background="#F7F8FA">
+    <UserControl.Resources>
+        <!-- 胶囊按钮（类型/分类），选中态 Tag=Selected -->
+        <Style x:Key="PillBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#666"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,3"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#E8EBF0"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Selected">
+                                <Setter TargetName="bd" Property="Background" Value="#2B6CB0"/>
+                                <Setter Property="Foreground" Value="#FFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- 工具按钮：白底描边 -->
+        <Style x:Key="ToolBtn" TargetType="Button">
+            <Setter Property="Background" Value="#FFF"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="BorderBrush" Value="#DDE1E8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F0F4FA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- 幽灵按钮（⋯ 等图标钮） -->
+        <Style x:Key="GhostBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#666"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#EEF1F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶栏：搜索 + 排序 + ⋯ 菜单（对齐原版 header） -->
+        <Border Grid.Row="0" Background="#FFF" BorderBrush="#E5E8ED" BorderThickness="0,0,0,1" Padding="10,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="#F1F3F5" CornerRadius="6" Padding="8,4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#888"
+                                   VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtSearch" Grid.Column="1" BorderThickness="0" Background="Transparent"
+                                 VerticalAlignment="Center" VerticalContentAlignment="Center" FontSize="12" Foreground="#333"
+                                 TextChanged="TxtSearch_TextChanged"/>
+                        <TextBlock x:Name="SearchHint" Grid.Column="1" Text="搜索 名称 / 分类" FontSize="12" Foreground="#AAA"
+                                   VerticalAlignment="Center" Margin="1,0,0,0" IsHitTestVisible="False"/>
+                    </Grid>
+                </Border>
+                <ComboBox x:Name="CmbSort" Grid.Column="1" Width="100" Height="28" Margin="8,0,0,0"
+                          VerticalContentAlignment="Center" FontSize="12" SelectionChanged="CmbSort_SelectionChanged">
+                    <ComboBoxItem Content="最新" IsSelected="True"/>
+                    <ComboBoxItem Content="最旧"/>
+                    <ComboBoxItem Content="名称"/>
+                    <ComboBoxItem Content="最近使用"/>
+                    <ComboBoxItem Content="最常用"/>
+                    <ComboBoxItem Content="自定义"/>
+                </ComboBox>
+                <Button x:Name="BtnMore" Grid.Column="2" Content="&#xE712;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                        Width="28" Height="28" Margin="4,0,0,0" Style="{StaticResource GhostBtn}"
+                        ToolTip="库管理" Click="BtnMore_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- 收藏行（原版在功能区选项卡；窗格内保留以免动 Ribbon 结构） -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,6,10,0">
+            <Button x:Name="BtnCollect" Content="＋收藏形状" ToolTip="收藏当前选中的形状"
+                    Height="26" Padding="8,0" Margin="0,0,6,0" FontSize="12"
+                    Background="#2B6CB0" Foreground="#FFF" BorderThickness="0" Cursor="Hand" Click="BtnCollect_Click"/>
+            <Button x:Name="BtnCollectPage" Content="整页" ToolTip="收藏当前幻灯片整页快照"
+                    Style="{StaticResource ToolBtn}" Height="26" Padding="7,2" Click="BtnCollectPage_Click"/>
+            <Button x:Name="BtnCollectClip" Content="剪贴板" ToolTip="收藏剪贴板中的形状"
+                    Style="{StaticResource ToolBtn}" Height="26" Padding="7,2" Click="BtnCollectClip_Click"/>
+            <Button x:Name="BtnCollectStyle" Content="样式" ToolTip="提取选中形状的填充/线条/字体样式"
+                    Style="{StaticResource ToolBtn}" Height="26" Padding="7,2" Click="BtnCollectStyle_Click"/>
+        </StackPanel>
+
+        <!-- 主体：76px 分组侧栏 + 主区（对齐原版 nav + 主区） -->
+        <Grid Grid.Row="2" Margin="0,6,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="76"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧分组栏 -->
+            <Border Grid.Column="0" Background="#FBFCFE" BorderBrush="#E5E8ED" BorderThickness="0,0,1,0">
+                <DockPanel LastChildFill="True">
+                    <Button x:Name="BtnNewGroup" DockPanel.Dock="Bottom" Content="＋ 新建" FontSize="10" Margin="6,2,6,8" Padding="0,6"
+                            Background="Transparent" Foreground="#888" BorderBrush="#C9CFD8" BorderThickness="1"
+                            Cursor="Hand" ToolTip="新建一级分组" Click="BtnNewGroup_Click"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="GroupPanel"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- 主区 -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 类型行：仅特定分组显示 -->
+                <Border x:Name="TypeRow" Grid.Row="0" Visibility="Collapsed" Background="#FAFBFC"
+                        BorderBrush="#E5E8ED" BorderThickness="0,0,0,1" Padding="10,4">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="类型" FontSize="11" Foreground="#888" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <Button x:Name="TypeAll" Content="全部" Style="{StaticResource PillBtn}" Click="TypeAll_Click"/>
+                        <Button x:Name="TypeShape" Content="形状" Style="{StaticResource PillBtn}" Click="TypeShape_Click"/>
+                        <Button x:Name="TypeStyle" Content="样式" Style="{StaticResource PillBtn}" Click="TypeStyle_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 二级分类行：全部胶囊 + 分类下拉（对齐原版） -->
+                <Border Grid.Row="1" Background="#FAFBFC" BorderBrush="#E5E8ED" BorderThickness="0,0,0,1" Padding="10,4">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="CatAll" Content="全部" Style="{StaticResource PillBtn}" Click="CatAll_Click"/>
+                        <Grid>
+                            <ComboBox x:Name="CmbCategory" MinWidth="104" Height="24" FontSize="12" VerticalContentAlignment="Center"
+                                      ToolTip="选择二级分类" SelectionChanged="CmbCategory_SelectionChanged"/>
+                            <TextBlock x:Name="CatHint" Text="选择分类" FontSize="11" Foreground="#AAA"
+                                       VerticalAlignment="Center" Margin="9,0,20,0" IsHitTestVisible="False"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 状态行（面包屑/消息 + 计数） -->
+                <Border Grid.Row="2" Padding="12,4">
+                    <DockPanel>
+                        <TextBlock x:Name="TxtCount" DockPanel.Dock="Right" Text="" Foreground="#999" FontSize="11" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtStatus" Text="单击卡片插入" Foreground="#888" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- 最近使用横条：仅全部视图且无筛选时（对齐原版 recentTop） -->
+                <Border x:Name="RecentRow" Grid.Row="3" Visibility="Collapsed" Background="#FBFCFE"
+                        BorderBrush="#E5E8ED" BorderThickness="0,0,0,1" Padding="12,6">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="最近使用" FontSize="11" Foreground="#888" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ItemsControl x:Name="RecentList">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Margin="0,0,6,0" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="0"
+                                            Click="RecentItem_Click">
+                                        <StackPanel Width="60">
+                                            <Border Width="60" Height="60" CornerRadius="6" Background="#F0F2F5"
+                                                    BorderBrush="#E5E8ED" BorderThickness="1" ClipToBounds="True">
+                                                <Image Source="{Binding Preview}" Stretch="Uniform" Margin="3"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Name}" FontSize="9" Foreground="#888" Margin="0,2,0,0"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- 卡片网格（每行两列，随窗格宽度伸展，对齐原版 gridColumns=2） -->
+                <Grid Grid.Row="4">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="3">
+                        <ItemsControl x:Name="ItemsGrid">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="5" Background="#FFF" CornerRadius="8" BorderBrush="#E5E8ED" BorderThickness="1"
+                                            Cursor="Hand" MouseLeftButtonUp="Card_Click" Tag="{Binding Meta.Id}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Border Grid.Row="0" Height="118" Background="#F0F2F5" CornerRadius="8,8,0,0" ClipToBounds="True">
+                                                <Grid>
+                                                    <Image Source="{Binding Preview}" Stretch="Uniform" Margin="8"/>
+                                                    <TextBlock Text="整页" Visibility="{Binding SnapshotVisibility}" VerticalAlignment="Top"
+                                                               HorizontalAlignment="Right" Margin="5" FontSize="10" Foreground="#2B6CB0"
+                                                               Background="#E3EFFB" Padding="3,1"/>
+                                                </Grid>
+                                            </Border>
+                                            <StackPanel Grid.Row="1" Margin="8,5,8,7">
+                                                <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#222" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                    <TextBlock Text="{Binding Category}" FontSize="10" Foreground="#888"/>
+                                                    <TextBlock Text="{Binding UseInfo}" FontSize="10" Foreground="#AAA" Margin="6,0,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- 空态（对齐原版空态提示） -->
+                    <StackPanel x:Name="EmptyState" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="38" Foreground="#C4CAD2"
+                                   HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="EmptyTitle" Text="素材库还是空的" FontSize="13" Foreground="#888" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="EmptyHint" Text="" FontSize="11" Foreground="#AAA" HorizontalAlignment="Center"
+                                   TextWrapping="Wrap" MaxWidth="240" TextAlignment="Center" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
