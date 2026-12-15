@@ -169,13 +169,6 @@ internal static class ShapeToolsTests
         textbox.TextFrame.TextRange.Text = "第一段\r第二段";
         object textboxSelection = slide.Shapes.Range(new object[] { textbox.Name });
         Run("HighlightText", application, textboxSelection, HighlightAction.Bullets);
-        for (int i = 1; i <= slide.Shapes.Count; i++)
-        {
-            dynamic shape = slide.Shapes[i];
-            Console.WriteLine($"HL {shape.Name} type={shape.Type} tags={shape.Tags.Count}");
-            for (int t = 1; t <= shape.Tags.Count; t++)
-                Console.WriteLine($"   tag{t}={shape.Tags.Name(t)}");
-        }
         Near(CountHighlights(slide), 2);
         dynamic tagged = FirstHighlight(slide);
         if (tagged.ZOrderPosition != textbox.ZOrderPosition - 1) throw new Exception("强调矩形不在文字下方");
@@ -190,26 +183,26 @@ internal static class ShapeToolsTests
         Console.WriteLine("文字强调通过");
     }
 
+    private static bool HasHighlightTag(dynamic shape)
+    {
+        for (int t = 1; t <= shape.Tags.Count; t++)
+            if (string.Equals((string)shape.Tags.Name(t), "PresPioHighlight", StringComparison.OrdinalIgnoreCase))
+                return true;
+        return false;
+    }
+
     private static int CountHighlights(dynamic slide)
     {
         int count = 0;
         for (int i = 1; i <= slide.Shapes.Count; i++)
-        {
-            dynamic shape = slide.Shapes[i];
-            for (int t = 1; t <= shape.Tags.Count; t++)
-                if (shape.Tags.Name(t) == "PresPioHighlight") { count++; break; }
-        }
+            if (HasHighlightTag(slide.Shapes[i])) count++;
         return count;
     }
 
     private static dynamic FirstHighlight(dynamic slide)
     {
         for (int i = 1; i <= slide.Shapes.Count; i++)
-        {
-            dynamic shape = slide.Shapes[i];
-            for (int t = 1; t <= shape.Tags.Count; t++)
-                if (shape.Tags.Name(t) == "PresPioHighlight") return shape;
-        }
+            if (HasHighlightTag(slide.Shapes[i])) return slide.Shapes[i];
         throw new Exception("未找到强调矩形");
     }
 }

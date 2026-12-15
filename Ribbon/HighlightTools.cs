@@ -78,11 +78,12 @@ namespace PresPio
             if (created.Count == 0) throw new ArgumentException("所选对象中没有带文字的形状。");
         }
 
+        // PowerPoint 的 Tags API 会把标签名统一转为大写存储，比较必须忽略大小写。
         private static bool HasHighlightTag(PPT.Shape shape)
         {
             var tags = shape.Tags;
             for (int i = 1; i <= tags.Count; i++)
-                if (tags.Name(i) == HighlightTag) return true;
+                if (string.Equals(tags.Name(i), HighlightTag, StringComparison.OrdinalIgnoreCase)) return true;
             return false;
         }
 
